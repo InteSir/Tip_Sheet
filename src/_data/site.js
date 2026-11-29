@@ -23,7 +23,7 @@ export default {
   // links exist (see README "Turning shopping on later").
   shopping: false,
   // Pinterest website claim: paste ONLY the content value from Pinterest's <meta name="p:domain_verify"> tag here, then redeploy.
-  pinterestVerify: "",
+  pinterestVerify: "2c1a2c547f5c8a0e549311ad83132991",
 
   // Legacy preview switch: true showed "Sample product" tags. Keep false for launch.
   placeholderMode: false,
