@@ -78,6 +78,29 @@ export default function (eleventyConfig) {
     return `<span class="media ${cls}">${html}${chip}</span>`;
   }
   eleventyConfig.addAsyncShortcode("img", imgShortcode);
+  // Art-directed hero: a separate mobile image (portrait crop) below 640px, the normal hero above.
+  // {% heroPicture hero, heroMobile %}: only used when an article sets heroMobile in its front matter.
+  async function heroPicture(file, mobileFile, sizes = "(min-width: 1000px) 940px, 100vw") {
+    const meta = imageMeta[file];
+    const mmeta = imageMeta[mobileFile];
+    if (!meta) throw new Error(`[heroPicture] Missing entry for "${file}" in src/_data/images.json`);
+    if (!mmeta) throw new Error(`[heroPicture] Missing entry for "${mobileFile}" in src/_data/images.json`);
+    const d = await imageData(file, [480, 800, 1200, 1600]);
+    const m = await imageData(mobileFile, [480, 800, 1200]);
+    const srcset = (arr) => arr.map((x) => `${x.url} ${x.width}w`).join(", ");
+    const big = d.jpeg[d.jpeg.length - 1];
+    const mq = "(max-width: 639px)";
+    const chip = site.aiChips && meta.ai
+      ? `<span class="ph-chip" aria-hidden="true" data-pagefind-ignore>AI image</span>` : "";
+    return `<span class="media ratio-hero ratio-hero--art">`
+      + `<picture>`
+      + `<source type="image/webp" media="${mq}" srcset="${srcset(m.webp)}" sizes="100vw">`
+      + `<source type="image/jpeg" media="${mq}" srcset="${srcset(m.jpeg)}" sizes="100vw">`
+      + `<source type="image/webp" srcset="${srcset(d.webp)}" sizes="${sizes}">`
+      + `<img alt="${esc(meta.alt)}" src="${big.url}" srcset="${srcset(d.jpeg)}" sizes="${sizes}" width="${big.width}" height="${big.height}" loading="eager" decoding="async" fetchpriority="high">`
+      + `</picture>${chip}</span>`;
+  }
+  eleventyConfig.addAsyncShortcode("heroPicture", heroPicture);
   // URL of one JPEG width (for Pin it buttons and the saved list)
   const imgSrc = async (file, w = 800) => (await imageData(file, [w])).jpeg[0].url;
   eleventyConfig.addAsyncShortcode("imgSrc", imgSrc);
@@ -144,7 +167,12 @@ export default function (eleventyConfig) {
     const anchor = l.anchor;
     const meta = imageMeta[l.image] || {};
     const isAi = l.aiImage !== false && meta.ai;
-    const img = await imgShortcode(l.image, "(min-width: 1080px) 1000px, 100vw", "ratio-32 no-chip", "lazy", [600, 1000, 1400]);
+    // Optional per-look image ratio (Red Christmas rebuild, 30 Nov 2026): imageRatio: "45" shows a
+    // portrait 4:5 photo (capped width on desktop) instead of the default 3:2 landscape.
+    const tall = String(l.imageRatio || "") === "45";
+    const img = await imgShortcode(l.image, tall ? "(min-width: 768px) 620px, 100vw" : "(min-width: 1080px) 1000px, 100vw", `${tall ? "ratio-45" : "ratio-32"} no-chip`, "lazy", tall ? [500, 800, 1240] : [600, 1000, 1400]);
+    // Optional second photo inside the same card (detailImage + detailCaption), e.g. a wider shot of the same set.
+    const detail = l.detailImage ? `<figure class="look-card__detail">${await imgShortcode(l.detailImage, "(min-width: 768px) 620px, 100vw", "ratio-32 no-chip", "lazy", [500, 800, 1240])}${l.detailCaption ? `<figcaption>${esc(l.detailCaption)}</figcaption>` : ""}</figure>` : "";
     const pinMedia = site.url + (await imgSrc(l.image, 1000));
     const pinUrl = `${site.url}${pageUrl}#${anchor}`;
     const plain = String(l.text || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
@@ -182,8 +210,9 @@ export default function (eleventyConfig) {
     <p class="look-card__eyebrow"><span class="visually-hidden">Look </span>${eyebrow}</p>
     <h3 class="look-card__title" id="${esc(anchor)}-title">${esc(l.title)}</h3>
   </header>
-  <figure class="look-card__fig">
+  <figure class="look-card__fig${tall ? " look-card__fig--tall" : ""}">
     ${img}
+    ${detail}
     ${isAi ? `<figcaption class="ai-caption">AI-generated inspiration, not a product photo. <a href="/how-we-use-ai-images/">About our images</a></figcaption>` : ""}
   </figure>
   <div class="look-card__body">

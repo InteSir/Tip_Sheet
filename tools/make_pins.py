@@ -33,8 +33,13 @@ W, H = 1000, 1500
 def font(name, size): return ImageFont.truetype(os.path.join(FONTS, name), size)
 SERIF, ITAL, SANS, SANSB = "BrandSerif.ttf", "BrandSerifItalic.ttf", "BrandSans.ttf", "BrandSansBold.ttf"
 
+PIN_SRC = os.path.join(ROOT, "publishing", "pin-sources")  # full 2:3 masters used only for Pins (not deployed)
+
 def load(file):
-    return Image.open(os.path.join(SRC, "images", file)).convert("RGB")
+    for base in (PIN_SRC, os.path.join(SRC, "images")):
+        f = os.path.join(base, file)
+        if os.path.exists(f): return Image.open(f).convert("RGB")
+    raise FileNotFoundError(file)
 
 def cover(img, w, h, cy=0.5):
     out = ImageOps.fit(img, (w, h), Image.LANCZOS, centering=(0.5, cy))
@@ -187,7 +192,54 @@ def t_list(p, dark=False):
 def t_checklist(p): return t_list(p, False)
 def t_diagnosis(p): return t_list(p, True)
 
-TEMPLATES = {"main": t_main, "grid4": t_grid4, "grid9": t_grid9, "single": t_single, "stack": t_stack,
+
+# ---------------- image-led templates (v5, 30 Nov 2026) ----------------
+# Intesar's Pin critique: the manicure is the main attraction, full-bleed and close,
+# brand typography only where it adds value, no half-page text panel.
+def shade(im, top, strength=0.82, colour=(42, 33, 36)):
+    """Ink gradient from `top` to the bottom so light type stays readable over a photo."""
+    ov = Image.new("L", (W, H), 0); od = ImageDraw.Draw(ov)
+    for y in range(top, H):
+        a = int(255 * strength * min(1, ((y - top) / max(1, (H - top) * .55))) ** 1.25)
+        od.line([0, y, W, y], fill=a)
+    im.paste(Image.new("RGB", (W, H), colour), (0, 0), ov)
+
+def t_photo(p):
+    im = cover(load(p["images"][0]), W, H, p.get("cy", .5)); d = ImageDraw.Draw(im)
+    scratch = ImageDraw.Draw(Image.new("RGB", (W, H)))
+    block = header(scratch, p, 0, hsize=72)          # measured height of kicker + headline + accent
+    top = H - 140 - block
+    shade(im, top - 170)
+    d = ImageDraw.Draw(im)
+    header(d, p, top, colour=IVORY, accent=NUDE, kcol=GOLD, hsize=72)
+    wordmark(d, 70, H - 104, .62, colour=IVORY, accent=NUDE)
+    ai_tag(d, W - 300, 28)
+    return im
+
+def t_photo_only(p):
+    im = cover(load(p["images"][0]), W, H, p.get("cy", .5))
+    shade(im, H - 300, .7)
+    d = ImageDraw.Draw(im)
+    wordmark(d, 70, H - 104, .62, colour=IVORY, accent=NUDE)
+    ai_tag(d, W - 300, 28)
+    return im
+
+def t_mosaic4(p):
+    im = Image.new("RGB", (W, H), IVORY); d = ImageDraw.Draw(im)
+    y = header(d, p, 56, align="center", hsize=60)
+    g = 8; top = y + 22; tw = (W - g) // 2; th = (H - top - g) // 2
+    for i, f in enumerate(p["images"][:4]):
+        x0, y0 = (i % 2) * (tw + g), top + (i // 2) * (th + g)
+        im.paste(cover(load(f), tw, th, (p.get("cys") or [.5] * 4)[i]), (x0, y0))
+        lab = (p.get("labels") or [None] * 4)[i]
+        if lab:
+            fl = font(SANSB, 21); t = lab.upper(); lw = d.textlength(t, font=fl)
+            d.rounded_rectangle([x0 + 16, y0 + th - 58, x0 + 16 + lw + 28, y0 + th - 18], radius=20, fill=IVORY)
+            d.text((x0 + 30, y0 + th - 50), t, font=fl, fill=INK)
+    ai_tag(d, W - 300, top + 16)
+    return im
+
+TEMPLATES = {"photo": t_photo, "photo_only": t_photo_only, "mosaic4": t_mosaic4, "main": t_main, "grid4": t_grid4, "grid9": t_grid9, "single": t_single, "stack": t_stack,
              "split": t_split, "checklist": t_checklist, "diagnosis": t_diagnosis}
 
 # ---------------- share (OG) images ----------------
@@ -267,9 +319,12 @@ if __name__ == "__main__":
         slug = pkg["article"]
         if only and slug not in only: continue
         os.makedirs(os.path.join(OUT, slug), exist_ok=True)
-        for i, p in enumerate(pkg["pins"]):
+        first = True
+        for p in pkg["pins"]:
+            # "render": false = a Pin already uploaded to Pinterest; keep its record and image as they are.
+            if p.get("render") is False: continue
             im = TEMPLATES[p["template"]](p)
             assert im.size == (W, H)
             im.save(os.path.join(OUT, slug, p["file"]), optimize=True)
-            if i == 0: save_jpg(im, os.path.join(SRC, "assets", "pins", slug + ".jpg"))
+            if first: save_jpg(im, os.path.join(SRC, "assets", "pins", slug + ".jpg")); first = False
         print(f"{slug}: {len(pkg['pins'])} pins")

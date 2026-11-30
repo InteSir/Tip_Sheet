@@ -155,12 +155,15 @@ for (const f of fs.readdirSync(pinDir).filter((f) => f.endsWith(".json"))) {
     pinCount++;
     const w = `pins/${f} ${p.file}`;
     for (const k of ["file", "title", "description", "keywords", "destination", "board", "altText", "aiDisclosure", "status", "pool"]) if (!p[k] || (Array.isArray(p[k]) && !p[k].length)) problems.push(`${w}: missing ${k}`);
-    if (p.pool && !["initial", "reserve"].includes(p.pool)) problems.push(`${w}: pool must be initial or reserve`);
+    // "awaiting-approval" (added 30 Nov 2026): new Pins drafted for Intesar's review, no date yet.
+    if (p.pool && !["initial", "reserve", "awaiting-approval"].includes(p.pool)) problems.push(`${w}: pool must be initial, reserve or awaiting-approval`);
     if (p.pool === "initial" && !/^\d{4}-\d{2}-\d{2}$/.test(p.publishDate || "")) problems.push(`${w}: initial-pool Pin needs a publishDate (YYYY-MM-DD)`);
-    const BOARDS = ["Nail Ideas & Nail Inspiration", "Short Nail Designs", "Press-On Nails & Tutorials", "Chrome & Cat-Eye Nails", "Renter-Friendly Small-Space Decor"];
+    // Live board names on @theTipsheet (created 29 Nov 2026) plus the two launch-kit spellings still used by older packages.
+    const BOARDS = ["Nail Ideas & Inspiration", "Short Nail Designs", "Press-On Nails & Tutorials", "Chrome & Cat-Eye Nails", "Small-Space & Renter-Friendly Decor",
+      "Nail Ideas & Nail Inspiration", "Renter-Friendly Small-Space Decor"];
     if (p.board && !BOARDS.includes(p.board)) problems.push(`${w}: board "${p.board}" is not one of the 5 launch boards`);
     if (/to match|shop the|affiliate|\$\d/i.test(`${p.title} ${p.description} ${p.headline || ""}`)) problems.push(`${w}: product/shopping wording in Pin copy`);
-    if (!["draft", "ready", "published"].includes(p.status)) problems.push(`${w}: bad status`);
+    if (!["draft", "ready", "scheduled", "published"].includes(p.status)) problems.push(`${w}: bad status`);
     if (p.title && p.title.length > 100) problems.push(`${w}: title over 100 characters`);
     if (p.description && p.description.length > 500) problems.push(`${w}: description over 500 characters`);
     const [pg, frag] = String(p.destination).split("#");
