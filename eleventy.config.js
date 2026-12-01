@@ -45,6 +45,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
   eleventyConfig.addPassthroughCopy({ "src/assets/brand/favicon.svg": "favicon.svg" });
   eleventyConfig.addPassthroughCopy({ "src/site.webmanifest": "site.webmanifest" });
+  eleventyConfig.addPassthroughCopy({ "src/sw.js": "sw.js" }); // Monetag site verification file (served at /sw.js)
   eleventyConfig.addWatchTarget("src/assets/css/");
   eleventyConfig.addGlobalData("matchLabels", MATCH);
 
