@@ -349,6 +349,17 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("productsByCategories", (cats) => productList.filter((p) => isShown(p) && !p.sample && asArray(cats).includes(p.category)));
 
   eleventyConfig.addFilter("absUrl", (url) => new URL(url, site.url).href);
+  // Monetag (Dec 2026): may this page show ad scripts? True only when ads are switched
+  // on, at least one zone code is filled in, the page didn't set `ads: false`, and its
+  // URL isn't in site.monetag.excludePaths ("/x/*" also matches "/x/" and everything under it).
+  const adExcluded = (url) => ((site.monetag && site.monetag.excludePaths) || []).some((p) =>
+    p.endsWith("*") ? String(url).startsWith(p.slice(0, -1)) : url === p);
+  eleventyConfig.addFilter("adsAllowed", (url, pageAds) => {
+    const m = site.monetag || {};
+    if (!m.enabled || pageAds === false || !url) return false;
+    if (!String(m.vignette || "").trim() && !String(m.inPagePush || "").trim()) return false;
+    return !adExcluded(url);
+  });
   eleventyConfig.addFilter("readableDate", (d) =>
     new Date(d).toLocaleDateString("en-US", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }));
   eleventyConfig.addFilter("isoDate", (d) => new Date(d).toISOString().slice(0, 10));

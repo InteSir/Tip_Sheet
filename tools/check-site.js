@@ -146,6 +146,36 @@ for (const file of files) {
   }
 }
 
+// ---------- Monetag ads (Dec 2026) ----------
+// Excluded pages (Problem Solver, printables, legal, contact, saved, 404) must never carry
+// an ad script; with ads switched off no page may carry one; with ads on, the privacy
+// policy must mention Monetag.
+{
+  const m = site.monetag || {};
+  const excl = m.excludePaths || [];
+  const isExcluded = (u) => excl.some((p) => (p.endsWith("*") ? u.startsWith(p.slice(0, -1)) : u === p));
+  const snippets = [m.vignette, m.inPagePush].map((s) => String(s || "").trim()).filter(Boolean);
+  const hasAd = (html) => /<!-- monetag:/.test(html) || snippets.some((s) => html.includes(s));
+  const urlOf = (file) => "/" + path.relative(SITE, file).replace(/index\.html$/, "");
+  for (const p of ["/press-on-nails/problem-solver/", "/privacy-policy/"]) if (!isExcluded(p)) problems.push(`monetag: ${p} must stay in site.monetag.excludePaths`);
+  let adPages = 0;
+  for (const file of files) {
+    const u = urlOf(file);
+    const html = fs.readFileSync(file, "utf8");
+    const ad = hasAd(html);
+    if (ad) adPages++;
+    if (ad && isExcluded(u)) problems.push(`${u}: ad-free page contains a Monetag ad script`);
+    if (ad && !m.enabled) problems.push(`${u}: Monetag ad script present while site.monetag.enabled is false`);
+  }
+  if (m.enabled && snippets.length) {
+    if (!adPages) problems.push("monetag: ads are enabled but no page shows them");
+    const pp = path.join(SITE, "privacy-policy/index.html");
+    if (!fs.existsSync(pp) || !/Monetag/.test(fs.readFileSync(pp, "utf8"))) problems.push("monetag: ads are on but the privacy policy doesn't mention Monetag");
+  }
+  for (const s of snippets) if (/popunder|onclick/i.test(s)) problems.push("monetag: a pasted zone code looks like a popunder/OnClick zone (not allowed)");
+  console.log(`Monetag: ${m.enabled ? "on" : "off"}, ${snippets.length} zone code(s), ad scripts on ${adPages} page(s), ${excl.length} excluded path(s).`);
+}
+
 // ---------- Pin packages ----------
 const pinDir = "publishing/pins";
 let pinCount = 0;

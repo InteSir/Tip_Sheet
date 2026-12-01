@@ -5,7 +5,9 @@ layout: layouts/base.njk
   {% if kicker %}<p class="label">{{ kicker }}</p>{% endif %}
   <h1 class="h1">{{ heading or title }}{% if headingAccent %} <em>{{ headingAccent }}</em>{% endif %}</h1>
   {% if lede %}<p class="lede">{{ lede }}</p>{% endif %}
-  {% if lastUpdated %}<p class="legal-meta">Last updated: {{ lastUpdated }}</p>{% endif %}
+  {#- adsPolicyPage pages switch to site.monetag.policyDate while Monetag ads are on -#}
+  {%- set shownUpdated = site.monetag.policyDate if (adsPolicyPage and site.monetag and site.monetag.enabled and site.monetag.policyDate) else lastUpdated -%}
+  {% if shownUpdated %}<p class="legal-meta">Last updated: {{ shownUpdated }}</p>{% endif %}
 </header>
 <div class="page-body wrap-narrow" data-pagefind-body>
   {% if legalTemplate %}<p class="notice"><strong>Template text.</strong> This page is a starting draft, not legal advice. Review it, fill in the bracketed details, and update it when you join an affiliate program or add tools.</p>{% endif %}

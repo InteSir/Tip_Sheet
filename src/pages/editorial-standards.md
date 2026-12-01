@@ -23,7 +23,7 @@ The Tip Sheet is an independent nail inspiration and press-on advice site. Here'
 
 ## Products and links
 
-The Tip Sheet doesn't recommend or link to specific products at the moment, and has no affiliate links. If that changes, we'll explain how we choose products on this page, label every affiliate link, and update our [affiliate disclosure](/affiliate-disclosure/).
+The Tip Sheet doesn't recommend or link to specific products at the moment, and has no affiliate links. If that changes, we'll explain how we choose products on this page, label every affiliate link, and update our [affiliate disclosure](/affiliate-disclosure/).{% if site.monetag.enabled %} Some pages show third-party ads from Monetag; advertisers have no say in what we publish, and we don't choose the individual ads.{% endif %}
 
 ## Images
 

@@ -7,6 +7,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% if site.pinterestVerify %}<meta name="p:domain_verify" content="{{ site.pinterestVerify }}">{% endif %}
+  {% if site.monetag and site.monetag.verifyMeta %}<meta name="monetag" content="{{ site.monetag.verifyMeta }}">{% endif %}
   <title>{{ pageTitle }}</title>
   <meta name="description" content="{{ pageDesc }}">
   <link rel="canonical" href="{{ canonical }}">
@@ -53,5 +54,11 @@
     {{ content | safe }}
   </main>
   {% include "partials/footer.njk" %}
+  {#- Monetag zones (Vignette Banner + In-Page Push). Raw codes live in src/_data/site.js;
+      the adsAllowed filter (eleventy.config.js) keeps them off excluded pages. -#}
+  {% if page.url | adsAllowed(ads) %}
+  {% if site.monetag.vignette %}<!-- monetag:vignette -->{{ site.monetag.vignette | safe }}{% endif %}
+  {% if site.monetag.inPagePush %}<!-- monetag:in-page-push -->{{ site.monetag.inPagePush | safe }}{% endif %}
+  {% endif %}
 </body>
 </html>

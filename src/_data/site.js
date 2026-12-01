@@ -25,6 +25,41 @@ export default {
   // Pinterest website claim: paste ONLY the content value from Pinterest's <meta name="p:domain_verify"> tag here, then redeploy.
   pinterestVerify: "2c1a2c547f5c8a0e549311ad83132991",
 
+  // Monetag ads (Intesar's decision, 30 Nov 2026): Vignette Banner + In-Page Push only.
+  // NO popunders / OnClick, so never paste a MultiTag code here (it bundles them).
+  // See docs/MONETAG.md and goal file Monetag_Setup_Guide.md.
+  monetag: {
+    // Master switch. While false, no ad script renders anywhere and the privacy
+    // policy / affiliate disclosure keep saying the site shows no ads.
+    enabled: true,
+    // Date shown as "Last updated" on the privacy policy and affiliate disclosure while
+    // ads are on. Change it to the day you actually switch ads on.
+    policyDate: "December 1, 2026",
+    // Website verification: paste ONLY the content="..." value of Monetag's
+    // <meta name="monetag" content="..."> tag. Renders on every page whenever set,
+    // even while enabled is false (Monetag must verify before it gives you zones).
+    verifyMeta: "",
+    // Paste each zone's FULL code exactly as Monetag shows it, <script> tags included.
+    // Use a template literal (backticks) so quotes inside the code don't need escaping.
+    vignette: `<script>(function(s){s.dataset.zone='12392343',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>`,
+    inPagePush: `<script>(function(s){s.dataset.zone='12392349',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>`,
+    // Pages that never show ads. Exact page URLs; an entry ending in * matches
+    // everything under that path. A page can also opt out with `ads: false` in its front matter.
+    excludePaths: [
+      "/press-on-nails/problem-solver/", // keep the Problem Solver ad-free (Intesar, 30 Nov)
+      "/press-on-nails/sizing/",         // printable sizing chart
+      "/press-on-nails/prep-checklist/", // printable prep checklist
+      "/privacy-policy/",
+      "/terms/",
+      "/affiliate-disclosure/",
+      "/editorial-standards/",
+      "/how-we-use-ai-images/",
+      "/contact/*",                      // contact form + /contact/thanks/
+      "/saved/",
+      "/404.html",
+    ],
+  },
+
   // Legacy preview switch: true showed "Sample product" tags. Keep false for launch.
   placeholderMode: false,
 
