@@ -859,3 +859,15 @@ main:focus { outline: none; }
 .look-card__detail figcaption { font-size: 13px; line-height: 1.45; color: var(--taupe); margin-top: 6px; }
 .look-card__variant { font-size: 15px; line-height: 1.55; color: var(--taupe); margin-top: 10px; }
 .look-card__variant strong { color: var(--ink); font-weight: 600; }
+
+/* =====================================================================
+   v6 (2 Dec 2026): art-directed Look Card photos (opt-in with imageLandscape).
+   Phones (<640px): portrait 4:5, full width. 640px and up: landscape 3:2,
+   full card width (no side space). Also an opt-in 3:2 hero on phones
+   (heroWide: true) for collection photos that can't be cropped to 4:5.
+   ===================================================================== */
+.ratio-art { aspect-ratio: 4 / 5; }
+@media (min-width: 640px) { .ratio-art { aspect-ratio: 3 / 2; } }
+.look-card__fig--land .look-card__detail { max-width: none; }
+.ratio-hero.ratio-hero--wide { aspect-ratio: 3 / 2; }
+@media (min-width: 640px) { .ratio-hero.ratio-hero--wide { aspect-ratio: 16 / 10; } }

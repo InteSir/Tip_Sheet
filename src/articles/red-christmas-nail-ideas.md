@@ -26,6 +26,7 @@ looks:
   - id: red-christmas-cherry-french-tips-with-tiny-bows
     title: Cherry French tips with tiny bows
     image: red-xmas-01-cherry-french-bows.jpg
+    imageLandscape: red-xmas-01-cherry-french-bows-landscape.jpg
     imageRatio: "45"
     shape: almond
     length: medium
@@ -51,6 +52,7 @@ looks:
   - id: red-christmas-ruby-velvet-cat-eye
     title: Ruby velvet cat-eye
     image: red-xmas-02-ruby-velvet-cat-eye.jpg
+    imageLandscape: red-xmas-02-ruby-velvet-cat-eye-landscape.jpg
     imageRatio: "45"
     shape: almond
     length: medium
@@ -77,6 +79,7 @@ looks:
   - id: red-christmas-black-cherry-glaze
     title: Black cherry glaze on short, soft-square nails
     image: red-xmas-03-black-cherry-glaze.jpg
+    imageLandscape: red-xmas-03-black-cherry-glaze-landscape.jpg
     imageRatio: "45"
     shape: squoval
     length: short
@@ -102,6 +105,7 @@ looks:
   - id: red-christmas-matte-oxblood-cable-knit
     title: Matte oxblood cable-knit
     image: red-xmas-04-matte-oxblood-cable-knit.jpg
+    imageLandscape: red-xmas-04-matte-oxblood-cable-knit-landscape.jpg
     imageRatio: "45"
     shape: round
     length: short
@@ -126,6 +130,7 @@ looks:
   - id: red-christmas-cranberry-polka-dot-cat-eye
     title: Cranberry polka-dot cat-eye
     image: red-xmas-05-cranberry-polka-dot-cat-eye.jpg
+    imageLandscape: red-xmas-05-cranberry-polka-dot-cat-eye-landscape.jpg
     imageRatio: "45"
     shape: almond
     length: short
@@ -152,6 +157,7 @@ looks:
   - id: red-christmas-halo-red-gold-outline
     title: Halo red with a gold outline
     image: red-xmas-06-halo-red-gold-outline.jpg
+    imageLandscape: red-xmas-06-halo-red-gold-outline-landscape.jpg
     imageRatio: "45"
     shape: oval
     length: short
@@ -176,6 +182,7 @@ looks:
   - id: red-christmas-ghosted-french-cranberry-jelly
     title: Ghosted French in cranberry jelly
     image: red-xmas-07-ghosted-french-cranberry-jelly.jpg
+    imageLandscape: red-xmas-07-ghosted-french-cranberry-jelly-landscape.jpg
     imageRatio: "45"
     shape: almond
     length: long
@@ -200,6 +207,7 @@ looks:
   - id: red-christmas-red-tartan-accents
     title: Tartan accent nails
     image: red-xmas-08-tartan-accents.jpg
+    imageLandscape: red-xmas-08-tartan-accents-landscape.jpg
     imageRatio: "45"
     shape: square
     length: short
@@ -227,6 +235,7 @@ looks:
   - id: red-christmas-coordinated-mismatch
     title: The coordinated mismatch
     image: red-xmas-09-coordinated-mismatch-closeup.jpg
+    imageLandscape: red-xmas-09-coordinated-mismatch-closeup-landscape.jpg
     imageRatio: "45"
     detailImage: red-xmas-09-coordinated-mismatch-both-hands.jpg
     detailCaption: "Both hands, showing the mirrored layout: cherry, dots, bow, dots, cherry."

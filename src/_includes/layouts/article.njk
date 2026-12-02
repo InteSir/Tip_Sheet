@@ -50,7 +50,7 @@ layout: layouts/base.njk
   </header>
 
   <figure class="article-hero wrap-wide">
-    {% if heroMobile %}{% heroPicture hero, heroMobile %}{% else %}{% img hero, "(min-width: 1000px) 940px, 100vw", "ratio-hero", "eager", [480, 800, 1200, 1600] %}{% endif %}
+    {% if heroMobile %}{% heroPicture hero, heroMobile %}{% else %}{% img hero, "(min-width: 1000px) 940px, 100vw", ("ratio-hero ratio-hero--wide" if heroWide else "ratio-hero"), "eager", [480, 800, 1200, 1600] %}{% endif %}
     {% if images[hero].ai %}<figcaption class="ai-caption ai-caption--hero wrap-narrow">AI-generated inspiration, not a product photo. <a href="/how-we-use-ai-images/">How we use AI images</a></figcaption>{% endif %}
   </figure>
 
