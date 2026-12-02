@@ -14,11 +14,12 @@ export default {
   ],
   shape: [
     { slug: "almond", label: "Almond", image: "french-almond.jpg", intro: "Tapered, soft-pointed and endlessly flattering: almond is the most-pinned shape for a reason." },
-    { slug: "square", label: "Square", image: "nye-02.jpg", intro: "Clean, straight edges that show off French tips and bold color." },
+    { slug: "square", label: "Square", image: "nye-07-navy-starbursts-sweater-landscape.jpg", intro: "Clean, straight edges that show off French tips and bold color." },
     { slug: "squoval", label: "Squoval", image: "chrome-short.jpg", intro: "A square with softened corners: sturdy, natural-looking and ideal for short nails." },
     { slug: "oval", label: "Oval", image: "burgundy-cateye.jpg", intro: "Rounded and elegant, oval nails make fingers look longer." },
     { slug: "round", label: "Round", image: "candy-cane-short.jpg", intro: "The easiest shape to wear every day, especially on short nails." },
     { slug: "coffin", label: "Coffin", image: "coquette-set.jpg", intro: "Long and tapered with a flat tip, coffin is made for nail art." },
+    { slug: "stiletto", label: "Stiletto", image: "nye-06-goth-stiletto-profile-landscape.jpg", intro: "Long and sharply pointed: the boldest shape, and the one that shows a single cat-eye line best." },
   ],
   length: [
     { slug: "short", label: "Short", image: "chrome-short.jpg", intro: "Practical, polished and quick to wear: short nail designs that still feel special." },

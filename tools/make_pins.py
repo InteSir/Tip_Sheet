@@ -239,7 +239,24 @@ def t_mosaic4(p):
     ai_tag(d, W - 300, top + 16)
     return im
 
-TEMPLATES = {"photo": t_photo, "photo_only": t_photo_only, "mosaic4": t_mosaic4, "main": t_main, "grid4": t_grid4, "grid9": t_grid9, "single": t_single, "stack": t_stack,
+def t_duo(p):
+    """v7 (2 Dec 2026, NYE rebuild): two shots of ONE design (e.g. the same aurora cat-eye in
+    cool and warm light). Brand header in a short ivory band, then both photos full-bleed, labelled."""
+    im = Image.new("RGB", (W, H), IVORY); d = ImageDraw.Draw(im)
+    y = header(d, p, 50, align="center", hsize=60)
+    g = 8; top = y + 22; h = (H - top - g) // 2; cys = p.get("cys") or [.5, .5]
+    for i, f in enumerate(p["images"][:2]):
+        y0 = top + i * (h + g)
+        im.paste(cover(load(f), W, h, cys[i]), (0, y0))
+        lab = (p.get("labels") or [None, None])[i]
+        if lab:
+            fl = font(SANSB, 21); t = lab.upper(); lw = d.textlength(t, font=fl)
+            d.rounded_rectangle([24, y0 + h - 58, 24 + lw + 28, y0 + h - 18], radius=20, fill=IVORY)
+            d.text((38, y0 + h - 50), t, font=fl, fill=INK)
+    ai_tag(d, W - 300, top + 16)
+    return im
+
+TEMPLATES = {"photo": t_photo, "duo": t_duo, "photo_only": t_photo_only, "mosaic4": t_mosaic4, "main": t_main, "grid4": t_grid4, "grid9": t_grid9, "single": t_single, "stack": t_stack,
              "split": t_split, "checklist": t_checklist, "diagnosis": t_diagnosis}
 
 # ---------------- share (OG) images ----------------

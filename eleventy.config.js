@@ -193,7 +193,14 @@ export default function (eleventyConfig) {
     // (full card width), while phones keep the portrait 4:5 image. Opt-in per look; other articles unchanged.
     const land = !!l.imageLandscape;
     const tall = !land && String(l.imageRatio || "") === "45";
-    const img = land ? await artPicture(l.image, l.imageLandscape) : await imgShortcode(l.image, tall ? "(min-width: 768px) 620px, 100vw" : "(min-width: 1080px) 1000px, 100vw", `${tall ? "ratio-45" : "ratio-32"} no-chip`, "lazy", tall ? [500, 800, 1240] : [600, 1000, 1400]);
+    // v7 (2 Dec 2026, NYE rebuild): opt-in equal grid of shots of ONE design (shotsLayout: "grid").
+    // The main image plus every entry in l.shots ({image, caption}) render as equal portrait 4:5 cells:
+    // side by side from 480px up, stacked on small phones. Each image needs its own images.json entry.
+    const grid = l.shotsLayout === "grid" && asArray(l.shots).length > 0;
+    const cells = grid ? [{ image: l.image, caption: l.imageCaption }, ...asArray(l.shots)] : [];
+    const img = grid
+      ? `<div class="look-card__grid look-card__grid--${cells.length}">${(await Promise.all(cells.map(async (c) => `<figure class="look-card__cell">${await imgShortcode(c.image, "(min-width: 1080px) 500px, (min-width: 480px) 50vw, 100vw", "ratio-45 no-chip", "lazy", [500, 800, 1240])}${c.caption ? `<figcaption>${esc(c.caption)}</figcaption>` : ""}</figure>`))).join("")}</div>`
+      : land ? await artPicture(l.image, l.imageLandscape) : await imgShortcode(l.image, tall ? "(min-width: 768px) 620px, 100vw" : "(min-width: 1080px) 1000px, 100vw", `${tall ? "ratio-45" : "ratio-32"} no-chip`, "lazy", tall ? [500, 800, 1240] : [600, 1000, 1400]);
     // Optional second photo inside the same card (detailImage + detailCaption), e.g. a wider shot of the same set.
     const detail = l.detailImage ? `<figure class="look-card__detail">${await imgShortcode(l.detailImage, "(min-width: 768px) 620px, 100vw", "ratio-32 no-chip", "lazy", [500, 800, 1240])}${l.detailCaption ? `<figcaption>${esc(l.detailCaption)}</figcaption>` : ""}</figure>` : "";
     const pinMedia = site.url + (await imgSrc(l.image, 1000));
@@ -233,7 +240,7 @@ export default function (eleventyConfig) {
     <p class="look-card__eyebrow"><span class="visually-hidden">Look </span>${eyebrow}</p>
     <h3 class="look-card__title" id="${esc(anchor)}-title">${esc(l.title)}</h3>
   </header>
-  <figure class="look-card__fig${tall ? " look-card__fig--tall" : ""}${land ? " look-card__fig--land" : ""}">
+  <figure class="look-card__fig${tall && !grid ? " look-card__fig--tall" : ""}${land && !grid ? " look-card__fig--land" : ""}${grid ? " look-card__fig--grid" : ""}">
     ${img}
     ${detail}
     ${isAi ? `<figcaption class="ai-caption">AI-generated inspiration, not a product photo. <a href="/how-we-use-ai-images/">About our images</a></figcaption>` : ""}
