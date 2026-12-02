@@ -102,6 +102,25 @@ export default function (eleventyConfig) {
       + `</picture>${chip}</span>`;
   }
   eleventyConfig.addAsyncShortcode("heroPicture", heroPicture);
+  // Look Card art direction (v6): portrait 4:5 below 640px, landscape 3:2 from 640px up.
+  async function artPicture(portrait, landscape) {
+    const meta = imageMeta[portrait];
+    if (!meta) throw new Error(`[artPicture] Missing entry for "${portrait}" in src/_data/images.json`);
+    if (!imageMeta[landscape]) throw new Error(`[artPicture] Missing entry for "${landscape}" in src/_data/images.json`);
+    const m = await imageData(portrait, [500, 800, 1240]);
+    const d = await imageData(landscape, [600, 1000, 1400]);
+    const srcset = (arr) => arr.map((x) => `${x.url} ${x.width}w`).join(", ");
+    const big = d.jpeg[d.jpeg.length - 1];
+    const mq = "(max-width: 639px)";
+    const dsz = "(min-width: 1080px) 1000px, 100vw";
+    return `<span class="media ratio-art">`
+      + `<picture>`
+      + `<source type="image/webp" media="${mq}" srcset="${srcset(m.webp)}" sizes="100vw">`
+      + `<source type="image/jpeg" media="${mq}" srcset="${srcset(m.jpeg)}" sizes="100vw">`
+      + `<source type="image/webp" srcset="${srcset(d.webp)}" sizes="${dsz}">`
+      + `<img alt="${esc(meta.alt)}" src="${big.url}" srcset="${srcset(d.jpeg)}" sizes="${dsz}" width="${big.width}" height="${big.height}" loading="lazy" decoding="async">`
+      + `</picture></span>`;
+  }
   // URL of one JPEG width (for Pin it buttons and the saved list)
   const imgSrc = async (file, w = 800) => (await imageData(file, [w])).jpeg[0].url;
   eleventyConfig.addAsyncShortcode("imgSrc", imgSrc);
@@ -170,8 +189,11 @@ export default function (eleventyConfig) {
     const isAi = l.aiImage !== false && meta.ai;
     // Optional per-look image ratio (Red Christmas rebuild, 30 Nov 2026): imageRatio: "45" shows a
     // portrait 4:5 photo (capped width on desktop) instead of the default 3:2 landscape.
-    const tall = String(l.imageRatio || "") === "45";
-    const img = await imgShortcode(l.image, tall ? "(min-width: 768px) 620px, 100vw" : "(min-width: 1080px) 1000px, 100vw", `${tall ? "ratio-45" : "ratio-32"} no-chip`, "lazy", tall ? [500, 800, 1240] : [600, 1000, 1400]);
+    // v6 (2 Dec 2026, Intesar's rule): optional imageLandscape = a 3:2 landscape version shown at 640px and up
+    // (full card width), while phones keep the portrait 4:5 image. Opt-in per look; other articles unchanged.
+    const land = !!l.imageLandscape;
+    const tall = !land && String(l.imageRatio || "") === "45";
+    const img = land ? await artPicture(l.image, l.imageLandscape) : await imgShortcode(l.image, tall ? "(min-width: 768px) 620px, 100vw" : "(min-width: 1080px) 1000px, 100vw", `${tall ? "ratio-45" : "ratio-32"} no-chip`, "lazy", tall ? [500, 800, 1240] : [600, 1000, 1400]);
     // Optional second photo inside the same card (detailImage + detailCaption), e.g. a wider shot of the same set.
     const detail = l.detailImage ? `<figure class="look-card__detail">${await imgShortcode(l.detailImage, "(min-width: 768px) 620px, 100vw", "ratio-32 no-chip", "lazy", [500, 800, 1240])}${l.detailCaption ? `<figcaption>${esc(l.detailCaption)}</figcaption>` : ""}</figure>` : "";
     const pinMedia = site.url + (await imgSrc(l.image, 1000));
@@ -211,7 +233,7 @@ export default function (eleventyConfig) {
     <p class="look-card__eyebrow"><span class="visually-hidden">Look </span>${eyebrow}</p>
     <h3 class="look-card__title" id="${esc(anchor)}-title">${esc(l.title)}</h3>
   </header>
-  <figure class="look-card__fig${tall ? " look-card__fig--tall" : ""}">
+  <figure class="look-card__fig${tall ? " look-card__fig--tall" : ""}${land ? " look-card__fig--land" : ""}">
     ${img}
     ${detail}
     ${isAi ? `<figcaption class="ai-caption">AI-generated inspiration, not a product photo. <a href="/how-we-use-ai-images/">About our images</a></figcaption>` : ""}

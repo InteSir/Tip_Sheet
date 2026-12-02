@@ -193,7 +193,8 @@ for (const f of fs.readdirSync(pinDir).filter((f) => f.endsWith(".json"))) {
       "Nail Ideas & Nail Inspiration", "Renter-Friendly Small-Space Decor"];
     if (p.board && !BOARDS.includes(p.board)) problems.push(`${w}: board "${p.board}" is not one of the 5 launch boards`);
     if (/to match|shop the|affiliate|\$\d/i.test(`${p.title} ${p.description} ${p.headline || ""}`)) problems.push(`${w}: product/shopping wording in Pin copy`);
-    if (!["draft", "ready", "scheduled", "published"].includes(p.status)) problems.push(`${w}: bad status`);
+    // "scheduled-pending" (2 Dec 2026): approved and dated, to be scheduled on Pinterest once the page is live.
+    if (!["draft", "ready", "scheduled-pending", "scheduled", "published"].includes(p.status)) problems.push(`${w}: bad status`);
     if (p.title && p.title.length > 100) problems.push(`${w}: title over 100 characters`);
     if (p.description && p.description.length > 500) problems.push(`${w}: description over 500 characters`);
     const [pg, frag] = String(p.destination).split("#");
