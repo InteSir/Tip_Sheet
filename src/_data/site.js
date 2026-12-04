@@ -14,7 +14,7 @@ export default {
   locale: "en_US",
   language: "en",
   // Shown in the top strip on every page. Update each season.
-  announcement: { text: "New: 22 New Year\u2019s Eve nail ideas in gold, silver and chrome", url: "/nail-ideas/new-years-eve-nails/" },
+  announcement: { text: "New: 8 New Year\u2019s Eve nail ideas, from disco chrome to plum fireworks", url: "/nail-ideas/new-years-eve-nails/" },
 
   // Soft launch (Intesar, 26 Nov 2026): no products anywhere on the site.
   // While false, product cards, quick picks, match ratings and "shop" sections
@@ -105,15 +105,15 @@ export default {
     // layout: lead | tall | wide | square | landscape
     newThisWeek: [
       { layout: "lead", image: "nw-collage-winter-edit.jpg", label: "The winter edit", title: "Four moods for the cold months", text: "Red cat-eye, gold glitter fade, ballet-pink bows and a milky nude: the looks we keep coming back to this season, from party to Monday.", url: "/nail-ideas/", cta: "Browse all nail ideas" },
-      { layout: "tall", image: "nw-hair-burgundy-cateye.jpg", label: "Cat-eye after dark", title: "Velvet red that moves with you", text: "Plush magnetic shimmer that reads richer than flat red.", url: "/nail-ideas/new-years-eve-nails/#nye-red-velvet-cat-eye" },
-      { layout: "wide", image: "nw-flatlay-nye-sets.jpg", label: "New Year's Eve", title: "Five looks for one night", text: "Chrome, champagne glitter, gold foil, milky white and midnight navy, side by side.", url: "/nail-ideas/new-years-eve-nails/" },
+      { layout: "tall", image: "nye-06-goth-stiletto-profile.jpg", label: "Cat-eye after dark", title: "Near-black, one silver line", text: "A goth cat-eye on long stilettos: the line moves as your hands do.", url: "/nail-ideas/new-years-eve-nails/#nye-goth-cat-eye" },
+      { layout: "wide", image: "nye-01-disco-mosaic-two-hands-landscape.jpg", label: "New Year's Eve", title: "Eight looks for one night", text: "Disco chrome, plum fireworks, soft aurora cat-eye and a silver glitter fade.", url: "/nail-ideas/new-years-eve-nails/" },
       { layout: "square", image: "nw-moodboard-marble-gold.jpg", label: "Palette", title: "Nude, marble and a little gold", text: "Quiet neutrals with foil veining: the easy way into metallics.", url: "/browse/colour/nude/" },
-      { layout: "landscape", image: "nw-sweater-mug-champagne.jpg", label: "Everyday chrome", title: "Champagne chrome, on a Tuesday", text: "Gold's softer cousin works with knitwear as well as sequins.", url: "/nail-ideas/new-years-eve-nails/#nye-champagne-chrome" },
+      { layout: "landscape", image: "nw-sweater-mug-champagne.jpg", label: "Everyday chrome", title: "Champagne chrome, on a Tuesday", text: "Gold's softer cousin works with knitwear as well as sequins.", url: "/nail-ideas/short-christmas-nail-designs/#short-christmas-champagne-chrome-for-christmas-eve-to-new-ye" },
     ],
     vibe: [
       { title: "Red nails, red ribbon", url: "/nail-ideas/red-christmas-nail-ideas/", image: "hero-red-christmas.jpg", text: "Cherry French tips with tiny bows." },
       { title: "A window in the same red", url: "/home-decor/small-apartment-christmas-decor/#ribbon-garland", image: "decor-ribbon-garland.jpg", text: "A velvet ribbon garland for a small space." },
-      { title: "Champagne at home", url: "/nail-ideas/new-years-eve-nails/#gold-and-champagne", image: "nye-hero.jpg", text: "Gold and champagne nails for the countdown." },
+      { title: "Plum and gold for midnight", url: "/nail-ideas/new-years-eve-nails/#nye-plum-fireworks", image: "nye-02-plum-fireworks-on-knit-landscape.jpg", text: "Deep plum nails with fine gold fireworks." },
     ],
   },
 

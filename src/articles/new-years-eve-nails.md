@@ -1,504 +1,284 @@
 ---
-title: "New Year's Eve Nails: 22 Gold, Silver & Chrome Ideas"
+title: "New Year's Eve Nails: 8 Party Ideas, From Disco Chrome to Plum Fireworks"
 headline: "New Year's Eve nails,"
-headlineAccent: "in gold, silver and chrome"
+headlineAccent: "eight party ideas for midnight"
 kicker: "The New Year's Edit"
-description: "22 New Year's Eve nail ideas in gold, silver, chrome and cat-eye, each with its shape, finish and three ways to get it: press-on, DIY or salon."
+description: "Eight New Year's Eve nail ideas for the party: disco-ball silver chrome, plum with gold fireworks, black and gold leaf, soft aurora, polka-dot and goth cat-eyes, navy starbursts and a silver glitter fade, each with its shape, finish and how to get it as a press-on, at home or at the salon."
 section: nail-ideas
-date: 2026-11-30
-updated: 2026-11-30
-hero: nye-hero.jpg
-occasion: [new-years, winter]
+date: 2026-11-30T00:00:00.000Z
+updated: 2026-12-02T00:00:00.000Z
+# Rebuilt 2 Dec 2026 (v7, "Article A"); v7.1 same day: one photo per card (grid cards removed), varied hand compositions. Hero = no-hands still life of loose press-on tips; never a Look Card, never a Pin.
+# Look ids kept from the old 22-look article so existing links still land: nye-disco-mosaic, nye-black-gold-foil,
+# nye-aurora-cat-eye, nye-polka-dot-cat-eye, nye-goth-cat-eye, nye-navy-starburst. New: nye-plum-fireworks, nye-silver-glitter-fade.
+# Primary keyword "new years eve nails", secondary "nye nails". No year in the title (Trends has no data for "2027").
+hero: nye-hero-still-life.jpg
+# Phones (<640px) get a 4:5 crop of the still life.
+heroMobile: nye-hero-still-life-mobile.jpg
+occasion:
+  - new-years
+  - winter
 pageType: listicle
-pinPackage: seasonal
-
 groups:
-  - id: gold-and-champagne
-    title: "Gold & champagne"
-    intro: "The classic toast. Warm metallics and soft glitter that flatter every skin tone and photograph beautifully under party lights."
-  - id: silver-disco-and-chrome
-    title: "Silver, disco & chrome"
-    intro: "Cool, reflective and made for the dance floor. These are the looks that catch every flash at midnight."
+  - id: party-metallics
+    title: "Mirror, foil & fireworks"
+    intro: "The looks that catch every camera flash at midnight: tiled silver, gold fireworks on deep plum, and black with real-looking gold leaf."
   - id: cat-eye-after-dark
     title: "Cat-eye after dark"
-    intro: "Magnetic finishes that shift as your hands move. Cat-eye is the finish Pinterest searchers are chasing hardest this season, and it reads as party-ready without a single sequin."
-  - id: midnight-and-jewel-tones
-    title: "Midnight & jewel tones"
-    intro: "For anyone who wants the glamour without the glitter overload. Deep navy, plum, burgundy and emerald feel rich, grown-up and right for the whole of winter."
-  - id: party-ready-easy-wins
-    title: "Party-ready & easy wins"
-    intro: "Low-effort looks that still feel like an occasion. Ideal if you are doing your own nails on December 31 with an hour to spare."
-
+    intro: "Magnetic shimmer that moves as your hands do. Three very different takes: a soft, sheer aurora glow, a polka-dot cat-eye and a goth stiletto with one silver line."
+  - id: stars-and-sparkle
+    title: "Stars & sparkle"
+    intro: "Midnight navy with silver starbursts, and the easiest glitter look in this list, for anyone doing their own nails on December 31."
 looks:
-  # == A. Gold & champagne ==
-  - id: nye-champagne-micro-french
-    group: gold-and-champagne
-    title: "Champagne micro French"
-    image: nye-01.jpg
+  # == Mirror, foil & fireworks ==
+  - id: nye-disco-mosaic
+    group: party-metallics
+    title: "Disco-ball silver chrome mosaic"
+    image: nye-01-disco-mosaic-two-hands.jpg
+    imageLandscape: nye-01-disco-mosaic-two-hands-landscape.jpg
+    imageRatio: "45"
+    shape: squoval
+    length: short
+    finish:
+      - chrome
+    colour:
+      - silver
+    style:
+      - nail-art
+    text: "<p>Your nails as tiny mirror balls. Every nail is covered in mirror-silver squares about 1.5 mm across, with fine dark lines between them like grout, so the surface breaks light into separate flashes instead of one smooth reflection. That is why it shows up so well in party photos. It works best short (a 2–3 mm free edge on a squoval) because the tiles stay neat and the set is sturdy enough for a night of dancing. It's loud on purpose, so keep rings and bracelets simple.</p><p>If you want a warmer metal with no pattern at all, see the <a href=\"/nail-ideas/short-christmas-nail-designs/#short-christmas-champagne-chrome-for-christmas-eve-to-new-ye\">champagne mirror chrome</a> in our short Christmas edit.</p>"
+    ways:
+      pressOn: "Look for a silver chrome set described as mosaic, disco or faceted. Check photos taken in daylight: on many sets the tiles are only printed, and they look flat next to real foil tiles. Keep chrome in the tray until you apply it, because it scratches."
+      diy: "Over a cured silver chrome base, press on mirror-silver mosaic flakes or chrome foil cut into small squares, leaving hairline gaps. Seal with a thick layer of builder gel or top coat so the edges don't catch on hair or fabric."
+      salon: "Short squoval, mirror-silver chrome tiles about 1.5 mm on every nail with fine dark grout lines, sealed under builder gel."
     aiImage: true
+    swatches:
+      - "#D8DADF"
+      - "#A9ADB5"
+      - "#3A3D44"
+    difficulty: press-on
+    bestFor: "Dance floors and party photos; short nails that need to survive the night"
+  - id: nye-plum-fireworks
+    group: party-metallics
+    title: "Plum noir with gold fireworks"
+    image: nye-02-plum-fireworks-on-knit.jpg
+    imageLandscape: nye-02-plum-fireworks-on-knit-landscape.jpg
+    imageRatio: "45"
     shape: round
     length: short
-    finish: [glitter]
-    colour: [nude, gold]
-    style: [french-tip, minimal]
-    swatches: ["#F1E4D8", "#D9C08A", "#C9A46A"]
-    difficulty: press-on
-    bestFor: "First-timers, short nails, office"
-    text: "<p>The quietest way to say it's a celebration: a milky base that's office-ready on December 30, with a whisper of champagne glitter at the tip. Keep the tip thin; the finer the line, the more expensive it looks.</p>"
+    finish:
+      - glossy
+    colour:
+      - purple
+      - gold
+    style:
+      - nail-art
+    text: "<p>Deep, glossy plum (close to #4B1C3F, darker than berry and warmer than black) with one fine gold firework burst on the middle and ring nails. The other three nails stay plain, which keeps the fireworks feeling like a detail rather than a pattern. Plum had the strongest live search signal of any color we checked for this season, and it sits between red and purple, so it's easy to wear.</p><p>Short round nails are the easiest shape for the bursts: the curved tip frames them like a patch of night sky. If you'd rather have fireworks on every nail, the navy starbursts further down do exactly that in silver.</p>"
     ways:
-      pressOn: "Look for a short round or almond French set with a pearly base and a fine glitter tip, sized so each tip sits flush."
-      diy: "Paint a sheer milky base, then use a striper brush or the edge of a silicone stamper to add a hairline tip of champagne glitter polish before your top coat."
-      salon: "Ask for a micro French in champagne glitter over a milky sheer base, with the tip kept to about a millimeter."
-
-  - id: nye-champagne-chrome
-    group: gold-and-champagne
-    title: "Champagne chrome, full nail"
-    image: nye-02.jpg
+      pressOn: "Look for a short deep plum or aubergine set, then add one gold firework decal or water slide to the middle and ring nails before sealing with a clear top coat. Ready-made plum sets with fine gold line art exist but are less common than gold glitter versions."
+      diy: "Two coats of deep plum. For each burst, place a tiny gold dot in the center, then pull 10–14 thin lines outward with a gold striping brush, varying the length slightly. Let it dry fully, then top coat."
+      salon: "Short round, glossy deep plum, with one fine gold firework burst on the middle and ring nails only."
     aiImage: true
-    shape: square
-    length: short
-    finish: [chrome]
-    colour: [gold, nude]
-    style: [minimal]
-    swatches: ["#E8D3B0", "#C9A46A", "#A98552"]
-    difficulty: press-on
-    bestFor: "Short nails, minimalists, sequin outfits"
-    text: "<p>Gold's softer, more wearable cousin. Champagne chrome reflects the room instead of competing with your outfit, so it works with sequins, satin or a plain black dress, and looks deliberate on short nails.</p>"
-    ways:
-      pressOn: "Choose a solid champagne or soft-gold chrome set; chrome press-ons show scratches easily, so keep them in their tray until the day."
-      diy: "Over a cured nude base, cure a no-wipe gel top coat, rub on champagne chrome powder with a silicone tool, then dust off, cap the edges and seal."
-      salon: "Ask for a champagne or rose-gold chrome powder over a nude gel base on short square or almond nails."
-
+    swatches:
+      - "#4B1C3F"
+      - "#C9A46A"
+    difficulty: diy
+    bestFor: "Anyone who wants gold without glitter; short round nails"
   - id: nye-black-gold-foil
-    group: gold-and-champagne
-    title: "Black with gold foil veining"
-    image: nye-03.jpg
-    aiImage: true
+    group: party-metallics
+    title: "Black with gold leaf foil"
+    image: nye-03-black-gold-foil-coupe.jpg
+    imageLandscape: nye-03-black-gold-foil-coupe-landscape.jpg
+    imageRatio: "45"
     shape: oval
     length: medium
-    finish: [glossy, foil]
-    colour: [black, gold]
-    style: [nail-art]
-    swatches: ["#141214", "#C9A46A", "#E2C98F"]
+    finish:
+      - glossy
+      - foil
+    colour:
+      - black
+      - gold
+    style:
+      - nail-art
+    text: "<p>The classic black-and-gold toast. A glossy black base (close to #141214) with three to five irregular flakes of gold leaf on each nail, placed off-center so no two nails match exactly. Torn edges look more expensive than neat shapes, and a medium oval gives the foil room without looking crowded. It's the one black-and-gold look in this edit, and it goes with almost any party outfit.</p>"
+    ways:
+      pressOn: "Black and gold foil press-ons are easy to find. Choose a set where the foil sits under the top coat, not on top of it, so it doesn't flake off by midnight."
+      diy: "Over two coats of black, dab foil adhesive (or a tacky gel layer) where you want each flake, press on torn gold leaf with tweezers, brush off the excess and seal with two coats of top coat."
+      salon: "Medium oval, glossy black with 3–5 irregular gold leaf flakes per nail, sealed under gel top coat."
+    aiImage: true
+    swatches:
+      - "#141214"
+      - "#C9A46A"
+      - "#E3C27A"
     difficulty: press-on
-    bestFor: "Black-tie parties, medium nails, statement looks"
-    text: "<p>The classic New Year's pairing, kept from looking like a costume by broken, marbled foil lines that catch the light unevenly. Wear it on every nail or save it for two accents on a plain black set.</p>"
-    ways:
-      pressOn: "Look for a glossy black set with gold foil detail; foil on just a few accent nails still reads as the look."
-      diy: "Over a glossy black base, apply a thin layer of foil adhesive or tacky gel in loose lines, press gold transfer foil onto it, peel, then seal with top coat."
-      salon: "Ask for gel black with gold foil veining, applied in thin broken lines rather than full patches."
-
-  - id: nye-nude-gold-line
-    group: gold-and-champagne
-    title: "Minimal nude with a single gold line"
-    image: nye-04.jpg
-    aiImage: true
-    shape: squoval
-    length: short
-    finish: [glossy]
-    colour: [nude, gold]
-    style: [minimal]
-    swatches: ["#E6C3B9", "#D9B8A6", "#C9A46A"]
-    difficulty: diy
-    bestFor: "DIY beginners, office, short nails"
-    text: "<p>A nude you'd wear any day, plus one fine gold line that turns it into an occasion. The easiest look here to do yourself. Vertical lines lengthen short nails; a line across the tip reads more Art Deco.</p>"
-    ways:
-      pressOn: "Wear a plain nude set and add a strip of gold striping tape or a gold line decal to each nail before a clear top coat."
-      diy: "Over a dry nude base, lay a strip of gold striping tape, trim it at the free edge, then seal the whole nail with top coat so the tape doesn't lift."
-      salon: "Ask for a sheer nude with one hand-painted gold line per nail, placed the same way on every finger."
-
-  - id: nye-gold-chevron
-    group: gold-and-champagne
-    title: "Neo Deco gold chevron tips"
-    image: nye-05.jpg
-    aiImage: true
-    shape: almond
-    length: medium
-    finish: [chrome, glossy]
-    colour: [nude, black, gold]
-    style: [french-tip, nail-art]
-    swatches: ["#E6C3B9", "#141214", "#C9A46A"]
-    difficulty: salon
-    bestFor: "Art Deco fans, medium nails, themed parties"
-    text: "<p>A nod to the 1920s that feels modern rather than fancy dress. The chevron tip lengthens the nail and the gold chrome edge gives a crisp, architectural finish. Almond echoes the point; square works too.</p>"
-    ways:
-      pressOn: "A ready-made set is hard to find; the nearest route is painting chevron tips over a plain nude set, which is a nail-art job."
-      diy: "Use chevron nail vinyls as stencils to paint black tips, then trace a fine line of no-wipe gel along the edge, cure, and rub on gold chrome powder before sealing."
-      salon: "Show your tech this card and ask for Art Deco chevron tips in black, outlined in gold chrome, on a nude base."
-
-  - id: nye-champagne-bubbles
-    group: gold-and-champagne
-    title: "Champagne bubble glitter dots"
-    image: nye-06.jpg
-    aiImage: true
-    shape: round
-    length: short
-    finish: [glitter, glossy]
-    colour: [nude, gold]
-    style: [nail-art]
-    swatches: ["#F1E4D8", "#D9C08A", "#B08442"]
-    difficulty: diy
-    bestFor: "Short nails, playful looks, house parties"
-    text: "<p>Bubbles rising up a champagne flute: small glitter dots, larger at the tip and tiny towards the cuticle, for movement without heavy glitter. Cheerful rather than formal, so it suits a house party more than a gala.</p>"
-    ways:
-      pressOn: "Ready-made sets are rare; a sheer nude set with a gold glitter accent is the nearest swap, or add dots on top yourself."
-      diy: "Over a sheer nude base, use a dotting tool to place dots of gold glitter polish, bigger near the free edge and smaller towards the cuticle, then seal."
-      salon: "Ask for gold and holographic glitter dots graduated from tip to cuticle over a sheer nude."
-
-  # == B. Silver, disco & chrome ==
-  - id: nye-disco-mosaic
-    group: silver-disco-and-chrome
-    title: "Disco-ball silver chrome mosaic"
-    image: nye-07.jpg
-    aiImage: true
-    shape: squoval
-    length: short
-    finish: [chrome]
-    colour: [silver]
-    style: [nail-art]
-    swatches: ["#D8DADF", "#A9ADB5", "#6E727A"]
-    difficulty: press-on
-    bestFor: "Dance floors, statement looks, short or medium nails"
-    text: "<p>Your nails as tiny mirror balls. The tiled effect breaks the light into flashes, so this is the look that shows up on camera. It's loud by design; keep jewelry simple.</p>"
-    ways:
-      pressOn: "Look for a silver chrome set with a mosaic or faceted pattern, or wear plain silver chrome with mosaic accents on one or two nails."
-      diy: "Over cured silver chrome, draw a fine grid in black or gray gel with a liner brush, or press on mosaic-style silver flakes, then seal with top coat."
-      salon: "Ask for silver chrome with a hand-drawn grid or mirror-flake mosaic, at least on the accent nails."
-
-  - id: nye-silver-chrome-french
-    group: silver-disco-and-chrome
-    title: "Silver chrome French on short almond"
-    image: nye-08.jpg
-    aiImage: true
-    shape: almond
-    length: short
-    finish: [chrome]
-    colour: [white, silver]
-    style: [french-tip]
-    swatches: ["#F3EEEA", "#D8DADF", "#A9ADB5"]
-    difficulty: press-on
-    bestFor: "Short nails, office, first-timers"
-    text: "<p>A French manicure with the volume turned up just enough: a clean milky base and a silver chrome tip that feels like a night out. Short almond is the most flattering length, so no extensions needed.</p>"
-    ways:
-      pressOn: "Choose a short almond French set with a silver chrome tip; check the smile line is thin and even across the sizes you use."
-      diy: "Paint no-wipe gel top coat onto the tips with a liner brush, cure, rub silver chrome powder onto the tips only, then dust off and seal."
-      salon: "Ask for a chrome French in silver over a milky base on short almond nails."
-
-  - id: nye-milky-white-chrome
-    group: silver-disco-and-chrome
-    title: "Milky white chrome almond"
-    image: nye-09.jpg
-    aiImage: true
-    shape: almond
-    length: medium
-    finish: [chrome]
-    colour: [white]
-    style: [minimal]
-    swatches: ["#F6F1EC", "#E9E3DE", "#D8DADF"]
-    difficulty: press-on
-    bestFor: "Minimalists, any outfit, wearing into January"
-    text: "<p>Glazed, pearly and quietly reflective, milky white chrome goes with everything you might wear on the night. It catches light without screaming metallic, and carries straight into January.</p>"
-    ways:
-      pressOn: "Look for a milky white or pearl chrome almond set; a pearly French version works too if you prefer a softer tip."
-      diy: "Over a cured milky white base, apply and cure a no-wipe top coat, rub on a pearl or white chrome powder with a silicone tool, then dust off and seal."
-      salon: "Ask for a milky white gel with pearl chrome powder, the 'glazed' version rather than a mirror finish."
-    trend: "Pinterest reported +1,402% search growth for milky white chrome almond nails (Beauty Trend Report, Oct 2026)"
-
-  - id: nye-jelly-pink-chrome
-    group: silver-disco-and-chrome
-    title: "Jelly pink chrome"
-    image: nye-10.jpg
-    aiImage: true
-    shape: squoval
-    length: short
-    finish: [jelly, chrome]
-    colour: [pink]
-    style: []
-    swatches: ["#F2C4CE", "#E8A6B6", "#F6E3E8"]
-    difficulty: press-on
-    bestFor: "Pink lovers, short nails, soft glam"
-    text: "<p>Shine without silver or gold. The sheer pink jelly lets your natural nail show through, and the chrome sheen gives it a glassy, just-glazed glow. Lovely with pink, red or metallic outfits.</p>"
-    ways:
-      pressOn: "Choose a sheer pink jelly set with a chrome or glazed finish; translucent sets show any glue bubbles, so apply glue thinly."
-      diy: "Build two thin coats of a sheer pink gel, then apply and cure a no-wipe top coat, rub on a pearl or pink chrome powder, and seal."
-      salon: "Ask for a sheer pink jelly gel with a pearl chrome powder on top."
-    trend: "Pinterest reported +1,469% search growth for jelly pink chrome nails (Beauty Trend Report, Oct 2026)"
-
-  # == C. Cat-eye after dark ==
-  - id: nye-red-velvet-cat-eye
-    group: cat-eye-after-dark
-    title: "Red velvet cat-eye, short almond"
-    image: nye-11.jpg
-    aiImage: true
-    shape: almond
-    length: short
-    finish: [cat-eye, velvet]
-    colour: [red]
-    style: []
-    swatches: ["#7A1F3D", "#B8263F", "#4A1020"]
-    difficulty: press-on
-    bestFor: "Short nails, red-lip looks, Christmas into New Year's"
-    text: "<p>The look that bridges Christmas and New Year's without feeling repeated. Velvet cat-eye has a plush shimmer that moves with your hands, so one red reads far richer than a flat crème. Short almond keeps it chic.</p>"
-    ways:
-      pressOn: "Pick a dark red velvet or cat-eye set in a short almond; the shimmer is fixed in place, so check the effect looks even across all ten nails."
-      diy: "Over a cured base, apply red magnetic gel, sweep the flat side of a magnet just above the nail for a velvet effect, then cure straight away, one nail at a time."
-      salon: "Ask for a red velvet magnetic gel, fully activated so the shimmer covers the whole nail."
-    trend: "Pinterest reported +735% search growth for dark red cat eye nail designs (Beauty Trend Report, Oct 2026)"
-
-  - id: nye-polka-dot-cat-eye
-    group: cat-eye-after-dark
-    title: "Polka-dot cat-eye"
-    image: nye-12.jpg
-    aiImage: true
-    shape: almond
-    length: medium
-    finish: [cat-eye]
-    colour: [pink, brown]
-    style: [nail-art]
-    swatches: ["#E8C4C4", "#B79C8E", "#5A3A2E"]
-    difficulty: press-on
-    bestFor: "Trend-watchers, playful glam, medium nails"
-    text: "<p>A breakout Pinterest search this season: soft pink or taupe cat-eye topped with neat brown dots. Playful, a little retro and far less expected than glitter. Keep the dots small so the shimmer shows between them.</p>"
-    ways:
-      pressOn: "Polka-dot cat-eye sets are scarce; a plain pink or taupe cat-eye set plus a dotting tool and brown polish gets you most of the way."
-      diy: "Create the cat-eye first (magnetic gel, magnet held close, cure immediately), because the effect is locked once cured, then add brown gel dots with a dotting tool, cure and seal."
-      salon: "Ask for a pink or taupe cat-eye base with small hand-dotted brown polka dots on top."
-    trend: "Pinterest reported +1,585% search growth for polka dot cat eye nails, the largest nail figure in its report (Beauty Trend Report, Oct 2026)"
-
-  - id: nye-goth-cat-eye
-    group: cat-eye-after-dark
-    title: "Goth cat-eye in black cherry"
-    image: nye-13.jpg
-    aiImage: true
-    shape: square
-    length: short
-    finish: [cat-eye]
-    colour: [burgundy, black]
-    style: []
-    swatches: ["#2A0E16", "#5C1A2B", "#141214"]
-    difficulty: press-on
-    bestFor: "Dark glam, all-black outfits, short or medium nails"
-    text: "<p>For the person who skips gold entirely. A black-cherry base with a glinting magnetic band looks like dark glass: moody but unmistakably dressed up, especially with all black and a deep red lip.</p>"
-    ways:
-      pressOn: "Choose a dark cat-eye set in black cherry or oxblood; a little extra length helps the band show."
-      diy: "Over a cured black or deep burgundy base, apply a dark-red magnetic gel, hold the magnet close to the center of the nail until a band forms, then cure immediately."
-      salon: "Ask for a black-cherry cat-eye with a narrow centered band, over a black base for extra depth."
-    trend: "Pinterest reported +911% search growth for goth cat eye nails (Beauty Trend Report, Oct 2026)"
-
+    bestFor: "Black-tie parties and all-black outfits; medium nails"
+  # == Cat-eye after dark ==
   - id: nye-aurora-cat-eye
     group: cat-eye-after-dark
-    title: "Aurora cat-eye"
-    image: nye-14.jpg
-    aiImage: true
-    shape: oval
-    length: medium
-    finish: [cat-eye]
-    colour: [purple, blue, pink]
-    style: []
-    swatches: ["#3B2F5C", "#6FA3C7", "#C98FB8"]
-    difficulty: press-on
-    bestFor: "Celestial looks, statement nails, party photos"
-    text: "<p>The northern lights on a nail. Aurora cat-eye shifts between violet, blue and pink as you move, which feels celestial without a star decal in sight. A dark base makes the colors glow; a sheer base keeps it softer.</p>"
-    ways:
-      pressOn: "Look for an aurora or rainbow cat-eye set; handmade sets vary, so check the photos show real nails rather than renders."
-      diy: "Over a cured dark base, apply an iridescent or multi-chrome magnetic gel, hold the magnet close until the shimmer gathers, cure immediately, then seal."
-      salon: "Ask for an aurora or multi-chrome cat-eye over a dark base, with the shimmer pulled into a soft glow."
-    trend: "Pinterest reported +895% search growth for aurora cat eye nails (Beauty Trend Report, Oct 2026)"
-
-  - id: nye-two-tone-cat-eye
-    group: cat-eye-after-dark
-    title: "Two-tone cat-eye"
-    image: nye-15.jpg
-    aiImage: true
+    title: "Soft aurora cat-eye"
+    image: nye-04-soft-aurora-mug.jpg
+    imageLandscape: nye-04-soft-aurora-mug-landscape.jpg
+    imageRatio: "45"
     shape: almond
     length: medium
-    finish: [cat-eye]
-    colour: [gold, black]
-    style: [nail-art]
-    swatches: ["#C9A46A", "#141214", "#6F605B"]
+    finish:
+      - cat-eye
+      - jelly
+    colour:
+      - purple
+      - blue
+    style:
+      - minimal
+    text: "<p>The softer side of the aurora trend. Instead of a bright beam over black, this is a sheer smoky-gray jelly (about 40% opacity) with an aurora magnetic layer spread flat across the nail, so you get a diffused glow that moves from violet to teal to pale gold as your hand turns, with no sharp line and no visible glitter. The translucency is what makes it look like light under ice.</p><p>Pinterest's 2026 beauty trend report listed aurora cat-eye nails among its fastest-growing beauty searches, and the sheer versions are where most of the recent nail-blog coverage has landed. A medium almond shows the color shift best.</p>"
+    ways:
+      pressOn: "Search for aurora or northern-lights cat-eye sets and check that the base is sheer, not solid black. Handmade sets vary a lot, so look for photos that show the color change on a real hand."
+      diy: "Over a cured sheer gray jelly, apply a thin coat of aurora magnetic gel and hold the magnet flat and slightly away from the nail, moving it in small circles to spread the shimmer instead of pulling a line. Cure straight away, one nail at a time, then add a satin-gloss top coat."
+      salon: "Medium almond, sheer smoky-gray jelly base with an aurora cat-eye diffused flat: no beam, no visible glitter, satin-gloss finish."
+    aiImage: true
+    swatches:
+      - "#8C8A8E"
+      - "#7D6BB5"
+      - "#5FA3A0"
     difficulty: salon
-    bestFor: "Nail-art lovers, salon regulars, trend-forward looks"
-    text: "<p>Two magnetic shades on one nail, split down the middle or diagonally. It's the newest cat-eye idea here and still rare, which is why it gets noticed. Gold against black is the most New Year's pairing.</p>"
-    ways:
-      pressOn: "Ready-made two-tone sets are hard to find; wearing two contrasting cat-eye sets, one shade per nail, is the closest press-on route."
-      diy: "Apply magnetic gel to one half, set the shimmer with the magnet and cure, then repeat on the other half with the second shade; curing each half separately keeps the line crisp."
-      salon: "Show your tech this card and ask for a two-tone cat-eye split, with each half magnetized and cured separately."
-    trend: "Pinterest reported +515% search growth for two-tone cat eye nails (Beauty Trend Report, Oct 2026)"
-
-  # == D. Midnight & jewel tones ==
-  - id: nye-navy-starburst
-    group: midnight-and-jewel-tones
-    title: "Midnight navy with silver starbursts"
-    image: nye-16.jpg
-    aiImage: true
-    shape: square
-    length: short
-    finish: [glossy, glitter]
-    colour: [blue, silver]
-    style: [nail-art]
-    swatches: ["#141B33", "#1F2A4D", "#D8DADF"]
-    difficulty: diy
-    bestFor: "Alternatives to black and gold, short or medium nails"
-    text: "<p>The midnight sky, minus the clichés. Deep navy is softer than black but just as dramatic, and tiny silver starbursts on the accent nails feel like the moment the clock strikes. A fresh alternative to black and gold.</p>"
-    ways:
-      pressOn: "Wear a solid navy set and add silver star nail stickers to two nails under a clear top coat."
-      diy: "Paint two coats of deep navy, then add starbursts with a fine liner brush in silver (a dot with thin lines radiating out) or use silver star stickers, and seal."
-      salon: "Ask for a glossy midnight navy with hand-painted silver starbursts on the ring and middle fingers."
-
-  - id: nye-plum-velvet
-    group: midnight-and-jewel-tones
-    title: "Plum noir velvet"
-    image: nye-17.jpg
-    aiImage: true
-    shape: oval
-    length: short
-    finish: [velvet, cat-eye]
-    colour: [purple]
-    style: [minimal]
-    swatches: ["#3A1A33", "#5B2A4E", "#8A4A73"]
-    difficulty: press-on
-    bestFor: "Short nails, moody glam, winter-long wear"
-    text: "<p>Plum is the jewel tone of the season, and velvet makes it look expensive. It sits between burgundy and black, dark and luxurious without being severe. Short oval keeps it wearable well past New Year's Day.</p>"
-    ways:
-      pressOn: "Look for a deep plum velvet or duochrome set; short oval or squoval sets are the most wearable."
-      diy: "Over a cured dark base, apply a plum magnetic gel, sweep the flat side of a magnet broadly just above the nail for an all-over velvet, then cure immediately."
-      salon: "Ask for a plum velvet magnetic gel, fully activated, on short oval nails."
-    trend: "Pinterest Palette-linked searches for dark plum nails grew +220%, as reported by NewBeauty (2026)"
-
-  - id: nye-burgundy-chrome-french-bows
-    group: midnight-and-jewel-tones
-    title: "Burgundy chrome French with crystal bows"
-    image: nye-18.jpg
-    aiImage: true
+    bestFor: "Anyone who finds chrome too loud; medium almond nails"
+  - id: nye-polka-dot-cat-eye
+    group: cat-eye-after-dark
+    title: "Midnight polka-dot cat-eye"
+    image: nye-05-polka-dot-clasped.jpg
+    imageLandscape: nye-05-polka-dot-clasped-landscape.jpg
+    imageRatio: "45"
     shape: almond
     length: medium
-    finish: [chrome]
-    colour: [burgundy, nude]
-    style: [french-tip, coquette]
-    swatches: ["#5C1A2B", "#7A1F3D", "#E6C3B9"]
-    difficulty: press-on
-    bestFor: "Coquette fans, dinner parties, medium nails"
-    text: "<p>The grown-up take on the coquette bow trend. Burgundy chrome tips feel rich and wintry, and a couple of crystal bows add sparkle without glitter. Keep bows to one or two nails per hand.</p>"
+    finish:
+      - cat-eye
+    colour:
+      - black
+      - silver
+    style:
+      - nail-art
+    text: "<p>A charcoal-black cat-eye (close to #2B2B30) with a soft silver shimmer band, scattered with small mirror-silver dots about 1.5 mm across. The dots sit on top of the moving shimmer, so the nail looks different from every angle. Polka-dot cat-eye was another big riser in Pinterest's 2026 beauty trend report.</p><p>This is the no-red version: our <a href=\"/nail-ideas/red-christmas-nail-ideas/#red-christmas-cranberry-polka-dot-cat-eye\">cranberry polka-dot cat-eye</a> covers Christmas, and this one switches to charcoal and silver for the countdown. For a quieter take, use fewer dots, or try a champagne cat-eye with a frame of tiny black dots.</p>"
     ways:
-      pressOn: "Look for a burgundy chrome French set with bow accents; 3D charms can catch on knitwear, so press firmly and avoid soaking for the first day."
-      diy: "Paint burgundy tips, cure a no-wipe top coat, rub on chrome powder and seal, then set small crystal bow charms with gel or nail glue."
-      salon: "Ask for a burgundy chrome French on a nude base with crystal bow charms on the accent nails."
-
-  - id: nye-emerald-velvet
-    group: midnight-and-jewel-tones
-    title: "Emerald velvet with a gold accent nail"
-    image: nye-19.jpg
+      pressOn: "Dark cat-eye press-ons are easy to find; polka-dot versions are rarer. Add small flat silver studs or dots with a dotting tool before you seal the set."
+      diy: "Over a cured black base, apply charcoal magnetic gel, hold the magnet close to pull a soft band across the middle and cure. Add silver chrome dots with a dotting tool (or tiny flat studs), keeping the spacing even, then seal."
+      salon: "Medium almond, charcoal-black cat-eye with a soft silver band and small mirror-silver dots scattered over each nail."
     aiImage: true
-    shape: squoval
-    length: short
-    finish: [velvet, cat-eye, chrome]
-    colour: [green, gold]
-    style: []
-    swatches: ["#173B2E", "#2F4A3E", "#C9A46A"]
+    swatches:
+      - "#2B2B30"
+      - "#BFC3C7"
     difficulty: press-on
-    bestFor: "Jewel-tone lovers, velvet dresses, Christmas into New Year's"
-    text: "<p>Emerald and gold feel opulent, and the velvet finish keeps the green deep rather than festive. One gold accent per hand lifts it from Christmas to party. Especially good against velvet or satin.</p>"
+    bestFor: "Playful parties; anyone who likes pattern but not glitter"
+  - id: nye-goth-cat-eye
+    group: cat-eye-after-dark
+    title: "Goth cat-eye stiletto, one silver line"
+    image: nye-06-goth-stiletto-profile.jpg
+    imageLandscape: nye-06-goth-stiletto-profile-landscape.jpg
+    imageRatio: "45"
+    shape: stiletto
+    length: long
+    finish:
+      - cat-eye
+    colour:
+      - black
+      - burgundy
+    style:
+      - minimal
+    text: "<p>For anyone who skips gold entirely. Long stilettos (8–10 mm of free edge) in a near-black with a black-cherry undertone (close to #2A0A12), and one crisp, cool-silver magnetic line down the center of each nail. The cherry only shows where the light hits, so it reads as black glass rather than red. Pinterest's 2026 report flagged goth cat-eye nails as a fast-rising search, and the single silver line is the version independent nail blogs keep ranking first.</p><p>If you want the red turned up, see the <a href=\"/nail-ideas/red-christmas-nail-ideas/#red-christmas-black-cherry-glaze\">black cherry glaze</a> or the <a href=\"/nail-ideas/red-christmas-nail-ideas/#red-christmas-ruby-velvet-cat-eye\">ruby velvet cat-eye</a> in our red Christmas edit.</p>"
     ways:
-      pressOn: "Wear an emerald velvet set and swap each ring-finger nail for a gold chrome nail from a second set."
-      diy: "Create the emerald velvet with magnetic gel and a broadly moved magnet, curing immediately, then on the accent nail rub gold chrome powder onto a cured no-wipe top coat and seal."
-      salon: "Ask for emerald velvet magnetic gel with a gold chrome accent on each ring finger."
-
-  # == E. Party-ready & easy wins ==
-  - id: nye-cranberry-jelly
-    group: party-ready-easy-wins
-    title: "Iced cranberry glass"
-    image: nye-20.jpg
+      pressOn: "Long stiletto cat-eye sets are common. Look for a narrow line rather than a wide band, and size carefully: long press-ons lift if they're even slightly too wide."
+      diy: "Over a cured black base, apply a deep cherry or black magnetic gel. Hold a thin-line magnet close to the center of the nail for a few seconds until a sharp line forms, then cure immediately so it doesn't spread."
+      salon: "Long stiletto, near-black cat-eye with a black-cherry undertone and one crisp silver line down the center."
     aiImage: true
-    shape: round
-    length: short
-    finish: [jelly, glossy]
-    colour: [red]
-    style: [minimal]
-    swatches: ["#B8263F", "#8E1A30", "#D9566B"]
+    swatches:
+      - "#2A0A12"
+      - "#141214"
+      - "#C9CDD2"
     difficulty: press-on
-    bestFor: "Short nails, last-minute looks, any outfit"
-    text: "<p>A sheer red like stained glass or cranberry punch held up to the light. Festive and glossy with zero nail art, it's the easiest red on this list. Short and round keeps it fresh.</p>"
-    ways:
-      pressOn: "Choose a translucent red jelly set; apply glue in a thin, even layer, because bubbles show through sheer nails."
-      diy: "Build two or three thin coats of a sheer red jelly polish or gel for depth, then finish with a high-shine top coat."
-      salon: "Ask for a sheer cranberry jelly gel, built in thin layers so it stays translucent."
-    trend: "Pinterest reported +828% search growth for raspberry jelly nails, the closest official term (Beauty Trend Report, Oct 2026)"
-
-  - id: nye-icy-blue-chrome
-    group: party-ready-easy-wins
-    title: "Icy blue chrome French with snowflakes"
-    image: nye-21.jpg
-    aiImage: true
+    bestFor: "All-black outfits and dark glam; long nails"
+  # == Stars & sparkle ==
+  - id: nye-navy-starburst
+    group: stars-and-sparkle
+    title: "Midnight navy with silver starbursts"
+    image: nye-07-navy-starbursts-sweater.jpg
+    imageLandscape: nye-07-navy-starbursts-sweater-landscape.jpg
+    imageRatio: "45"
     shape: square
     length: short
-    finish: [chrome]
-    colour: [blue, white]
-    style: [french-tip, nail-art]
-    swatches: ["#BFD8E6", "#8FB5CC", "#F6F1EC"]
-    difficulty: press-on
-    bestFor: "Wearing into January, silver outfits, winter parties"
-    text: "<p>The New Year's look that keeps working all January. Icy blue chrome tips feel crisp next to silver, and a small snowflake or two on accent nails makes it wintry. Skip the snowflakes for a cleaner version.</p>"
+    finish:
+      - glossy
+      - glitter
+    colour:
+      - blue
+      - silver
+    style:
+      - nail-art
+    text: "<p>A night sky for your nails. Midnight navy (close to #1B2440) with a fine silver micro-shimmer suspended in the polish, then two or three thin silver starbursts per nail in three sizes, some running off the edge as if the sky carries on. Navy is softer than black next to silver jewelry and lasts well into January.</p><p>Where our <a href=\"/nail-ideas/short-christmas-nail-designs/#short-christmas-midnight-navy-single-snowflake\">one-snowflake navy</a> keeps to a single motif for Christmas, this one fills every nail with fireworks for the countdown.</p>"
     ways:
-      pressOn: "Look for an icy blue chrome or velvet French set; add snowflake decals to two nails if the set doesn't include them."
-      diy: "Make the icy blue chrome tips first and seal them, then paint small white snowflakes on top with a dotting tool and a fine liner (dot and drag), and seal again."
-      salon: "Ask for an icy blue chrome French with hand-painted white snowflakes on two nails."
-    trend: "Pinterest Palette-linked searches for icy blue chrome nails grew +235%, as reported by NewBeauty (2026)"
-
-  - id: nye-mismatched-metallic
-    group: party-ready-easy-wins
-    title: "Mismatched metallic mani"
-    image: nye-22.jpg
+      pressOn: "Navy shimmer press-ons are easy to find. Add silver starburst decals or water slides in two or three sizes, letting one or two run off the edge, then seal."
+      diy: "Two coats of navy, then a sheer coat of fine silver shimmer. Paint each starburst with a silver striping brush: a few long lines crossing at one point, with shorter lines between. Vary the sizes and seal."
+      salon: "Short square, midnight navy with a fine silver shimmer and 2–3 silver starbursts in three sizes on every nail."
     aiImage: true
-    shape: square
-    length: short
-    finish: [chrome]
-    colour: [gold, silver]
-    style: [mismatched]
-    swatches: ["#C9A46A", "#D8DADF", "#E8D3B0"]
-    difficulty: press-on
-    bestFor: "Can't-decide-between-gold-and-silver, short nails, fun"
-    text: "<p>Can't choose between gold and silver? Don't. Alternate them nail by nail, or wear one metal per hand. Keep the shape and length identical so it reads as one intentional manicure.</p>"
+    swatches:
+      - "#1B2440"
+      - "#C9CDD2"
+    difficulty: diy
+    bestFor: "Short square nails; a look that lasts into January"
+  - id: nye-silver-glitter-fade
+    group: stars-and-sparkle
+    title: "Silver glitter fade"
+    image: nye-08-glitter-fade-sequin.jpg
+    imageLandscape: nye-08-glitter-fade-sequin-landscape.jpg
+    imageRatio: "45"
+    shape: coffin
+    length: medium
+    finish:
+      - glitter
+    colour:
+      - nude
+      - silver
+    style:
+      - minimal
+    text: "<p>The easiest look here to do yourself, and one of the most forgiving. A sheer nude-pink base (close to #F1D3CC) fading into dense, fine silver glitter over the top 40% of each nail. Because the glitter thins out gradually, there's no line to get wrong, and regrowth barely shows if you keep it on into the new year. A medium coffin gives the fade the most room, but it works on almost any shape.</p>"
     ways:
-      pressOn: "Use a gold chrome and a silver chrome set in the same shape and length, then alternate nails or give each hand its own metal."
-      diy: "Rub gold chrome powder onto half the nails and silver onto the others, each over a cured no-wipe top coat, then dust off and seal all ten."
-      salon: "Ask for alternating gold and silver chrome, with the same base and shape on every nail."
-    trend: "Pinterest reported +125% search growth for nails with different colors on each hand (Pinterest Predicts 2026)"
-
+      pressOn: "Glitter-fade press-ons are widely available. Choose fine glitter rather than chunky flakes for a smoother fade, and check that the nude suits your skin tone in daylight."
+      diy: "Two coats of sheer nude-pink. Dab fine silver glitter polish onto the tips with a makeup sponge, then a second, lighter layer a little lower down so it fades. Finish with a thick top coat to smooth the glitter."
+      salon: "Medium coffin, sheer nude-pink fading into fine silver glitter over the top 40% of the nail."
+    aiImage: true
+    swatches:
+      - "#F1D3CC"
+      - "#C9CDD2"
+    difficulty: diy
+    bestFor: "Beginners doing their own nails; anyone who wants sparkle that grows out well"
 faq:
   - q: "How do I make press-on nails last through New Year's Eve?"
-    a: "Prep matters more than the set itself: push back cuticles, lightly buff, wipe the nails with alcohol, and choose the right size for each finger so the edges don't lift. For one night, adhesive tabs are gentler and easier to remove; for a long weekend, glue usually holds better. Our <a href=\"/press-on-nails/problem-solver/\">press-on troubleshooting guide</a> covers lifting, pop-offs and sizing."
+    a: "Prep matters more than the set itself: push back cuticles, lightly buff, wipe the nails with alcohol and choose the right size for each finger so the edges don't lift. For one night, adhesive tabs are gentler and easier to remove; for a long weekend, glue usually holds better. Apply them a day ahead so you know they've settled. Our <a href=\"/press-on-nails/problem-solver/\">press-on troubleshooting guide</a> covers lifting, pop-offs and sizing."
   - q: "What's the difference between chrome and metallic nail polish?"
     a: "Chrome is usually a fine powder rubbed onto a cured gel top coat, which gives a smooth, mirror-like reflection. Metallic polish has shimmer suspended in the formula, so it looks bright but not reflective. Chrome press-ons skip the powder step entirely."
-  - q: "Can I do cat-eye or velvet nails at home?"
-    a: "Yes, if you already use gel. Apply magnetic gel over a cured base, hold a magnet just above the nail (never touching) until the shimmer forms, then cure straight away, one nail at a time. Hold the magnet close for a sharp line, or move it broadly across the nail for velvet. If you don't use gel, a cat-eye press-on set is the simpler route."
+  - q: "Can I do cat-eye nails at home?"
+    a: "Yes, if you already use gel. Apply magnetic gel over a cured base, hold a magnet just above the nail (never touching) until the shimmer forms, then cure straight away, one nail at a time. Hold the magnet close and still for a sharp line, as on the goth stiletto, or move it broadly across the nail for a soft glow, as on the aurora. If you don't use gel, a cat-eye press-on set is the simpler route."
   - q: "Are short nails dressy enough for New Year's Eve?"
-    a: "Absolutely. Finish does more than length: champagne chrome, a silver chrome French, red velvet cat-eye and cranberry jelly all look polished on short nails. Short almond and oval shapes are the most flattering."
+    a: "Yes. Finish does more than length: the disco mosaic, plum fireworks and navy starbursts in this list are all short. Short round and squoval shapes are the sturdiest for a night of dancing."
   - q: "Should my nails match my outfit?"
-    a: "Match the metal, not the color. Gold nails sit best with gold jewelry and warm fabrics, silver and icy blue with silver and cool tones, and if you're wearing both, the mismatched metallic mani solves it. With a sequin or very sparkly outfit, a calmer finish like milky white chrome or plum velvet keeps the look balanced."
-
+    a: "Match the metal, not the color. Gold nails sit best with gold jewelry and warm fabrics, silver with silver and cool tones. With a sequin or very sparkly outfit, a calmer finish like the soft aurora or the goth cat-eye keeps the look balanced."
 sources:
   - label: "Pinterest Newsroom: Beauty Trend Report 2026 (Oct 2026), search-growth figures"
     url: "https://newsroom.pinterest.com/news/beauty-trend-report-2026/"
-  - label: "Pinterest Predicts 2026"
-    url: "https://business.pinterest.com/pinterest-predicts/2026/laced-up"
-  - label: "NewBeauty: Pinterest Palette-linked 2026 nail color searches"
-    url: "https://www.newbeauty.com/view/pinterest-2026-nail-color-trends"
-  - label: "Pinterest Help: AI labels on Pins"
-    url: "https://help.pinterest.com/en/article/gen-ai-labels"
+  - label: "PolishedTrend: aurora cat-eye nails"
+    url: "https://polishedtrend.online/aurora-cat-eye-nails/"
+  - label: "NewBeauty: the ice aurora nail trend"
+    url: "https://www.newbeauty.com/view/ice-aurora-nails-trend"
+  - label: "AvGlow: polka-dot cat-eye nails"
+    url: "https://avglow.com/polka-dot-cat-eye-nails/"
+  - label: "MomBeauty: goth cat-eye nails"
+    url: "https://mombeauty.org/goth-cat-eye-nails/"
   - label: "Paola Ponce Nails: how to use magnetic cat-eye gel"
     url: "https://paolaponcenails.com/how-to-use-magnetic-cat-eye-gel-polish/"
   - label: "The Pink Issue: how to do chrome nails at home"
     url: "https://thepinkissue.com/how-to-do-chrome-nails-at-home/"
-
-outro: "<p>Want something festive before the countdown? Start with our <a href=\"/nail-ideas/red-christmas-nail-ideas/\">red Christmas nail ideas</a>, from classic French to velvet. Our Winter colors edit is coming next, followed by Valentine's nail ideas in mid-December.</p>"
+  - label: "Pinterest Help: AI labels on Pins"
+    url: "https://help.pinterest.com/en/article/gen-ai-labels"
+outro: "<p>Still planning December? Start with our <a href=\"/nail-ideas/red-christmas-nail-ideas/\">red Christmas nail ideas</a>, from cherry French tips to velvet cat-eye, or our <a href=\"/nail-ideas/short-christmas-nail-designs/\">short Christmas nails</a> if you keep yours practical.</p>"
+pinPackage: seasonal
 ---
+New Year's Eve is the one night when silver, gold and full-on sparkle all make sense at once. You're under party lights and in front of a lot of cameras, so these are eight NYE nails built to catch the light: tiled disco chrome, deep plum with gold fireworks, black with gold leaf, three very different cat-eyes, midnight navy starbursts and a silver glitter fade.
 
-New Year's Eve is the one night of the year when gold, silver and chrome all make sense at once. You're under party lights, in front of a lot of cameras, and probably wearing something that sparkles, so this is the moment for nails that catch the light. Below are 22 ideas, grouped so you can jump straight to your mood.
+We picked them from what people are searching for and saving right now, including the cat-eye variations named in Pinterest's 2026 beauty trend report, and checked that no two looks repeat each other or our Christmas edits. Each card gives you the shape, length and finish, plus what to look for in a press-on set, how to do it at home and what to ask for at the salon.
 
-## How to read each look
-
-Every card gives you the **recipe**: the shape, length and finish chips tell you what to ask for or what to look for in a set, and the swatches are approximate shades. The **difficulty** tag shows the easiest realistic way to get the look: a press-on, at home (DIY) or at the salon.
-
-Each look also comes with **three ways to get it**: what to look for in a press-on set, how to do it at home, and what to ask for at the salon. Some looks are still rare as ready-made press-ons, and we say so on the card.
-
-The images are AI-generated inspiration, not product photos. [Here's how we use AI images](/how-we-use-ai-images/). Planning to wear press-ons? Our [troubleshooting guide](/press-on-nails/problem-solver/) covers how to keep a set on well past midnight.
+The photos are AI-generated inspiration, not product photos. [Here's how we use AI images](/how-we-use-ai-images/). Wearing press-ons? Our [troubleshooting guide](/press-on-nails/problem-solver/) covers keeping a set on well past midnight.
