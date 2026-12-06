@@ -125,6 +125,7 @@ let cardCount = 0;
 for (const file of files) {
   const rel = "/" + path.relative(SITE, file);
   const html = fs.readFileSync(file, "utf8");
+  if (/href=\\/.test(html.replace(/<script[\s\S]*?<\/script>/g, ""))) problems.push(`${rel}: escaped quote in a link (href=\\") - YAML quoting slipped into the HTML`);
   if (/<details class="recreate|<details class="more-like/.test(html)) problems.push(`${rel}: old v3 expander markup (recreate/more-like) still present`);
   for (const [card] of html.matchAll(/<article class="look-card"[\s\S]*?<\/article>/g)) {
     cardCount++;
@@ -197,7 +198,8 @@ for (const f of fs.readdirSync(pinDir).filter((f) => f.endsWith(".json"))) {
     if (!["draft", "ready", "scheduled-pending", "scheduled", "published"].includes(p.status)) problems.push(`${w}: bad status`);
     if (p.title && p.title.length > 100) problems.push(`${w}: title over 100 characters`);
     if (p.description && p.description.length > 500) problems.push(`${w}: description over 500 characters`);
-    const [pg, frag] = String(p.destination).split("#");
+    const [pgq, frag] = String(p.destination).split("#");
+    const pg = pgq.split("?")[0]; // UTM query strings (v8) are fine; check the page itself
     if (!exists(pg)) problems.push(`${w}: destination page missing ${pg}`);
     else if (frag && !idsOf(pg).has(frag)) problems.push(`${w}: destination anchor missing #${frag}`);
     const img = path.join("pinterest-pins", pk.article, p.file);

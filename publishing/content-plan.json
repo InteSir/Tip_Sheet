@@ -87,13 +87,14 @@
       "pinPackage": "short-christmas-nail-designs"
     },
     {
-      "slug": "christmas-coquette-nails",
-      "title": "Christmas Coquette Nails: Bows, Pearls & Soft Pink",
-      "url": "/nail-ideas/christmas-coquette-nails/",
-      "type": "inspiration",
-      "publishDate": "2026-11-22",
-      "status": "published-on-site-pending-deploy",
-      "pinPackage": "christmas-coquette-nails"
+      "slug": "christmas-nail-ideas",
+      "title": "Christmas Nails: 19 Ideas, From Classy Coquette Bows to Stained Glass",
+      "url": "/nail-ideas/christmas-nail-ideas/",
+      "type": "seasonal-pillar",
+      "publishDate": "2026-12-06",
+      "status": "built-locally-awaiting-review",
+      "pinPackage": "christmas-nail-ideas",
+      "notes": "Final Christmas article (approved 6 Dec 2026). Replaces christmas-coquette-nails (4 looks, 22 Nov); old URL 301s here (netlify.toml). Old coquette Pin drafts (never published) retired to publishing/retired/."
     },
     {
       "slug": "best-press-on-nails",
@@ -156,14 +157,14 @@
         ],
         "feeds": [
           "/nail-ideas/red-christmas-nail-ideas/",
-          "/nail-ideas/christmas-coquette-nails/",
+          "/nail-ideas/christmas-nail-ideas/ (#classy, #coquette, #cosy, #tree-lights-ornaments)",
           "/nail-ideas/new-years-eve-nails/ (#party-metallics, #stars-and-sparkle, look anchors)",
           "/browse/ pages",
           "future: Winter colours (7 Dec), Valentine's (14 Dec)"
         ],
         "examples": [
           "Red Christmas nails: French tips, bows & velvet",
-          "Christmas coquette nails, four ways",
+          "Christmas nails: 19 ideas, from stained glass to gingerbread",
           "Gold & champagne New Year's Eve nails",
           "Easy DIY New Year's nails"
         ]
@@ -290,7 +291,7 @@
         "feeds": [
           "red-christmas-nail-ideas",
           "short-christmas-nail-designs",
-          "christmas-coquette-nails"
+          "christmas-nail-ideas"
         ],
         "examples": [
           "All Pins with laterSeasonalBoard = Christmas Nails"

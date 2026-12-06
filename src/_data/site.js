@@ -14,7 +14,7 @@ export default {
   locale: "en_US",
   language: "en",
   // Shown in the top strip on every page. Update each season.
-  announcement: { text: "New: 8 New Year\u2019s Eve nail ideas, from disco chrome to plum fireworks", url: "/nail-ideas/new-years-eve-nails/" },
+  announcement: { text: "New: 19 Christmas nail ideas, from classy coquette bows to stained glass", url: "/nail-ideas/christmas-nail-ideas/" },
 
   // Soft launch (Intesar, 26 Nov 2026): no products anywhere on the site.
   // While false, product cards, quick picks, match ratings and "shop" sections
@@ -98,14 +98,14 @@ export default {
 
   // Homepage: the collection in the editorial hero, and the Complete the Vibe row
   homepage: {
-    heroUrl: "/nail-ideas/new-years-eve-nails/",
+    heroUrl: "/nail-ideas/christmas-nail-ideas/",
     // "New this week" editorial strip (v4). One lead feature + four smaller ones,
     // each with its own image composition and ratio. Edit freely: every url must be a
     // real page or #look anchor (the site checker verifies them).
     // layout: lead | tall | wide | square | landscape
     newThisWeek: [
       { layout: "lead", image: "nw-collage-winter-edit.jpg", label: "The winter edit", title: "Four moods for the cold months", text: "Red cat-eye, gold glitter fade, ballet-pink bows and a milky nude: the looks we keep coming back to this season, from party to Monday.", url: "/nail-ideas/", cta: "Browse all nail ideas" },
-      { layout: "tall", image: "nye-06-goth-stiletto-profile.jpg", label: "Cat-eye after dark", title: "Near-black, one silver line", text: "A goth cat-eye on long stilettos: the line moves as your hands do.", url: "/nail-ideas/new-years-eve-nails/#nye-goth-cat-eye" },
+      { layout: "tall", image: "xmas-01-stained-glass.jpg", label: "The Christmas edit", title: "Stained glass and 18 more", text: "Jewel-pane stained glass leads our biggest Christmas edit: coquette bows, gingerbread, a camel check and vintage ornaments.", url: "/nail-ideas/christmas-nail-ideas/" },
       { layout: "wide", image: "nye-01-disco-mosaic-two-hands-landscape.jpg", label: "New Year's Eve", title: "Eight looks for one night", text: "Disco chrome, plum fireworks, soft aurora cat-eye and a silver glitter fade.", url: "/nail-ideas/new-years-eve-nails/" },
       { layout: "square", image: "nw-moodboard-marble-gold.jpg", label: "Palette", title: "Nude, marble and a little gold", text: "Quiet neutrals with foil veining: the easy way into metallics.", url: "/browse/colour/nude/" },
       { layout: "landscape", image: "nw-sweater-mug-champagne.jpg", label: "Everyday chrome", title: "Champagne chrome, on a Tuesday", text: "Gold's softer cousin works with knitwear as well as sequins.", url: "/nail-ideas/short-christmas-nail-designs/#short-christmas-champagne-chrome-for-christmas-eve-to-new-ye" },
