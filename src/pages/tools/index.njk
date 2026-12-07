@@ -1,0 +1,19 @@
+---
+layout: layouts/base.njk
+title: "Free Nail Tools: Smart Search, Palette Matcher & Shape Quiz"
+description: "Three free tools from The Tip Sheet: a typo-proof look search, a photo-to-nail palette matcher and a nail shape quiz. All run in your browser."
+permalink: /tools/
+ads: false
+---
+<header class="page-head wrap">
+  <p class="label">Free tools</p>
+  <h1 class="h1">Find your next set, <em>faster</em></h1>
+  <p class="lede">Three small tools that work right in your browser. No sign-up, nothing saved, and your photos never leave your device.</p>
+</header>
+<section class="wrap tools-band" aria-label="Tools">
+  <div class="tool-cards">
+    {%- for t in site.tools %}
+    <a class="tool-card" href="{{ t.url }}"><span class="tool-card__n">0{{ loop.index }}</span><span class="tool-card__t">{{ t.label }}</span><span class="tool-card__d">{{ t.text }}</span><span class="tool-card__cta">Open <span aria-hidden="true">→</span></span></a>
+    {%- endfor %}
+  </div>
+</section>

@@ -1,28 +1,29 @@
 ---
 layout: layouts/base.njk
-title: Search
-description: "Search nail ideas, press-on guides and holiday decor on The Tip Sheet."
+title: Search Nail Ideas
+description: "Search every nail look and press-on guide on The Tip Sheet. Typo-friendly, with filters for shape, length, color, finish and occasion."
 permalink: /search/
-pagefindUI: true
 ---
-<header class="page-head wrap-narrow">
-  <p class="label">Search</p>
+{#- Smart search (Dec 2026). Logic: src/assets/js/tools/search.mjs (pure functions, like a utils module).
+    Data: /search-index.json, generated at build time by src/search-index.11ty.js.
+    This page is only the UI controller: read ?q=, run search(), render results + facet chips. -#}
+<header class="page-head wrap">
+  <p class="label">Smart search</p>
   <h1 class="h1">Find a <em>look</em></h1>
-  <p class="lede">Try "almond", "red French tip", "short" or "glue".</p>
+  <p class="lede">Search all {{ collections.looks.length }} looks and every press-on guide. Typos are fine, and so are words like "wine", "ballerina" or "xmas".</p>
 </header>
-<div class="search-page wrap-narrow">
-  <div id="search"></div>
-  <noscript><p class="search-fallback">Search needs JavaScript. You can also <a href="/browse/">browse by shape, colour and style</a>.</p></noscript>
+<div class="search-page search-page--wide wrap ss" data-ss>
+  <div class="ss__bar" role="search">
+    <label class="visually-hidden" for="ss-q">Search nail ideas</label>
+    <input class="ss__input" id="ss-q" type="search" placeholder="Try &ldquo;burgandy almond&rdquo; or &ldquo;short chrome&rdquo;" autocomplete="off" spellcheck="false" data-ss-input>
+  </div>
+  <p class="ss__hint">Searches titles, shapes, colors, finishes, techniques and descriptions. Nothing you type leaves this page.</p>
+  <div class="ss__suggest chips" data-ss-suggest>
+    {%- for s in ["red almond", "short chrome", "velvet cat-eye", "bows", "glitter new years", "nude French", "my press-ons keep lifting"] %}<button class="chip" type="button" data-ss-try="{{ s }}">{{ s }}</button>{% endfor %}
+  </div>
+  <div class="ss__facets" data-ss-facets hidden></div>
+  <p class="ss__status" data-ss-status aria-live="polite"></p>
+  <div data-ss-results></div>
+  <noscript><p class="search-fallback">Search needs JavaScript. You can also <a href="/browse/">browse by shape, color and finish</a>.</p></noscript>
 </div>
-<script>
-  window.addEventListener("DOMContentLoaded", () => {
-    if (!window.PagefindUI) {
-      document.getElementById("search").innerHTML = '<p class="search-fallback">Search is available on the built site. Run <code>npm run build</code> first. You can also <a href="/browse/">browse by filter</a>.</p>';
-      return;
-    }
-    const ui = new PagefindUI({ element: "#search", showSubResults: true, showImages: false, resetStyles: false,
-      translations: { placeholder: "Search nail ideas" } });
-    const q = new URLSearchParams(location.search).get("q");
-    if (q) ui.triggerSearch(q);
-  });
-</script>
+<script type="module" src="/assets/js/tools/search-page.mjs"></script>

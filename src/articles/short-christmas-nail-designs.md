@@ -3,6 +3,7 @@ title: "Short Christmas Nails: 8 Subtle Ideas Built for Short Nails"
 headline: "Short Christmas nails,"
 headlineAccent: "eight ways that actually work short"
 kicker: Christmas · Short Nails
+navTitle: "Short Christmas nails"
 description: "Eight subtle short Christmas nail ideas built for 1–2 mm free edges: a two-tone micro French, emerald cat-eye, icy glazed pearl, a single candy-cane nail, champagne mirror chrome, matte cocoa snow dots, one navy snowflake and cherry tortoiseshell, each with how to get it as a press-on, at home or at the salon."
 section: nail-ideas
 date: 2026-11-23T00:00:00.000Z
@@ -251,6 +252,6 @@ pinPackage: inspiration
 ---
 Short nails are practical, but your Christmas manicure doesn't have to be plain. These eight ideas are built for 1–2 mm free edges: one idea per nail, thin lines instead of thick tips, and finishes like cat-eye, chrome and matte that do the work without crowding a small nail. Each card gives you the shape, length and finish, plus what to look for in a short press-on set, how to do it at home and what to ask for at the salon.
 
-For the full red story, see [Red Christmas nails](/nail-ideas/red-christmas-nail-ideas/). For bows and pearls, see [Christmas coquette nails](/nail-ideas/christmas-coquette-nails/). For sizing press-ons down to short, see our [press-on sizing guide](/press-on-nails/sizing/).
+For the full red story, see [Red Christmas nails](/nail-ideas/red-christmas-nail-ideas/). For bows, gingerbread, stained glass and 16 more, see [Christmas nail ideas](/nail-ideas/christmas-nail-ideas/). For sizing press-ons down to short, see our [press-on sizing guide](/press-on-nails/sizing/).
 
 The photos are AI-generated inspiration, not product photos.

@@ -38,10 +38,10 @@ completeTheVibe:
     url: /nail-ideas/red-christmas-nail-ideas/
     image: hero-red-christmas.jpg
     text: Cherry French tips and velvet bows in the same red as the ribbon.
-  - title: Christmas coquette nails
-    url: /nail-ideas/christmas-coquette-nails/
-    image: coquette-hand.jpg
-    text: Soft pink with red bows, the nail version of this palette.
+  - title: Christmas nail ideas
+    url: /nail-ideas/christmas-nail-ideas/#coquette
+    image: xmas-06-pine-red-3d-bows-landscape.jpg
+    text: Pine green with red 3D bows, the nail version of this palette.
   - title: Short Christmas nail designs
     url: /nail-ideas/short-christmas-nail-designs/
     image: short-christmas-green.jpg

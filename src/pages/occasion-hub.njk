@@ -1,0 +1,57 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: collections.occasionHubs
+  size: 1
+  alias: hub
+permalink: "{{ hub.url }}"
+eleventyComputed:
+  title: "{{ hub.hubTitle }}"
+  description: "{{ hub.intro }}"
+  bodyClass: "hub occasion-hub"
+---
+{#- Occasion hub (Dec 2026): built automatically for any occasion with 2+ nail articles
+    (first `occasion` value in each article's front matter). Lists the articles, then every look from them. -#}
+{%- set arts = collections.articles | primaryOccasion(hub.slug) -%}
+{%- set looks = collections.looks | looksFromArticles(arts) -%}
+<header class="page-head wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/nail-ideas/">Nail Ideas</a></nav>
+  <h1 class="h1">{{ hub.label }} <em>nail ideas</em></h1>
+  <p class="lede">{{ hub.intro }} {{ arts.length }} edits, {{ looks.length }} looks.</p>
+</header>
+
+<section class="wrap" aria-labelledby="hub-edits">
+  <div class="section-head"><h2 class="h2" id="hub-edits">The {{ hub.label }} <em>edits</em></h2></div>
+  <div class="card-grid card-grid--3">
+    {% asyncEach a in arts %}{% articleCard a %}{% endeach %}
+  </div>
+</section>
+
+<section class="wrap hub-looks" aria-labelledby="hub-looks">
+  <div class="section-head">
+    <h2 class="h2" id="hub-looks">Every {{ hub.label }} <em>look</em></h2>
+    <a class="link-arrow" href="/browse/occasion/{{ hub.slug }}/">Filter by shape, color and finish</a>
+  </div>
+  <div class="hub-filter" data-hub-filter hidden>
+    <p class="label">Show</p>
+    <ul class="chips" role="list">
+      <li><button class="chip" type="button" aria-pressed="true" data-hub-chip="">All</button></li>
+      {%- for t in taxonomy.finish %}{% set n = (looks | withFacet("finish", t.slug)).length %}{% if n %}<li><button class="chip" type="button" aria-pressed="false" data-hub-chip="{{ t.slug }}">{{ t.label }} <span class="chip__count">{{ n }}</span></button></li>{% endif %}{% endfor %}
+    </ul>
+  </div>
+  <div class="card-grid card-grid--4" data-hub-grid>
+    {% asyncEach l in looks %}<div class="hub-look" data-finish="{{ l.finish | join(' ') if l.finish.join else l.finish }}">{% lookCard l %}</div>{% endeach %}
+  </div>
+</section>
+<script>
+  // Finish filter chips on the hub (progressive enhancement; without JS every look shows).
+  (() => {
+    const bar = document.querySelector("[data-hub-filter]"); if (!bar) return; bar.hidden = false;
+    const chips = bar.querySelectorAll("[data-hub-chip]"), items = document.querySelectorAll(".hub-look");
+    chips.forEach((c) => c.addEventListener("click", () => {
+      const v = c.dataset.hubChip;
+      chips.forEach((x) => x.setAttribute("aria-pressed", String(x === c)));
+      items.forEach((i) => { i.hidden = v && !i.dataset.finish.split(" ").includes(v); });
+    }));
+  })();
+</script>

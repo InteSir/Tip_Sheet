@@ -23,6 +23,47 @@
     window.matchMedia("(min-width: 1024px)").addEventListener("change", (e) => e.matches && setOpen(false));
   }
 
+  // ---------- Header dropdowns (Nail Ideas mega menu, Press-On Hub, About) ----------
+  // WAI-ARIA APG "disclosure navigation": a real <button aria-expanded> shows/hides a panel of links.
+  // Click/tap and Enter/Space toggle; a mouse (not touch) can also open it by hovering, with a small
+  // delay so the menu doesn't flicker; Escape closes and returns focus; clicking or tabbing away closes.
+  const dds = [...document.querySelectorAll("[data-dd]")];
+  const ddParts = (dd) => ({ btn: dd.querySelector("[data-dd-btn]"), panel: dd.querySelector("[data-dd-panel]") });
+  const setDd = (dd, open) => {
+    const { btn, panel } = ddParts(dd);
+    if (!btn || !panel) return;
+    btn.setAttribute("aria-expanded", String(open));
+    panel.hidden = !open;
+    dd.classList.toggle("is-open", open);
+  };
+  const closeAll = (except) => dds.forEach((d) => d !== except && setDd(d, false));
+  dds.forEach((dd) => {
+    const { btn, panel } = ddParts(dd);
+    if (!btn || !panel) return;
+    let hoverTimer, openedByHoverAt = 0;
+    btn.addEventListener("click", () => {
+      // A click right after a hover-open should keep it open, not close it again.
+      if (Date.now() - openedByHoverAt < 600 && btn.getAttribute("aria-expanded") === "true") return;
+      const open = btn.getAttribute("aria-expanded") !== "true";
+      closeAll(dd); setDd(dd, open);
+    });
+    dd.addEventListener("pointerenter", (e) => {
+      if (e.pointerType !== "mouse") return;
+      clearTimeout(hoverTimer);
+      hoverTimer = setTimeout(() => { if (btn.getAttribute("aria-expanded") !== "true") { closeAll(dd); setDd(dd, true); openedByHoverAt = Date.now(); } }, 120);
+    });
+    dd.addEventListener("pointerleave", (e) => {
+      if (e.pointerType !== "mouse") return;
+      clearTimeout(hoverTimer);
+      hoverTimer = setTimeout(() => { if (!dd.contains(document.activeElement) || document.activeElement === btn) setDd(dd, false); }, 280);
+    });
+    dd.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && btn.getAttribute("aria-expanded") === "true") { e.stopPropagation(); setDd(dd, false); btn.focus(); }
+    });
+    dd.addEventListener("focusout", (e) => { if (e.relatedTarget && !dd.contains(e.relatedTarget)) setDd(dd, false); });
+  });
+  document.addEventListener("click", (e) => { if (!e.target.closest("[data-dd]")) closeAll(); });
+
   // ---------- Compact header on scroll ----------
   if (header) {
     let ticking = false;

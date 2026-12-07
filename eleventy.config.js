@@ -7,6 +7,7 @@ import Image from "@11ty/eleventy-img";
 const imageMeta = JSON.parse(fs.readFileSync("./src/_data/images.json", "utf8"));
 const taxonomy = (await import("./src/_data/taxonomy.js")).default;
 const site = (await import("./src/_data/site.js")).default;
+const { hexToLab, paletteDistance } = await import("./src/assets/js/tools/color.mjs");
 const productList = JSON.parse(fs.readFileSync("./src/_data/products.json", "utf8")).products;
 const products = Object.fromEntries(productList.map((p) => [p.id, p]));
 
@@ -15,6 +16,26 @@ const FACETS = ["shape", "length", "colour", "finish", "style", "occasion"];
 const asArray = (v) => (v == null ? [] : Array.isArray(v) ? v : [v]);
 const esc = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const label = (slug, facet) => ((taxonomy[facet] || []).find((t) => t.slug === slug) || {}).label || slug;
+
+// Technique / motif tags read from a look's title and text (search + "More like this").
+// Each entry: canonical tag -> regex. Add a row when a new technique appears in an article.
+const TAG_RULES = {
+  bow: /\bbows?\b|ribbon/i, french: /french/i, "micro-french": /micro[- ]french/i, chrome: /chrome|mirror/i,
+  "cat-eye": /cat[- ]eye|magnetic/i, velvet: /velvet/i, glitter: /glitter|sparkle|shimmer/i, foil: /foil|gold[- ]leaf/i,
+  gems: /\bgems?\b|rhinestone|crystal|jewel/i, pearl: /pearl/i, plaid: /plaid|check\b|tartan/i, ombre: /ombr[eé]|\bfade\b|gradient/i,
+  aura: /\baura\b/i, lace: /\blace\b/i, snowflake: /snowflake/i, stars: /\bstars?\b|starburst/i, dots: /polka|\bdots?\b/i,
+  tortoiseshell: /tortoise/i, gingerbread: /gingerbread/i, "candy-cane": /candy[- ]cane/i, ornament: /ornament|bauble/i,
+  nutcracker: /nutcracker/i, knit: /sweater|knit|fair isle|cable/i, "stained-glass": /stained[- ]glass/i, swirl: /swirl/i,
+  marble: /marble/i, "3d": /\b3d\b|raised/i, "hand-painted": /hand[- ]painted|piped/i, glazed: /glaz/i, jelly: /jelly|sheer/i,
+  matte: /matte/i, mosaic: /mosaic|disco/i, fireworks: /firework/i, heart: /\bhearts?\b/i, tree: /\btree\b/i, lights: /fairy lights|bulbs/i,
+  "snow-globe": /snow ?globe/i, mistletoe: /mistletoe|holly/i, mismatched: /mismatch/i,
+};
+const lookTags = (l) => {
+  const txt = `${l.title || ""} ${String(l.text || "").replace(/<[^>]+>/g, " ")}`;
+  return Object.entries(TAG_RULES).filter(([, re]) => re.test(txt)).map(([t]) => t);
+};
+const labCache = new Map();
+const swatchLabs = (l) => asArray(l.swatches).map((h) => { if (!labCache.has(h)) labCache.set(h, hexToLab(h)); return labCache.get(h); }).filter(Boolean);
 
 function facetValues(data) {
   const out = {};
@@ -289,6 +310,45 @@ export default function (eleventyConfig) {
     return looks;
   });
 
+  // Occasion groups for the "Nail Ideas" menu and the occasion hub pages (Dec 2026).
+  // Built from each nail article's FIRST `occasion` value (its primary occasion), so a new
+  // article appears in the menu automatically. Groups are ordered by their newest article.
+  // A hub page (/nail-ideas/<occasion>/) is only built once an occasion has 2+ articles.
+  eleventyConfig.addCollection("occasionGroups", (api) => {
+    const arts = api.getFilteredByGlob("src/articles/*.md").filter(isLive).filter((a) => a.data.section === "nail-ideas");
+    const map = new Map();
+    for (const a of arts) {
+      const occ = asArray(a.data.occasion)[0];
+      if (!occ) continue;
+      if (!map.has(occ)) map.set(occ, []);
+      map.get(occ).push(a);
+    }
+    return [...map].map(([slug, list]) => {
+      const t = (taxonomy.occasion || []).find((x) => x.slug === slug) || { slug, label: slug };
+      list.sort((x, y) => y.date - x.date);
+      return {
+        slug, label: t.label, intro: t.hubIntro || t.intro, hubTitle: t.hubTitle || `${t.label} Nail Ideas`,
+        hasHub: list.length >= 2, url: list.length >= 2 ? `/nail-ideas/${slug}/` : list[0].url,
+        articles: list.map((a) => ({ url: a.url, title: a.data.title, navTitle: a.data.navTitle || a.data.title.split(":")[0], hero: a.data.hero, count: (a.data.looks || []).length, data: a.data, date: a.date })),
+        lookCount: list.reduce((n, a) => n + (a.data.looks || []).length, 0),
+        latest: list[0].date,
+      };
+    }).sort((a, b) => b.latest - a.latest);
+  });
+
+  eleventyConfig.addCollection("occasionHubs", (api) => {
+    // same groups, only the ones with a hub page (2+ articles); paginated by src/pages/occasion-hub.njk
+    const arts = api.getFilteredByGlob("src/articles/*.md").filter(isLive).filter((a) => a.data.section === "nail-ideas");
+    const counts = {};
+    arts.forEach((a) => { const o = asArray(a.data.occasion)[0]; if (o) counts[o] = (counts[o] || 0) + 1; });
+    return Object.keys(counts).filter((k) => counts[k] >= 2).map((slug) => {
+      const t = (taxonomy.occasion || []).find((x) => x.slug === slug) || { slug, label: slug };
+      return { slug, label: t.label, hubTitle: t.hubTitle || `${t.label} Nail Ideas`, intro: t.hubIntro || t.intro, url: `/nail-ideas/${slug}/` };
+    });
+  });
+  eleventyConfig.addFilter("primaryOccasion", (articles, slug) => articles.filter((a) => a.data.section === "nail-ideas" && asArray(a.data.occasion)[0] === slug));
+  eleventyConfig.addFilter("looksFromArticles", (looks, arts) => { const urls = arts.map((a) => a.url); return looks.filter((l) => urls.includes(l.articleUrl)); });
+
   // ---------- Filters ----------
   eleventyConfig.addFilter("facets", (data) => facetValues(data));
   eleventyConfig.addFilter("lookAnchor", (look, i) => lookAnchor(look, i));
@@ -306,24 +366,40 @@ export default function (eleventyConfig) {
     })
   );
 
-  // 3 most similar looks from the whole site (shared finish/colour/shape/style)
-  eleventyConfig.addFilter("similarLooks", (all, look, pageUrl, n = 3) => {
-    const score = (o) => {
-      let s = 0;
-      for (const [f, w] of [["finish", 3], ["colour", 2], ["style", 2], ["shape", 1], ["length", 1]]) {
-        const mine = asArray(look[f]);
-        s += asArray(o[f]).filter((v) => mine.includes(v)).length * w;
-      }
-      return s + (o.articleUrl !== pageUrl ? 0.5 : 0);
-    };
-    return all
+  // "More like this" (v2, Dec 2026): weighted similarity across finish, colour, style, technique tags,
+  // shape, length, occasion and the actual swatch colours (CIEDE2000), preferring looks from OTHER
+  // articles and never more than 2 from the same article.
+  const overlap = (a, b) => { const B = asArray(b); return asArray(a).filter((v) => B.includes(v)).length; };
+  function lookSimilarity(a, b) {
+    let s = overlap(a.finish, b.finish) * 3 + overlap(a.colour, b.colour) * 2 + overlap(a.style, b.style) * 1.5
+      + overlap(lookTags(a), lookTags(b)) * 1.5 + overlap(a.shape, b.shape) + overlap(a.length, b.length) + overlap(a.occasion, b.occasion) * 0.5;
+    const A = swatchLabs(a), B = swatchLabs(b);
+    if (A.length && B.length) {
+      const d = (paletteDistance(A, B) + paletteDistance(B, A)) / 2; // symmetric, in deltaE units
+      s += 3 * Math.max(0, 1 - d / 30);
+    }
+    if (a.articleUrl !== b.articleUrl) s += 1;
+    return s;
+  }
+  eleventyConfig.addFilter("similarLooks", (all, look, pageUrl, n = 4) => {
+    const me = all.find((o) => o.articleUrl === pageUrl && o.anchor === look.anchor) || { ...look, articleUrl: pageUrl };
+    const ranked = all
       .filter((o) => !(o.articleUrl === pageUrl && o.anchor === look.anchor))
-      .map((o) => ({ o, s: score(o) }))
-      .filter((x) => x.s >= 3)
-      .sort((a, b) => b.s - a.s)
-      .slice(0, n)
-      .map((x) => x.o);
+      .map((o) => ({ o, s: lookSimilarity(me, o) }))
+      .filter((x) => x.s >= 4)
+      .sort((a, b) => b.s - a.s);
+    const out = [], perArticle = {};
+    for (const x of ranked) {
+      const k = x.o.articleUrl;
+      if ((perArticle[k] || 0) >= 2) continue;
+      perArticle[k] = (perArticle[k] || 0) + 1;
+      out.push(x.o);
+      if (out.length >= n) break;
+    }
+    return out;
   });
+  eleventyConfig.addFilter("lookTags", (l) => lookTags(l));
+  eleventyConfig.addJavaScriptFunction("lookTags", (l) => lookTags(l)); // used by src/search-index.11ty.js
 
   eleventyConfig.addFilter("related", (articles, currentUrl, n = 3) => {
     const current = articles.find((a) => a.url === currentUrl);
@@ -409,6 +485,6 @@ export default function (eleventyConfig) {
     dir: { input: "src", includes: "_includes", data: "_data", output: "_site" },
     markdownTemplateEngine: "njk",
     htmlTemplateEngine: "njk",
-    templateFormats: ["njk", "md", "html"],
+    templateFormats: ["njk", "md", "html", "11ty.js"],
   };
 }

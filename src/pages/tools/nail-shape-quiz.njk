@@ -1,0 +1,30 @@
+---
+layout: layouts/base.njk
+title: "Nail Shape Quiz: Which Nail Shape Suits You?"
+description: "Six quick questions about your nail beds, fingers, daily life and style, and an honest answer: almond, oval, square, squoval, coffin, stiletto or round, with the reasons and looks to try."
+permalink: /tools/nail-shape-quiz/
+ads: false
+---
+{#- Nail shape quiz (Dec 2026). The questions and scores live in QUESTIONS below (a plain config object).
+    Each answer adds points to shapes; the top score wins and the "why" lines come from the answers that
+    pushed it up most. Looks for the result come from /search-index.json. Nothing is stored or sent. -#}
+<header class="page-head wrap-narrow">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/tools/">Free tools</a></nav>
+  <h1 class="h1">Which nail shape <em>suits you?</em></h1>
+  <p class="lede">Six quick questions about your hands, your days and the look you like. You get a shape, the honest reasons behind it and looks to try. It's a starting point, not a rule: any shape can look good if you love it.</p>
+</header>
+<div class="wrap-narrow quiz" data-quiz>
+  <noscript><p>The quiz needs JavaScript. Meanwhile, you can <a href="/browse/#shape">browse looks by shape</a>.</p></noscript>
+  <div data-quiz-stage hidden>
+    <div class="quiz__progress"><span data-quiz-count></span><span>About 1 minute</span></div>
+    <div class="quiz__bar" aria-hidden="true"><i data-quiz-bar></i></div>
+    <div data-quiz-q></div>
+    <div class="quiz__nav">
+      <button class="btn btn--outline btn--small" type="button" data-quiz-back>Back</button>
+      <button class="btn btn--small" type="button" data-quiz-next disabled>Next</button>
+    </div>
+  </div>
+  <div class="quiz__result" data-quiz-result hidden tabindex="-1"></div>
+  <p class="pm__note" style="margin-top:28px">Your answers stay in this page only: nothing is saved or sent. Sizing still matters more than shape for comfort, so check the <a href="/press-on-nails/sizing/">sizing guide</a> before your next set.</p>
+</div>
+<script type="module" src="/assets/js/tools/quiz-page.mjs"></script>

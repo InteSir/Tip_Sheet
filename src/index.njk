@@ -90,6 +90,13 @@ bodyClass: home
   </div>
 </section>
 
+<section class="section wrap tools-band" aria-labelledby="tools-title">
+  <div class="section-head"><h2 class="h2" id="tools-title">Free nail <em>tools</em></h2><a class="link-arrow" href="/tools/">All tools</a></div>
+  <div class="tool-cards">
+    {%- for t in site.tools %}<a class="tool-card" href="{{ t.url }}"><span class="tool-card__n">0{{ loop.index }}</span><span class="tool-card__t">{{ t.label }}</span><span class="tool-card__d">{{ t.text }}</span><span class="tool-card__cta">Try it <span aria-hidden="true">→</span></span></a>{% endfor %}
+  </div>
+</section>
+
 {% if solver %}
 <section class="solver-band" aria-labelledby="solver-title">
   <div class="wrap solver-band__grid">

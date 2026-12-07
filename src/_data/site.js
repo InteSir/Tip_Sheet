@@ -14,7 +14,7 @@ export default {
   locale: "en_US",
   language: "en",
   // Shown in the top strip on every page. Update each season.
-  announcement: { text: "New: 8 New Year\u2019s Eve nail ideas, from disco chrome to plum fireworks", url: "/nail-ideas/new-years-eve-nails/" },
+  announcement: { text: "New: 19 Christmas nail ideas, from classy coquette bows to stained glass", url: "/nail-ideas/christmas-nail-ideas/" },
 
   // Soft launch (Intesar, 26 Nov 2026): no products anywhere on the site.
   // While false, product cards, quick picks, match ratings and "shop" sections
@@ -57,6 +57,8 @@ export default {
       "/contact/*",                      // contact form + /contact/thanks/
       "/saved/",
       "/404.html",
+      "/tools/*",                        // free tools (search helpers, palette matcher, shape quiz) stay ad-free for now (Dec 2026)
+      "/search/",
     ],
   },
 
@@ -73,12 +75,41 @@ export default {
     instagram: "",
   },
 
-  // Three pillars (Intesar's decision, 26 Nov 2026). Shop the Vibe is held
-  // back until real products and approved links exist.
+  // Header navigation (v2, Dec 2026). `menu` turns an item into a click/hover dropdown:
+  //   "nail-ideas" = the mega menu (occasion groups are generated from article front matter,
+  //   see the occasionGroups collection in eleventy.config.js); any other value = a simple
+  //   list from `menus` below. Shop the Vibe stays held back until real products exist.
   nav: [
-    { label: "Nail Ideas", url: "/nail-ideas/" },
-    { label: "Press-On Hub", url: "/press-on-nails/" },
+    { label: "Nail Ideas", url: "/nail-ideas/", menu: "nail-ideas" },
+    { label: "Press-On Hub", url: "/press-on-nails/", menu: "press-ons" },
     { label: "Home & Decor", url: "/home-decor/" },
+  ],
+  // Right-hand header dropdown: keeps About / Contact / policies one click away (AdSense prep).
+  aboutMenu: { label: "About", url: "/about/", menu: "about" },
+  menus: {
+    "press-ons": [
+      { label: "Press-On Hub home", url: "/press-on-nails/" },
+      { label: "Problem Solver", url: "/press-on-nails/problem-solver/", text: "Lifting, pop-offs, sore sides" },
+      { label: "Sizing guide + printable chart", url: "/press-on-nails/sizing/" },
+      { label: "Prep checklist", url: "/press-on-nails/prep-checklist/" },
+      { label: "Make press-ons last", url: "/press-on-nails/how-to-make-press-on-nails-last/" },
+      { label: "How to choose a set", url: "/press-on-nails/best-press-on-nails/" },
+      { label: "Nail shape quiz", url: "/tools/nail-shape-quiz/", text: "Which shape suits your hands?" },
+    ],
+    about: [
+      { label: "About The Tip Sheet", url: "/about/" },
+      { label: "Editorial standards", url: "/editorial-standards/" },
+      { label: "How we use AI images", url: "/how-we-use-ai-images/" },
+      { label: "Contact", url: "/contact/" },
+      { label: "Privacy policy", url: "/privacy-policy/" },
+      { label: "Affiliate disclosure", url: "/affiliate-disclosure/" },
+    ],
+  },
+  // Free, in-browser tools (Dec 2026). Shown in the Nail Ideas menu, /tools/ and the homepage.
+  tools: [
+    { label: "Smart search", url: "/search/", text: "Typo-proof search across every look, with filters." },
+    { label: "Palette matcher", url: "/tools/palette-matcher/", text: "Upload an outfit or room photo and find nails in the same colors." },
+    { label: "Nail shape quiz", url: "/tools/nail-shape-quiz/", text: "Six questions to find the shape that suits your hands." },
   ],
 
   // Mobile chip row under the logo
@@ -86,6 +117,7 @@ export default {
     { label: "Nail Ideas", url: "/nail-ideas/" },
     { label: "Press-On Hub", url: "/press-on-nails/" },
     { label: "Fix my press-ons", url: "/press-on-nails/problem-solver/" },
+    { label: "Tools", url: "/tools/" },
     { label: "Home & Decor", url: "/home-decor/" },
     { label: "Browse", url: "/browse/" },
   ],
@@ -98,14 +130,14 @@ export default {
 
   // Homepage: the collection in the editorial hero, and the Complete the Vibe row
   homepage: {
-    heroUrl: "/nail-ideas/new-years-eve-nails/",
+    heroUrl: "/nail-ideas/christmas-nail-ideas/",
     // "New this week" editorial strip (v4). One lead feature + four smaller ones,
     // each with its own image composition and ratio. Edit freely: every url must be a
     // real page or #look anchor (the site checker verifies them).
     // layout: lead | tall | wide | square | landscape
     newThisWeek: [
       { layout: "lead", image: "nw-collage-winter-edit.jpg", label: "The winter edit", title: "Four moods for the cold months", text: "Red cat-eye, gold glitter fade, ballet-pink bows and a milky nude: the looks we keep coming back to this season, from party to Monday.", url: "/nail-ideas/", cta: "Browse all nail ideas" },
-      { layout: "tall", image: "nye-06-goth-stiletto-profile.jpg", label: "Cat-eye after dark", title: "Near-black, one silver line", text: "A goth cat-eye on long stilettos: the line moves as your hands do.", url: "/nail-ideas/new-years-eve-nails/#nye-goth-cat-eye" },
+      { layout: "tall", image: "xmas-01-stained-glass.jpg", label: "The Christmas edit", title: "Stained glass and 18 more", text: "Jewel-pane stained glass leads our biggest Christmas edit: coquette bows, gingerbread, a camel check and vintage ornaments.", url: "/nail-ideas/christmas-nail-ideas/" },
       { layout: "wide", image: "nye-01-disco-mosaic-two-hands-landscape.jpg", label: "New Year's Eve", title: "Eight looks for one night", text: "Disco chrome, plum fireworks, soft aurora cat-eye and a silver glitter fade.", url: "/nail-ideas/new-years-eve-nails/" },
       { layout: "square", image: "nw-moodboard-marble-gold.jpg", label: "Palette", title: "Nude, marble and a little gold", text: "Quiet neutrals with foil veining: the easy way into metallics.", url: "/browse/colour/nude/" },
       { layout: "landscape", image: "nw-sweater-mug-champagne.jpg", label: "Everyday chrome", title: "Champagne chrome, on a Tuesday", text: "Gold's softer cousin works with knitwear as well as sequins.", url: "/nail-ideas/short-christmas-nail-designs/#short-christmas-champagne-chrome-for-christmas-eve-to-new-ye" },

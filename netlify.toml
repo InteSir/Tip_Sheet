@@ -29,6 +29,20 @@
     X-Frame-Options = "SAMEORIGIN"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
 
+# ---------- Final Christmas article (6 Dec 2026) ----------
+# The old 4-look coquette page became the 19-look Christmas article; its coquette looks live at #coquette.
+[[redirects]]
+  from = "/nail-ideas/christmas-coquette-nails/"
+  to = "/nail-ideas/christmas-nail-ideas/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/nail-ideas/christmas-coquette-nails"
+  to = "/nail-ideas/christmas-nail-ideas/"
+  status = 301
+  force = true
+
 # ---------- Redirects (v2 navigation, 26 Nov 2026) ----------
 # Guides merged into the Press-On Hub; Holiday Home renamed Home & Decor.
 [[redirects]]
