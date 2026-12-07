@@ -3,6 +3,7 @@ title: "New Year's Eve Nails: 8 Party Ideas, From Disco Chrome to Plum Fireworks
 headline: "New Year's Eve nails,"
 headlineAccent: "eight party ideas for midnight"
 kicker: "The New Year's Edit"
+navTitle: "New Year's Eve nails"
 description: "Eight New Year's Eve nail ideas for the party: disco-ball silver chrome, plum with gold fireworks, black and gold leaf, soft aurora, polka-dot and goth cat-eyes, navy starbursts and a silver glitter fade, each with its shape, finish and how to get it as a press-on, at home or at the salon."
 section: nail-ideas
 date: 2026-11-30T00:00:00.000Z

@@ -2,9 +2,18 @@
 permalink: /sitemap.xml
 eleventyExcludeFromCollections: true
 ---
+{#- Sitemap (fixed Dec 2026). Paginated templates (browse facet pages, occasion hubs) only show their FIRST
+    page in collections.all, so they are skipped in the first loop and listed from their own data below. -#}
+{%- set hubUrls = [] -%}{%- for g in collections.occasionGroups %}{% if g.hasHub %}{% set hubUrls = (hubUrls.push(g.url), hubUrls) %}{% endif %}{% endfor -%}
 <?xml version="1.0" encoding="utf-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-{%- for item in collections.all %}{% if not item.data.noindex and not (item.data.bp and item.data.bp.noindex) and item.url and not item.url.endsWith('.xml') and not item.url.endsWith('.txt') %}
+{%- for item in collections.all %}{% if not item.data.noindex and item.url and not item.url.endsWith('.xml') and not item.url.endsWith('.txt') and not item.url.endsWith('.json') and not (item.url.startsWith('/browse/') and item.url != '/browse/') and not (item.url in hubUrls) %}
   <url><loc>{{ item.url | absUrl }}</loc><lastmod>{{ (item.data.updated or item.date) | isoDate }}</lastmod></url>
+{%- endif %}{% endfor %}
+{%- for bp in browsePages %}{% if not bp.noindex %}
+  <url><loc>{{ ('/browse/' + bp.facet + '/' + bp.slug + '/') | absUrl }}</loc></url>
+{%- endif %}{% endfor %}
+{%- for g in collections.occasionGroups %}{% if g.hasHub %}
+  <url><loc>{{ g.url | absUrl }}</loc><lastmod>{{ g.latest | isoDate }}</lastmod></url>
 {%- endif %}{% endfor %}
 </urlset>

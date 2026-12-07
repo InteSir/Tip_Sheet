@@ -1,3 +1,5 @@
+// Occasion values can also carry hubTitle / hubIntro: used by the occasion hub page
+// (/nail-ideas/<slug>/) that is built automatically once 2+ nail articles share that occasion.
 // Browse filters. Each entry becomes a page at /browse/<facet>/<slug>/
 // Add a new value here, then use its slug in an article's look front matter.
 // Facet pages with fewer than `minLooks` looks are still built, but are marked
@@ -58,8 +60,8 @@ export default {
     { slug: "mismatched", label: "Mismatched", intro: "A different color or finish on each nail or each hand." },
   ],
   occasion: [
-    { slug: "new-years", label: "New Year’s", intro: "Champagne, sparkle and countdown-ready nails." },
-    { slug: "christmas", label: "Christmas", intro: "Festive nails for the whole holiday season." },
+    { slug: "new-years", label: "New Year’s", intro: "Champagne, sparkle and countdown-ready nails.", hubTitle: "New Year's Eve Nail Ideas", hubIntro: "Every New Year's look we've published, from disco chrome to plum fireworks." },
+    { slug: "christmas", label: "Christmas", intro: "Festive nails for the whole holiday season.", hubTitle: "Christmas Nail Ideas: Every Edit in One Place", hubIntro: "All our Christmas nail edits on one page: the big 19-idea edit, the red edit and the short-nail edit, plus every Christmas look to browse by finish and color." },
     { slug: "winter", label: "Winter", intro: "Cozy, deep and frosty nails for cold months." },
     { slug: "everyday", label: "Everyday", intro: "Easy designs for work, weekends and everything between." },
   ],

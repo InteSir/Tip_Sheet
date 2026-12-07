@@ -3,6 +3,7 @@ title: "Red Christmas Nails: 9 Ideas, From Velvet Cat-Eye to Cherry French"
 headline: "Red Christmas nails,"
 headlineAccent: "nine ways to wear them"
 kicker: The Christmas Edit
+navTitle: "Red Christmas nails"
 description: "Nine red Christmas nail ideas, from ruby velvet cat-eye and black cherry to matte cable-knit, a gold-outlined red and a coordinated mismatched set, each with its shape, finish and how to get it as a press-on, at home or at the salon."
 section: nail-ideas
 date: 2026-11-24T00:00:00.000Z

@@ -1,3 +1,9 @@
+{#- Site header (v2, Dec 2026): disclosure dropdowns (WAI-ARIA APG "disclosure navigation" pattern).
+    Each dropdown = a real <button aria-expanded aria-controls> + a panel of plain links.
+    Desktop: opens on click/tap, keyboard (Enter/Space), and on mouse hover (with a short delay).
+    Escape closes and returns focus to the button. Behaviour lives in src/assets/js/site.js (section "Header dropdowns").
+    The occasion groups come from the occasionGroups collection (eleventy.config.js), built from article front matter. -#}
+{%- set groups = collections.occasionGroups -%}
 <div class="top-strip">
   <a href="{{ site.announcement.url }}">{{ site.announcement.text }} <span aria-hidden="true">→</span></a>
 </div>
@@ -10,7 +16,74 @@
     <nav class="primary-nav primary-nav--left" aria-label="Primary">
       <ul>
         {%- for item in site.nav %}
-        <li><a href="{{ item.url }}"{% if page.url.startsWith(item.url) %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+        {%- set current = page.url.startsWith(item.url) or (item.menu == "nail-ideas" and page.url.startsWith("/tools/")) %}
+        <li class="nav-item{% if item.menu == 'nail-ideas' %} nav-item--mega{% elif item.menu %} nav-item--dd{% endif %}"{% if item.menu %} data-dd{% endif %}>
+          {%- if item.menu %}
+          <button class="nav-btn{% if current %} is-current{% endif %}" type="button" aria-expanded="false" aria-controls="dd-{{ item.menu }}" data-dd-btn>{{ item.label }}<svg class="nav-caret" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+          {%- if item.menu == "nail-ideas" %}
+          <div class="mega" id="dd-nail-ideas" hidden data-dd-panel>
+            <div class="mega__inner wrap">
+              <div class="mega__col mega__col--occasion">
+                <p class="mega__label">By occasion</p>
+                {%- for g in groups %}
+                <div class="mega__group">
+                  <a class="mega__group-title" href="{{ g.url }}">{{ g.label }} <span class="mega__count">{{ g.lookCount }} looks</span></a>
+                  {%- if g.hasHub %}
+                  <ul class="mega__list">
+                    {%- for a in g.articles %}<li><a href="{{ a.url }}">{{ a.navTitle }}</a></li>{% endfor %}
+                  </ul>
+                  {%- endif %}
+                </div>
+                {%- endfor %}
+                <a class="mega__more" href="/nail-ideas/">All nail ideas <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="mega__col">
+                <p class="mega__label">By shape</p>
+                <ul class="mega__list mega__list--2">
+                  {%- for t in taxonomy.shape %}<li><a href="/browse/shape/{{ t.slug }}/">{{ t.label }}</a></li>{% endfor %}
+                </ul>
+                <p class="mega__label">By length</p>
+                <ul class="mega__list mega__list--3">
+                  {%- for t in taxonomy.length %}<li><a href="/browse/length/{{ t.slug }}/">{{ t.label }}</a></li>{% endfor %}
+                </ul>
+              </div>
+              <div class="mega__col">
+                <p class="mega__label">By color</p>
+                <ul class="mega__list mega__list--2 mega__swatches">
+                  {%- for t in taxonomy.colour %}<li><a href="/browse/colour/{{ t.slug }}/"><span class="mega__swatch" style="background:{{ t.swatch }}" aria-hidden="true"></span><span>{{ t.label }}</span></a></li>{% endfor %}
+                </ul>
+              </div>
+              <div class="mega__col">
+                <p class="mega__label">By finish</p>
+                <ul class="mega__list">
+                  {%- for t in taxonomy.finish %}<li><a href="/browse/finish/{{ t.slug }}/">{{ t.label }}</a></li>{% endfor %}
+                </ul>
+                <a class="mega__more" href="/browse/">Every filter <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="mega__col mega__col--tools">
+                <p class="mega__label">Free tools</p>
+                <ul class="mega__tools">
+                  {%- for t in site.tools %}<li><a href="{{ t.url }}"><span class="mega__tool-t">{{ t.label }}</span><span class="mega__tool-d">{{ t.text }}</span></a></li>{% endfor %}
+                </ul>
+                <form class="mega__search" action="/search/" method="get" role="search">
+                  <label class="visually-hidden" for="mega-q">Search looks</label>
+                  <input id="mega-q" name="q" type="search" placeholder="Try &ldquo;red almond chrome&rdquo;" autocomplete="off">
+                  <button class="btn btn--small" type="submit">Search</button>
+                </form>
+              </div>
+            </div>
+          </div>
+          {%- else %}
+          <div class="dd" id="dd-{{ item.menu }}" hidden data-dd-panel>
+            <ul class="dd__list">
+              {%- for l in site.menus[item.menu] %}<li><a href="{{ l.url }}"{% if page.url == l.url %} aria-current="page"{% endif %}><span class="dd__t">{{ l.label }}</span>{% if l.text %}<span class="dd__d">{{ l.text }}</span>{% endif %}</a></li>{% endfor %}
+            </ul>
+          </div>
+          {%- endif %}
+          {%- else %}
+          <a href="{{ item.url }}"{% if current %} aria-current="page"{% endif %}>{{ item.label }}</a>
+          {%- endif %}
+        </li>
         {%- endfor %}
       </ul>
     </nav>
@@ -18,7 +91,17 @@
       <img src="/assets/brand/logo-primary.svg" alt="{{ site.name }}" width="488" height="128">
     </a>
     <div class="header-tools">
-      <a class="tool-link tool-link--text" href="/browse/">Browse</a>
+      {%- set am = site.aboutMenu %}
+      <nav class="about-nav" aria-label="About">
+        <div class="nav-item nav-item--dd nav-item--right" data-dd>
+          <button class="nav-btn{% if page.url in ['/about/','/contact/','/editorial-standards/','/privacy-policy/','/how-we-use-ai-images/','/affiliate-disclosure/'] %} is-current{% endif %}" type="button" aria-expanded="false" aria-controls="dd-about" data-dd-btn>{{ am.label }}<svg class="nav-caret" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+          <div class="dd dd--right" id="dd-about" hidden data-dd-panel>
+            <ul class="dd__list">
+              {%- for l in site.menus.about %}<li><a href="{{ l.url }}"{% if page.url == l.url %} aria-current="page"{% endif %}><span class="dd__t">{{ l.label }}</span></a></li>{% endfor %}
+            </ul>
+          </div>
+        </div>
+      </nav>
       <a class="icon-btn" href="/search/" aria-label="Search">
         <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
       </a>
@@ -32,6 +115,7 @@
     <ul class="chip-nav__list wrap">
       {%- for item in site.chips %}
       <li><a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+      {%- if loop.first %}{% for g in groups %}{% if g.hasHub %}<li><a href="{{ g.url }}"{% if page.url == g.url %} aria-current="page"{% endif %}>{{ g.label }}</a></li>{% endif %}{% endfor %}{% endif %}
       {%- endfor %}
     </ul>
   </nav>
@@ -42,10 +126,27 @@
         <li><a href="{{ item.url }}">{{ item.label }}</a></li>
         {%- endfor %}
       </ul>
+      {#- Accordions use native <details>/<summary>: keyboard and screen-reader support built in, works without JS. -#}
+      <details class="m-acc" open>
+        <summary>Nail ideas by occasion</summary>
+        {%- for g in groups %}
+        <p class="m-acc__group"><a href="{{ g.url }}">{{ g.label }}</a> <span class="mega__count">{{ g.lookCount }} looks</span></p>
+        {%- if g.hasHub %}<ul class="m-acc__list">{% for a in g.articles %}<li><a href="{{ a.url }}">{{ a.navTitle }}</a></li>{% endfor %}</ul>{% endif %}
+        {%- endfor %}
+      </details>
+      <details class="m-acc">
+        <summary>Free tools</summary>
+        <ul class="m-acc__list">{% for t in site.tools %}<li><a href="{{ t.url }}">{{ t.label }}</a></li>{% endfor %}</ul>
+      </details>
+      <details class="m-acc">
+        <summary>Press-on help</summary>
+        <ul class="m-acc__list">{% for l in site.menus["press-ons"] %}<li><a href="{{ l.url }}">{{ l.label }}</a></li>{% endfor %}</ul>
+      </details>
+      <details class="m-acc">
+        <summary>About &amp; policies</summary>
+        <ul class="m-acc__list">{% for l in site.menus.about %}<li><a href="{{ l.url }}">{{ l.label }}</a></li>{% endfor %}</ul>
+      </details>
       <ul class="mobile-menu__sub">
-        <li><a href="/press-on-nails/problem-solver/">Press-On Problem Solver</a></li>
-        <li><a href="/press-on-nails/sizing/">Sizing guide &amp; printable chart</a></li>
-        <li><a href="/press-on-nails/prep-checklist/">Prep checklist</a></li>
         <li><a href="/browse/">Browse all looks</a></li>
         <li><a href="/saved/">Saved looks</a></li>
         <li><a href="/search/">Search</a></li>

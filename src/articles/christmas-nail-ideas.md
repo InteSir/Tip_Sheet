@@ -3,6 +3,7 @@ title: "Christmas Nails: 19 Ideas, From Classy Coquette Bows to Stained Glass"
 headline: "Christmas nail ideas,"
 headlineAccent: "19 classy, cosy and playful looks for the last stretch of the season"
 kicker: "The Christmas Edit"
+navTitle: "Christmas nails: 19 ideas"
 description: "Nineteen Christmas nail ideas in four moods: classy jewel-box stained glass, coquette bows and ribbon, cosy gingerbread and sweater knits, and tree, light and ornament art, each with its shape, finish and how to get it as a press-on, at home or at the salon."
 section: nail-ideas
 date: 2026-12-06T00:00:00.000Z

@@ -57,6 +57,8 @@ export default {
       "/contact/*",                      // contact form + /contact/thanks/
       "/saved/",
       "/404.html",
+      "/tools/*",                        // free tools (search helpers, palette matcher, shape quiz) stay ad-free for now (Dec 2026)
+      "/search/",
     ],
   },
 
@@ -73,12 +75,41 @@ export default {
     instagram: "",
   },
 
-  // Three pillars (Intesar's decision, 26 Nov 2026). Shop the Vibe is held
-  // back until real products and approved links exist.
+  // Header navigation (v2, Dec 2026). `menu` turns an item into a click/hover dropdown:
+  //   "nail-ideas" = the mega menu (occasion groups are generated from article front matter,
+  //   see the occasionGroups collection in eleventy.config.js); any other value = a simple
+  //   list from `menus` below. Shop the Vibe stays held back until real products exist.
   nav: [
-    { label: "Nail Ideas", url: "/nail-ideas/" },
-    { label: "Press-On Hub", url: "/press-on-nails/" },
+    { label: "Nail Ideas", url: "/nail-ideas/", menu: "nail-ideas" },
+    { label: "Press-On Hub", url: "/press-on-nails/", menu: "press-ons" },
     { label: "Home & Decor", url: "/home-decor/" },
+  ],
+  // Right-hand header dropdown: keeps About / Contact / policies one click away (AdSense prep).
+  aboutMenu: { label: "About", url: "/about/", menu: "about" },
+  menus: {
+    "press-ons": [
+      { label: "Press-On Hub home", url: "/press-on-nails/" },
+      { label: "Problem Solver", url: "/press-on-nails/problem-solver/", text: "Lifting, pop-offs, sore sides" },
+      { label: "Sizing guide + printable chart", url: "/press-on-nails/sizing/" },
+      { label: "Prep checklist", url: "/press-on-nails/prep-checklist/" },
+      { label: "Make press-ons last", url: "/press-on-nails/how-to-make-press-on-nails-last/" },
+      { label: "How to choose a set", url: "/press-on-nails/best-press-on-nails/" },
+      { label: "Nail shape quiz", url: "/tools/nail-shape-quiz/", text: "Which shape suits your hands?" },
+    ],
+    about: [
+      { label: "About The Tip Sheet", url: "/about/" },
+      { label: "Editorial standards", url: "/editorial-standards/" },
+      { label: "How we use AI images", url: "/how-we-use-ai-images/" },
+      { label: "Contact", url: "/contact/" },
+      { label: "Privacy policy", url: "/privacy-policy/" },
+      { label: "Affiliate disclosure", url: "/affiliate-disclosure/" },
+    ],
+  },
+  // Free, in-browser tools (Dec 2026). Shown in the Nail Ideas menu, /tools/ and the homepage.
+  tools: [
+    { label: "Smart search", url: "/search/", text: "Typo-proof search across every look, with filters." },
+    { label: "Palette matcher", url: "/tools/palette-matcher/", text: "Upload an outfit or room photo and find nails in the same colors." },
+    { label: "Nail shape quiz", url: "/tools/nail-shape-quiz/", text: "Six questions to find the shape that suits your hands." },
   ],
 
   // Mobile chip row under the logo
@@ -86,6 +117,7 @@ export default {
     { label: "Nail Ideas", url: "/nail-ideas/" },
     { label: "Press-On Hub", url: "/press-on-nails/" },
     { label: "Fix my press-ons", url: "/press-on-nails/problem-solver/" },
+    { label: "Tools", url: "/tools/" },
     { label: "Home & Decor", url: "/home-decor/" },
     { label: "Browse", url: "/browse/" },
   ],

@@ -3,6 +3,7 @@ title: "Short Christmas Nails: 8 Subtle Ideas Built for Short Nails"
 headline: "Short Christmas nails,"
 headlineAccent: "eight ways that actually work short"
 kicker: Christmas · Short Nails
+navTitle: "Short Christmas nails"
 description: "Eight subtle short Christmas nail ideas built for 1–2 mm free edges: a two-tone micro French, emerald cat-eye, icy glazed pearl, a single candy-cane nail, champagne mirror chrome, matte cocoa snow dots, one navy snowflake and cherry tortoiseshell, each with how to get it as a press-on, at home or at the salon."
 section: nail-ideas
 date: 2026-11-23T00:00:00.000Z
