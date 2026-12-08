@@ -67,6 +67,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/assets/brand/favicon.svg": "favicon.svg" });
   eleventyConfig.addPassthroughCopy({ "src/site.webmanifest": "site.webmanifest" });
   eleventyConfig.addPassthroughCopy({ "src/sw.js": "sw.js" }); // Monetag site verification file (served at /sw.js)
+  eleventyConfig.addPassthroughCopy({ "src/_redirects": "_redirects" }); // Cloudflare Pages redirects
+  eleventyConfig.addPassthroughCopy({ "src/_headers": "_headers" }); // Cloudflare Pages headers
   eleventyConfig.addWatchTarget("src/assets/css/");
   eleventyConfig.addGlobalData("matchLabels", MATCH);
 

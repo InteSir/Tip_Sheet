@@ -1,0 +1,12 @@
+# Cloudflare Pages redirects (mirrors netlify.toml). Format: from  to  status
+/nail-ideas/christmas-coquette-nails/  /nail-ideas/christmas-nail-ideas/  301
+/nail-ideas/christmas-coquette-nails  /nail-ideas/christmas-nail-ideas/  301
+/guides/how-to-make-press-on-nails-last/  /press-on-nails/how-to-make-press-on-nails-last/  301
+/guides/*  /press-on-nails/  301
+/guides  /press-on-nails/  301
+/holiday-home/*  /home-decor/:splat  301
+/holiday-home  /home-decor/  301
+/browse/style/chrome/  /browse/finish/chrome/  301
+/browse/style/cat-eye/  /browse/finish/cat-eye/  301
+/how-we-choose-products/  /editorial-standards/  301
+/how-we-choose-products  /editorial-standards/  301
