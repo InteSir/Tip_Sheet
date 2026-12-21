@@ -240,14 +240,14 @@ faq:
   - q: Do press-on nails come in short sizes?
     a: Yes. Many brands sell short and extra-short sets, usually with 12 to 24 sizes in the box. Check the listing for the length and the number of sizes so you can match each nail.
 completeTheVibe:
-  - title: A ribbon garland on the window
-    url: /home-decor/small-apartment-christmas-decor/#ribbon-garland
-    image: decor-ribbon-garland.jpg
-    text: Pick up the candy-cane red or the emerald in velvet ribbon.
-  - title: A tabletop tree with red bows
-    url: /home-decor/small-apartment-christmas-decor/#tabletop-tree
-    image: decor-tabletop-tree.jpg
-    text: Small-space glow for short, practical nails.
+  - title: A turn-down bed in burgundy
+    url: /home-decor/small-apartment-hotel-style-decor/#turn-down-bed
+    image: rs-01-turndown-coverlet.jpg
+    text: Hotel-style bedding in the deep red of a classic Christmas manicure.
+  - title: A red lacquer welcome bowl
+    url: /home-decor/small-apartment-hotel-style-decor/#welcome-bowl
+    image: rs-10-welcome-bowl.jpg
+    text: Glossy cherry red by the front door, for short, practical nails.
 pinPackage: inspiration
 ---
 Short nails are practical, but your Christmas manicure doesn't have to be plain. These eight ideas are built for 1–2 mm free edges: one idea per nail, thin lines instead of thick tips, and finishes like cat-eye, chrome and matte that do the work without crowding a small nail. Each card gives you the shape, length and finish, plus what to look for in a short press-on set, how to do it at home and what to ask for at the salon.

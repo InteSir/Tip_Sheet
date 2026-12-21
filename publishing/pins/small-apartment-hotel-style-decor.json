@@ -1,0 +1,194 @@
+{
+ "article": "small-apartment-hotel-style-decor",
+ "articleUrl": "/home-decor/small-apartment-hotel-style-decor/",
+ "packageType": "decor",
+ "_README": "Home & Decor Pin package v12 (21 Dec 2026 rework + publish-prep click tweaks). Built with `python3 tools/make_pins.py small-apartment-hotel-style-decor`. Status draft until go-live; never auto-post. Cadence (21 Dec): Pin 1 published directly at go-live (Day 0), Pins 2-5 scheduled one per day (Day 1-4) 18:00 Dhaka; publishDate values are consecutive placeholders from a 22 Dec go-live, shift to actual go-live/queue slots. Click design: number + withheld payoff (show 4 of 17), specific 6-10 word overlay mirrored in title, keyword-first titles 41-70 chars, 250-400 char descriptions ending in a see-all CTA. No price/shopping wording in Pin copy (checker enforces).",
+ "pins": [
+  {
+   "file": "pin-01-cozy-collage.png",
+   "direction": "GO-LIVE collage for saves: 4 warmest corners (reading corner, fairy ledge, gallery wall, sleepover), big headline. Publish immediately at go-live.",
+   "template": "mosaic4",
+   "images": [
+    "rs-15-reading-corner.jpg",
+    "rs-16-fairy-light-ledge.jpg",
+    "rs-17-gallery-wall.jpg",
+    "rs-14-slumber-squad.jpg"
+   ],
+   "cys": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "labels": [
+    "Reading corner",
+    "Fairy-light ledge",
+    "Gallery wall",
+    "Sleepover"
+   ],
+   "kicker": "Small apartment decor",
+   "headline": "17 cozy small apartment ideas",
+   "accent": "hotel-style, renter-friendly",
+   "title": "17 Cozy Small Apartment Decor Ideas That Feel Like a Hotel",
+   "description": "Cozy small apartment decor that glows after dark: a reading corner with a checkerboard throw, a fairy-light picture ledge, a zero-nails gallery wall and 14 more hotel-style renter-friendly ideas, each styled into a real room with the pieces that make it. Save this for your January reset, then see all 17 ideas on the site.",
+   "keywords": [
+    "small apartment decor",
+    "cozy apartment",
+    "reading nook ideas",
+    "gallery wall",
+    "fairy lights bedroom",
+    "renter friendly decor"
+   ],
+   "altText": "Collage of four cozy small apartment corners at dusk: a boucle reading chair with checkerboard throw, a fairy-lit picture ledge, a gallery wall over a rust sofa, and a grown-up sleepover floor mattress. AI-generated inspiration.",
+   "destination": "/home-decor/small-apartment-hotel-style-decor/?utm_source=pinterest&utm_medium=pin&utm_campaign=decor-hotel",
+   "publishDate": "2026-12-22",
+   "scheduleNote": "Day 0: publish directly at go-live (not scheduled).",
+   "id": "small-apartment-hotel-style-decor--pin-01-cozy-collage",
+   "board": "Small-Space & Renter-Friendly Decor",
+   "aiDisclosure": "Made from AI-generated inspiration images (not product photos). Tick Pinterest's AI label when uploading.",
+   "status": "draft",
+   "pool": "initial",
+   "publishOffsetDays": 0
+  },
+  {
+   "file": "pin-02-reading-corner.png",
+   "direction": "Single glow shot for clicks: reading corner full-bleed with short specific overlay + withheld-payoff accent (21 Dec click tweak; was no-text).",
+   "template": "photo",
+   "images": [
+    "rs-15-reading-corner.jpg"
+   ],
+   "cy": 0.5,
+   "title": "Cozy Reading Corner Ideas for Small Apartments (+16 More)",
+   "description": "A hotel-lounge reading corner for a studio apartment: boucle chair, checkerboard throw, mushroom lamp glow, fairy lights, trailing plants and vintage prints, all renter-friendly. It is one of 17 cozy small apartment decor ideas with the real pieces to get the look. See all 17 on the site.",
+   "keywords": [
+    "reading nook ideas",
+    "cozy reading corner",
+    "small apartment decor",
+    "comfy reading chair small spaces",
+    "cozy bedroom"
+   ],
+   "altText": "Cozy reading corner at dusk with a cream boucle papasan chair, olive and burgundy checkerboard throw, glowing mushroom lantern, fairy lights and framed vintage prints. AI-generated inspiration.",
+   "destination": "/home-decor/small-apartment-hotel-style-decor/?utm_source=pinterest&utm_medium=pin&utm_campaign=decor-hotel#reading-corner",
+   "publishDate": "2026-12-23",
+   "id": "small-apartment-hotel-style-decor--pin-02-reading-corner",
+   "board": "Small-Space & Renter-Friendly Decor",
+   "aiDisclosure": "Made from AI-generated inspiration images (not product photos). Tick Pinterest's AI label when uploading.",
+   "status": "draft",
+   "pool": "initial",
+   "kicker": "Small apartment decor",
+   "headline": "A reading corner that glows",
+   "accent": "+ 16 more cozy ideas",
+   "kickerColour": "#F2D9A6",
+   "publishOffsetDays": 1,
+   "scheduleNote": "Day 1: schedule 18:00 Dhaka, one Pin per day after go-live. Date is a placeholder; shift to actual go-live/queue."
+  },
+  {
+   "file": "pin-03-fairy-ledge.png",
+   "direction": "Single glow shot, short text: fairy-light ledge close crop.",
+   "template": "photo",
+   "images": [
+    "rs-16-fairy-light-ledge.jpg"
+   ],
+   "cy": 0.45,
+   "kicker": "Renter-friendly",
+   "headline": "No-drill shelf glow",
+   "accent": "fairy lights, zero holes: see all 17",
+   "title": "Fairy Light Picture Ledge Ideas for Renters (No-Drill Shelf Glow)",
+   "description": "Layer vintage botanical prints on a picture ledge, weave warm fairy lights along the edge and add a trailing plant: instant cozy glow with no holes for the frames and no drilling. One of 17 hotel-style, renter-friendly small apartment decor ideas. See all 17 ideas on the site.",
+   "keywords": [
+    "fairy lights bedroom",
+    "picture ledge styling",
+    "shelf styling",
+    "small apartment decor",
+    "renter friendly decor"
+   ],
+   "altText": "Picture ledge layered with framed vintage botanical prints, warm fairy lights, trailing ivy, vases, stacked books and a lit candle. AI-generated inspiration.",
+   "destination": "/home-decor/small-apartment-hotel-style-decor/?utm_source=pinterest&utm_medium=pin&utm_campaign=decor-hotel#fairy-light-ledge",
+   "publishDate": "2026-12-24",
+   "id": "small-apartment-hotel-style-decor--pin-03-fairy-ledge",
+   "kickerColour": "#F2D9A6",
+   "board": "Small-Space & Renter-Friendly Decor",
+   "aiDisclosure": "Made from AI-generated inspiration images (not product photos). Tick Pinterest's AI label when uploading.",
+   "status": "draft",
+   "pool": "initial",
+   "publishOffsetDays": 2,
+   "scheduleNote": "Day 2: schedule 18:00 Dhaka, one Pin per day after go-live. Date is a placeholder; shift to actual go-live/queue."
+  },
+  {
+   "file": "pin-04-hotel-collage.png",
+   "direction": "Second collage for saves: hotel rituals re-imaged at dusk (sconce, curtains, welcome bowl, robe corner), labelled.",
+   "template": "mosaic4",
+   "images": [
+    "rs-02-plug-in-sconces.jpg",
+    "rs-07-curtains-over-blinds.jpg",
+    "rs-10-welcome-bowl.jpg",
+    "rs-08-robe-corner.jpg"
+   ],
+   "cys": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "labels": [
+    "Plug-in sconce",
+    "Curtains over blinds",
+    "Welcome bowl",
+    "Robe corner"
+   ],
+   "kicker": "Renter-friendly",
+   "headline": "17 hotel touches, zero drilling",
+   "accent": "deposit-safe apartment ideas",
+   "title": "17 Hotel-Style Apartment Ideas for Renters, Zero Drilling",
+   "description": "Hotel details for a small rental, zero drilling: a plug-in brass sconce, blackout curtains hung over the blinds, a red welcome bowl at the door and a robe-and-slippers corner, plus 13 more deposit-safe ideas in the full list. See all 17 hotel-style apartment ideas on the site.",
+   "keywords": [
+    "hotel like home",
+    "small apartment decor",
+    "renter friendly",
+    "curtains over blinds",
+    "plug in sconce",
+    "apartment entryway"
+   ],
+   "altText": "Collage of four hotel-style decor ideas at dusk: a brass plug-in sconce, charcoal curtains over blinds, a red welcome bowl on an entry console, and a robe corner with arched mirror. AI-generated inspiration.",
+   "destination": "/home-decor/small-apartment-hotel-style-decor/?utm_source=pinterest&utm_medium=pin&utm_campaign=decor-hotel",
+   "publishDate": "2026-12-25",
+   "id": "small-apartment-hotel-style-decor--pin-04-hotel-collage",
+   "board": "Small-Space & Renter-Friendly Decor",
+   "aiDisclosure": "Made from AI-generated inspiration images (not product photos). Tick Pinterest's AI label when uploading.",
+   "status": "draft",
+   "pool": "initial",
+   "publishOffsetDays": 3,
+   "scheduleNote": "Day 3: schedule 18:00 Dhaka, one Pin per day after go-live. Date is a placeholder; shift to actual go-live/queue."
+  },
+  {
+   "file": "pin-05-bold-gallery.png",
+   "direction": "Bold-number Pin: gallery wall full-bleed, 5 huge bold words. Also covers Galentine's window via sleepover idea in article; schedule before 9 Jan if queue allows.",
+   "template": "bold",
+   "images": [
+    "rs-17-gallery-wall.jpg"
+   ],
+   "cy": 0.45,
+   "headline": "17 cozy apartment ideas",
+   "accent": "GALLERY WALL, ZERO NAILS",
+   "title": "Gallery Wall Ideas for Renters: Zero Nails, Vintage Prints",
+   "description": "A dense vintage gallery wall over the sofa with zero nails: adhesive strips, magnetic poster hangers, botanical and travel prints and one checkerboard accent, all deposit-safe for renters. It is one of 17 cozy hotel-style small apartment decor ideas. See all 17 ideas on the site.",
+   "keywords": [
+    "gallery wall",
+    "renter friendly wall decor",
+    "wall art for apartment",
+    "poster wall",
+    "small apartment decor"
+   ],
+   "altText": "Dense gallery wall of vintage botanical prints and a checkerboard print above a rust sofa with olive and burgundy cushions, warm lamp and fairy lights, with bold text reading 17 cozy apartment ideas. AI-generated inspiration.",
+   "destination": "/home-decor/small-apartment-hotel-style-decor/?utm_source=pinterest&utm_medium=pin&utm_campaign=decor-hotel#gallery-wall-no-nails",
+   "publishDate": "2026-12-26",
+   "id": "small-apartment-hotel-style-decor--pin-05-bold-gallery",
+   "board": "Small-Space & Renter-Friendly Decor",
+   "aiDisclosure": "Made from AI-generated inspiration images (not product photos). Tick Pinterest's AI label when uploading.",
+   "status": "draft",
+   "pool": "initial",
+   "publishOffsetDays": 4,
+   "scheduleNote": "Day 4: schedule 18:00 Dhaka, one Pin per day after go-live. Date is a placeholder; shift to actual go-live/queue."
+  }
+ ]
+}

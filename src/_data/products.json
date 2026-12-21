@@ -7,7 +7,8 @@
     "PHASE 2 (after Amazon Associates approval): paste the SiteStripe/PA-API link into affiliateUrl and set affiliateReady to true. No template changes are needed; the disclosure wording switches automatically.",
     "IMAGES: image stays empty and imageUsageStatus 'pending' until a photo is authorised (brand/retailer permission or approved SiteStripe/PA-API image). Set imageUsageStatus 'approved' and image to a file in src/images only then. Never download, crop or AI-edit Amazon or customer-review photos.",
     "No prices, ratings or reviews are stored here or shown on the site.",
-    "matchType: exact | close | alternative. verificationStatus: verified | needs-verification | sample. imageUsageStatus: none | pending | approved."
+    "matchType: exact | close | alternative. verificationStatus: verified | needs-verification | sample. imageUsageStatus: none | pending | approved.",
+    "DECOR RECORDS (kind 'decor', added 11 Dec 2026, Intesar: decor is product-led; nail pages stay shopping-free): a decor card links to affiliateUrl when affiliateReady is true, otherwise to url (a real retailer listing found through the Meta shopping catalog with a current price). amazonAsin stays null until an Amazon listing is confirmed live; amazonCandidateUrl/Asin are search-result leads only (old crawls) and are never rendered. priceBand is under-25 | 25-75 | 75-plus from the price seen on lastChecked; exact prices are never shown. styleMatch: close (looks like what the photo shows) | similar (same idea, different look) | exact-type (a commodity item like bulbs or a smart plug). No retailer photos: imageStatus stays 'none' and cards are text only."
   ],
   "products": [
     {
@@ -2479,6 +2480,1543 @@
       "leadSource": "none-on-amazon.com",
       "searchTerms": "amazon Vonrui gold silver nail art striping tape 1mm",
       "evidence": "wekompare.com and tiendamia.cr (search index)."
+    },
+    {
+      "id": "sheetsnthings-percale-sheet-set",
+      "kind": "decor",
+      "name": "Cool and Crisp Percale Cotton Sheet Set",
+      "brand": "Sheetsnthings",
+      "retailer": "Walmart",
+      "url": "https://www.walmart.com/ip/5104952881",
+      "amazonCandidateUrl": null,
+      "affiliateUrl": "",
+      "affiliateReady": false,
+      "category": "bedding",
+      "matchedArticles": [
+        "small-apartment-hotel-style-decor"
+      ],
+      "matchedLooks": [
+        "turn-down-bed"
+      ],
+      "role": "hero",
+      "styleMatch": "close",
+      "swatch": "#FFFFFF",
+      "priceBand": "75-plus",
+      "lastChecked": "2026-12-11",
+      "verificationSource": "Meta shopping catalog search, 11 Dec 2026 (live retailer listing with current price)",
+      "catalogTitle": "Sheetsnthings Cool And Crisp Percale Cotton 4pc Sheet Set (queen Size, White) Made In Usa Breathable Classic Bed Sheets",
+      "imageStatus": "none (text card; no retailer or Amazon photos used)",
+      "amazonCandidateAsin": null,
+      "amazonCandidateNote": "No Amazon.com listing of this exact product was returned by web search on 11 Dec 2026.",
+      "amazonAsin": null
+    },
+    {
+      "id": "carol-frank-keller-euro-sham",
+      "kind": "decor",
+      "name": "Keller White Cotton Euro Sham, 26 x 26 in",
+      "brand": "carol & frank",
+      "retailer": "Target",
+      "url": "https://www.target.com/p/carol-frank-26-x-26-keller-white-cotton-euro-sham-machine-washable/-/A-80600120",
+      "amazonCandidateUrl": null,
+      "affiliateUrl": "",
+      "affiliateReady": false,
+      "category": "bedding",
+      "matchedArticles": [
+        "small-apartment-hotel-style-decor"
+      ],
+      "matchedLooks": [
+        "turn-down-bed"
+      ],
+      "role": "supporting",
+      "styleMatch": "close",
+      "swatch": "#F6F2EA",
+      "priceBand": "25-75",
+      "lastChecked": "2026-12-11",
+      "verificationSource": "Meta shopping catalog search, 11 Dec 2026 (live retailer listing with current price)",
+      "catalogTitle": "carol & frank 26\" x 26\" Keller White Cotton Euro Sham - Machine Washable",
+      "imageStatus": "none (text card; no retailer or Amazon photos used)",
+      "amazonCandidateAsin": null,
+      "amazonCandidateNote": "No Amazon.com listing of this exact product was returned by web search on 11 Dec 2026.",
+      "amazonAsin": null
+    },
+    {
+      "id": "beartech-wine-quilt-set",
+      "kind": "decor",
+      "name": "Solid Color Quilt Set, wine",
+      "brand": "Beartech",
+      "retailer": "Walmart",
+      "url": "https://www.walmart.com/ip/16338308384",
+      "amazonCandidateUrl": null,
+      "affiliateUrl": "",
+      "affiliateReady": false,
+      "category": "bedding",
+      "matchedArticles": [
+        "small-apartment-hotel-style-decor"
+      ],
+      "matchedLooks": [
+        "turn-down-bed"
+      ],
+      "role": "supporting",
+      "styleMatch": "close",
+      "swatch": "#7A2A35",
+      "priceBand": "under-25",
+      "lastChecked": "2026-12-11",
+      "verificationSource": "Meta shopping catalog search, 11 Dec 2026 (live retailer listing with current price)",
+      "catalogTitle": "Beartech Solid Color Quilt Set Queen/full Size Wine‑colored Embroidery Bedspread Coverlet, Soft Microfiber Lightweight Reversible Bedding Set For All",
+      "imageStatus": "none (text card; no retailer or Amazon photos used)",
+      "amazonCandidateAsin": null,
+      "amazonCandidateNote": "No Amazon.com listing of this exact product was returned by web search on 11 Dec 2026.",
+      "amazonAsin": null
+    },
+    {
+      "id": "modway-lily-velvet-headboard",
+      "kind": "decor",
+      "name": "Lily Performance Velvet Queen Headboard, Moss Green",
+      "brand": "Modway",
+      "retailer": "Walmart",
+      "url": "https://www.walmart.com/ip/19290452059",
+      "amazonCandidateUrl": null,
+      "affiliateUrl": "",
+      "affiliateReady": false,
+      "category": "furniture",
+      "matchedArticles": [
+        "small-apartment-hotel-style-decor"
+      ],
+      "matchedLooks": [
+        "velvet-headboard"
+      ],
+      "role": "hero",
+      "styleMatch": "similar",
+      "swatch": "#3E5B3A",
+      "priceBand": "75-plus",
+      "lastChecked": "2026-12-11",
+      "verificationSource": "Meta shopping catalog search, 11 Dec 2026 (live retailer listing with current price)",
+      "catalogTitle": "Modway Lily Stain-resistant Performance Velvet Queen Headboard, Moss Green",
+      "imageStatus": "none (text card; no retailer or Amazon photos used)",
+      "amazonCandidateAsin": null,
+      "amazonCandidateNote": "No Amazon.com listing of this exact product was returned by web search on 11 Dec 2026.",
+      "amazonAsin": null
+    },
+    {
+      "id": "moomee-linen-look-duvet-set",
+      "kind": "decor",
+      "name": "Washed Cotton Linen-Like Duvet Cover Set",
+      "brand": "MooMee",
+      "retailer": "Walmart",
+      "url": "https://www.walmart.com/ip/966406502",
+      "amazonCandidateUrl": "https://www.amazon.com/dp/B074BR5Y56/ref=sw_img_mw_ace_sim_strm_cts_1",
+      "affiliateUrl": "",
+      "affiliateReady": false,
+      "category": "bedding",
+      "matchedArticles": [
+        "small-apartment-hotel-style-decor"
+      ],
+      "matchedLooks": [
+        "velvet-headboard"
+      ],
+      "role": "supporting",
+      "styleMatch": "close",
+      "swatch": "#D8CBB8",
+      "priceBand": "25-75",
+      "lastChecked": "2026-12-11",
+      "verificationSource": "Meta shopping catalog search, 11 Dec 2026 (live retailer listing with current price)",
+      "catalogTitle": "Moomee Duvet Cover Set Queen 100% Washed Cotton Linen Like Textured Breathable 3-piece (taupe, 90\"x90\")",
+      "imageStatus": "none (text card; no retailer or Amazon photos used)",
+      "amazonCandidateAsin": "B074BR5Y56",
+      "amazonCandidateNote": "Search result only (crawl ~332 days old, no featured offer at crawl; shown in Heathered Dark Grey). Not checked live.",
+      "amazonAsin": null
+    },
+    {
+      "id": "bel-air-althea-ceramic-lamp",
+      "kind": "decor",
+      "name": "Althea White Ceramic Table Lamp with Linen Shade",
+      "brand": "Bel Air Lighting",
+      "retailer": "The Home Depot",
+      "url": "https://www.homedepot.com/p/Bel-Air-Lighting-Althea-20-25-in-1-Light-White-Ceramic-Table-Lamp-with-White-Linen-Shade-RTL-9112-WH/328608929",
+      "amazonCandidateUrl": null,
+      "affiliateUrl": "",
+      "affiliateReady": false,
+      "category": "lighting",
+      "matchedArticles": [
+        "small-apartment-hotel-style-decor"
+      ],
+      "matchedLooks": [
+        "velvet-headboard"
+      ],
+      "role": "supporting",
+      "styleMatch": "close",
+      "swatch": "#F2EFEA",
+      "priceBand": "25-75",
+      "lastChecked": "2026-12-11",
+      "verificationSource": "Meta shopping catalog search, 11 Dec 2026 (live retailer listing with current price)",
+      "catalogTitle": "Althea 20.25 in. 1-Light White Ceramic Table Lamp with White Linen Shade",
+      "imageStatus": "none (text card; no retailer or Amazon photos used)",
+      "amazonCandidateAsin": null,
+      "amazonCandidateNote": "No Amazon.com listing of this exact product was returned by web search on 11 Dec 2026.",
+      "amazonAsin": null
+    },
+    {
+      "id": "nextwall-navy-chateau-toile",
+      "kind": "decor",
+      "name": "Navy Blue Chateau Toile Peel and Stick Wallpaper",
+      "brand": "NextWall",
+      "retailer": "The Home Depot",
+      "url": "https://www.homedepot.com/p/NextWall-Navy-Blue-Chateau-Toile-Vinyl-Peel-and-Stick-Wallpaper-Roll-30-75-sq-ft-NW43312/323274934",
+      "amazonCandidateUrl": null,
+      "affiliateUrl": "",
+      "affiliateReady": false,
+      "category": "walls",
+      "matchedArticles": [
+        "small-apartment-hotel-style-decor"
+      ],
+      "matchedLooks": [
+        "toile-nook"
+      ],
+      "role": "hero",
+      "styleMatch": "close",
+      "swatch": "#24345A",
+      "priceBand": "25-75",
+      "lastChecked": "2026-12-11",
+      "verificationSource": "Meta shopping catalog search, 11 Dec 2026 (live retailer listing with current price)",
+      "catalogTitle": "Navy Blue Chateau Toile Vinyl Peel and Stick Wallpaper Roll 30.75 sq. ft.",
+      "imageStatus": "none (text card; no retailer or Amazon photos used)",
+      "amazonCandidateAsin": null,
+      "amazonCandidateNote": "No Amazon.com listing of this exact product was returned by web search on 11 Dec 2026.",
+      "amazonAsin": null
+    },
+    {
+      "id": "kate-laurel-hogan-oval-mirror",
+      "kind": "decor",
+      "name": "Hogan Oval Wood Wall Mirror, 18 x 24 in, walnut",
+      "brand": "Kate and Laurel",
+      "retailer": "The Home Depot",
+      "url": "https://www.homedepot.com/p/Kate-and-Laurel-Hogan-18-in-W-x-24-in-H-Wood-Walnut-Brown-Oval-Farmhouse-Framed-Decorative-Wall-Mirror-227493/331449595",
+      "amazonCandidateUrl": null,
+      "affiliateUrl": "",
+      "affiliateReady": false,
+      "category": "mirrors",
+      "matchedArticles": [
+        "small-apartment-hotel-style-decor"
+      ],
+      "matchedLooks": [
+        "toile-nook"
+      ],
+      "role": "supporting",
+      "styleMatch": "close",
+      "swatch": "#6B4A2F",
+      "priceBand": "75-plus",
+      "lastChecked": "2026-12-11",
+      "verificationSource": "Meta shopping catalog search, 11 Dec 2026 (live retailer listing with current price)",
+      "catalogTitle": "Hogan 18 in. W. x 24 in. H Wood Walnut Brown Oval Farmhouse Framed Decorative Wall Mirror",
+      "imageStatus": "none (text card; no retailer or Amazon photos used)",
+      "amazonCandidateAsin": null,
+      "amazonCandidateNote": "No Amazon.com listing of this exact product was returned by web search on 11 Dec 2026.",
+      "amazonAsin": null
+    },
+    {
+      "id": "linon-coston-velvet-vanity-stool",
+      "kind": "decor",
+      "name": "Coston Backless Velvet Vanity Stool, gold and light blue",
+      "brand": "Linon",
+      "retailer": "Walmart",
+      "url": "https://www.walmart.com/ip/213618725",
+      "amazonCandidateUrl": null,
+      "affiliateUrl": "",
+      "affiliateReady": false,
+      "category": "furniture",
+      "matchedArticles": [
+        "small-apartment-hotel-style-decor"
+      ],
+      "matchedLooks": [
+        "toile-nook"
+      ],
+      "role": "supporting",
+      "styleMatch": "close",
+      "swatch": "#A9C1D6",
+      "priceBand": "25-75",
+      "lastChecked": "2026-12-11",
+      "verificationSource": "Meta shopping catalog search, 11 Dec 2026 (live retailer listing with current price)",
+      "catalogTitle": "Linon Coston Backless Velvet Vanity Stool, Gold/light Blue",
+      "imageStatus": "none (text card; no retailer or Amazon photos used)",
+      "amazonCandidateAsin": null,
+      "amazonCandidateNote": "No Amazon.com listing of this exact product was returned by web search on 11 Dec 2026.",
+      "amazonAsin": null
+    },
+    {
+      "id": "nathan-james-kai-sconce-set",
+      "kind": "decor",
+      "name": "Kai Plug-in Wall Sconce with Pleated Shade, set of 2, vintage brass",
+      "brand": "Nathan James",
+      "retailer": "The Home Depot",
+      "url": "https://www.homedepot.com/p/Nathan-James-Kai-30-in-W-2-Light-Set-Vintaged-Brass-Modern-Wall-Mounted-Plugin-Bedside-Lamp-Wall-Sconce-with-Pleated-Shade-Set-of-2-15204-2/327070366",
+      "amazonCandidateUrl": null,
+      "affiliateUrl": "",
+      "affiliateReady": false,
+      "category": "lighting",
+      "matchedArticles": [
+        "small-apartment-hotel-style-decor"
+      ],
+      "matchedLooks": [
+        "plug-in-sconces"
+      ],
+      "role": "hero",
+      "styleMatch": "close",
+      "swatch": "#9A7A45",
+      "priceBand": "75-plus",
+      "lastChecked": "2026-12-11",
+      "verificationSource": "Meta shopping catalog search, 11 Dec 2026 (live retailer listing with current price)",
+      "catalogTitle": "Kai 30 in. W 2-Light Set Vintaged Brass Modern Wall Mounted Plugin Bedside Lamp Wall Sconce with Pleated Shade, Set of 2",
+      "imageStatus": "none (text card; no retailer or Amazon photos used)",
+      "amazonCandidateAsin": null,
+      "amazonCandidateNote": "No Amazon.com listing of this exact product was returned by web search on 11 Dec 2026.",
+      "amazonAsin": null
+    },
+    {
+      "id": "deepablaze-paintable-cord-cover",
+      "kind": "decor",
+      "name": "Paintable On-Wall Cord Cover Raceway",
+      "brand": "Deepablaze",
+      "retailer": "Walmart",
+      "url": "https://www.walmart.com/ip/575291600",
+      "amazonCandidateUrl": null,
+      "affiliateUrl": "",
+      "affiliateReady": false,
+      "category": "hardware",
+      "matchedArticles": [
+        "small-apartment-hotel-style-decor"
+      ],
+      "matchedLooks": [
+        "plug-in-sconces"
+      ],
+      "role": "supporting",
+      "styleMatch": "close",
+      "swatch": "#F4F1EA",
+      "priceBand": "under-25",
+      "lastChecked": "2026-12-11",
+      "verificationSource": "Meta shopping catalog search, 11 Dec 2026 (live retailer listing with current price)",
+      "catalogTitle": "Cable Concealer On Wall Raceway - Paintable Cord Cover For Wall Mounted Tvs - Cable Management Kit Including Connectors & Adhesive Strips Connected To",
+      "imageStatus": "none (text card; no retailer or Amazon photos used)",
+      "amazonCandidateAsin": null,
+      "amazonCandidateNote": "No Amazon.com listing of this exact product was returned by web search on 11 Dec 2026.",
+      "amazonAsin": null
+    },
+    {
+      "id": "sun-zero-nolan-blackout-charcoal",
+      "kind": "decor",
+      "name": "Nolan Blackout Grommet Curtain Panel, 54 x 84 in, Charcoal",
+      "brand": "Sun Zero",
+      "retailer": "Walmart",
+      "url": "https://www.walmart.com/ip/927130942",
+      "amazonCandidateUrl": null,
+      "affiliateUrl": "",
+      "affiliateReady": false,
+      "category": "window",
+      "matchedArticles": [
+        "small-apartment-hotel-style-decor"
+      ],
+      "matchedLooks": [
+        "curtains-over-blinds"
+      ],
+      "role": "hero",
+      "styleMatch": "close",
+      "swatch": "#2E2E30",
+      "priceBand": "under-25",
+      "lastChecked": "2026-12-11",
+      "verificationSource": "Meta shopping catalog search, 11 Dec 2026 (live retailer listing with current price)",
+      "catalogTitle": "Sun Zero Nolan Energy Efficient Blackout Grommet Single Curtain Panel, 54\" X 84\", Charcoal",
+      "imageStatus": "none (text card; no retailer or Amazon photos used)",
+      "amazonCandidateAsin": null,
+      "amazonCandidateNote": "No Amazon.com listing of this exact product was returned by web search on 11 Dec 2026.",
+      "amazonAsin": null
+    },
+    {
+      "id": "mainstays-marjorie-sheer-ivory",
+      "kind": "decor",
+      "name": "Marjorie Crushed Sheer Voile Curtain Panel, Ivory",
+      "brand": "Mainstays",
+      "retailer": "Walmart",
+      "url": "https://www.walmart.com/ip/392113632",
+      "amazonCandidateUrl": null,
+      "affiliateUrl": "",
+      "affiliateReady": false,
+      "category": "window",
+      "matchedArticles": [
+        "small-apartment-hotel-style-decor"
+      ],
+      "matchedLooks": [
+        "curtains-over-blinds"
+      ],
+      "role": "supporting",
+      "styleMatch": "close",
+      "swatch": "#F3EEE4",
+      "priceBand": "under-25",
+      "lastChecked": "2026-12-11",
+      "verificationSource": "Meta shopping catalog search, 11 Dec 2026 (live retailer listing with current price)",
+      "catalogTitle": "Mainstays Marjorie Crushed Sheer Voile Grommet Curtain Panel, Ivory, 51 In X 84 In",
+      "imageStatus": "none (text card; no retailer or Amazon photos used)",
+      "amazonCandidateAsin": null,
+      "amazonCandidateNote": "No Amazon.com listing of this exact product was returned by web search on 11 Dec 2026.",
+      "amazonAsin": null
+    },
+    {
+      "id": "achim-buono-double-rod-black",
+      "kind": "decor",
+      "name": "Buono II Decorative Double Rod, 72 to 144 in, black",
+      "brand": "Achim",
+      "retailer": "Walmart",
+      "url": "https://www.walmart.com/ip/55825824",
+      "amazonCandidateUrl": null,
+      "affiliateUrl": "",
+      "affiliateReady": false,
+      "category": "window",
+      "matchedArticles": [
+        "small-apartment-hotel-style-decor"
+      ],
+      "matchedLooks": [
+        "curtains-over-blinds"
+      ],
+      "role": "supporting",
+      "styleMatch": "close",
+      "swatch": "#1E1E1E",
+      "priceBand": "25-75",
+      "lastChecked": "2026-12-11",
+      "verificationSource": "Meta shopping catalog search, 11 Dec 2026 (live retailer listing with current price)",
+      "catalogTitle": "Achim Brenner Buono Ii Decorative Double Rod & Finial, 72\"-144\", Black",
+      "imageStatus": "none (text card; no retailer or Amazon photos used)",
+      "amazonCandidateAsin": null,
+      "amazonCandidateNote": "No Amazon.com listing of this exact product was returned by web search on 11 Dec 2026.",
+      "amazonAsin": null
+    },
+    {
+      "id": "nono-bracket-outside-mount",
+      "kind": "decor",
+      "name": "No-Drill Curtain Rod Bracket for Over Blinds (outside mount)",
+      "brand": "NoNo Bracket",
+      "retailer": "NoNo Bracket",
+      "url": "https://nonobracket.com/shop/p/outsidemount",
+      "amazonCandidateUrl": "https://www.amazon.com/dp/B09PC6QSGW/ref=sw_ttl_mw_ci_mcx_mr__3",
+      "affiliateUrl": "",
+      "affiliateReady": false,
+      "category": "hardware",
+      "matchedArticles": [
+        "small-apartment-hotel-style-decor"
+      ],
+      "matchedLooks": [
+        "curtains-over-blinds"
+      ],
+      "role": "supporting",
+      "styleMatch": "close",
+      "swatch": "#FFFFFF",
+      "priceBand": "under-25",
+      "lastChecked": "2026-12-11",
+      "verificationSource": "Meta shopping catalog search, 11 Dec 2026 (live retailer listing with current price)",
+      "catalogTitle": "NoNo Bracket - No Drill Curtain Rod Bracket Attachment over Blinds (Outside Mount)",
+      "imageStatus": "none (text card; no retailer or Amazon photos used)",
+      "amazonCandidateAsin": "B09PC6QSGW",
+      "amazonCandidateNote": "Search result only (crawl ~361 days old). Not checked live.",
+      "amazonAsin": null
+    },
+    {
+      "id": "rejuvenation-joycelyn-amber-lamp",
+      "kind": "decor",
+      "name": "Joycelyn Table Lamp with Pleated Shade, Amber",
+      "brand": "Rejuvenation",
+      "retailer": "Rejuvenation",
+      "url": "https://www.rejuvenation.com/products/joycelyn-table-lamp/?catalogId=84&sku=2243925",
+      "amazonCandidateUrl": null,
+      "affiliateUrl": "",
+      "affiliateReady": false,
+      "category": "lighting",
+      "matchedArticles": [
+        "small-apartment-hotel-style-decor"
+      ],
+      "matchedLooks": [
+        "turndown-lighting"
+      ],
+      "role": "hero",
+      "styleMatch": "similar",
+      "swatch": "#B5651D",
+      "priceBand": "75-plus",
+      "lastChecked": "2026-12-11",
+      "verificationSource": "Meta shopping catalog search, 11 Dec 2026 (live retailer listing with current price)",
+      "catalogTitle": "Joycelyn Table Lamp w/Pleated Slope Shade, 16.25\"- Amber",
+      "imageStatus": "none (text card; no retailer or Amazon photos used)",
+      "amazonCandidateAsin": null,
+      "amazonCandidateNote": "No Amazon.com listing of this exact product was returned by web search on 11 Dec 2026.",
+      "amazonAsin": null
+    },
+    {
+      "id": "dewenwils-2700k-a19-4pack",
+      "kind": "decor",
+      "name": "Dimmable LED A19 Bulbs, 2700K warm white, 4-pack",
+      "brand": "DEWENWILS",
+      "retailer": "DEWENWILS",
+      "url": "https://dewenwils.com/products/dewenwils-4-pack-dimmable-led-a19-light-bulb-soft-white-light-with-warm-glow-800-lumen-2700k-10w-60-watt-equivalent-e26-medium-screw-base-hdla19b-1?variant=45421401866537",
+      "amazonCandidateUrl": null,
+      "affiliateUrl": "",
+      "affiliateReady": false,
+      "category": "lighting",
+      "matchedArticles": [
+        "small-apartment-hotel-style-decor"
+      ],
+      "matchedLooks": [
+        "turndown-lighting"
+      ],
+      "role": "supporting",
+      "styleMatch": "exact-type",
+      "swatch": "#F6C77A",
+      "priceBand": "under-25",
+      "lastChecked": "2026-12-11",
+      "verificationSource": "Meta shopping catalog search, 11 Dec 2026 (live retailer listing with current price)",
+      "catalogTitle": "DEWENWILS 4-Pack Dimmable LED A19 Light Bulb, Soft White Light with Warm Glow, 800 Lumen, 2700K, 10W (60 Watt Equivalent), E26 Medium Screw Base-HDLA19B-1",
+      "imageStatus": "none (text card; no retailer or Amazon photos used)",
+      "amazonCandidateAsin": null,
+      "amazonCandidateNote": "No Amazon.com listing of this exact product was returned by web search on 11 Dec 2026.",
+      "amazonAsin": null
+    },
+    {
+      "id": "lepro-p1-smart-plug",
+      "kind": "decor",
+      "name": "P1 Smart Plug Mini",
+      "brand": "Lepro",
+      "retailer": "Lepro",
+      "url": "https://www.lepro.com/products/lepro-p1-smart-plug-mini-15a?variant=44748689408045",
+      "amazonCandidateUrl": null,
+      "affiliateUrl": "",
+      "affiliateReady": false,
+      "category": "hardware",
+      "matchedArticles": [
+        "small-apartment-hotel-style-decor"
+      ],
+      "matchedLooks": [
+        "turndown-lighting"
+      ],
+      "role": "supporting",
+      "styleMatch": "exact-type",
+      "swatch": "#FFFFFF",
+      "priceBand": "under-25",
+      "lastChecked": "2026-12-11",
+      "verificationSource": "Meta shopping catalog search, 11 Dec 2026 (live retailer listing with current price)",
+      "catalogTitle": "Lepro P1 Smart Plug Mini 15A",
+      "imageStatus": "none (text card; no retailer or Amazon photos used)",
+      "amazonCandidateAsin": null,
+      "amazonCandidateNote": "No Amazon.com listing of this exact product was returned by web search on 11 Dec 2026.",
+      "amazonAsin": null
+    },
+    {
+      "id": "american-atelier-ribbed-carafe",
+      "kind": "decor",
+      "name": "Bedside Water Carafe with Tumbler, 28 oz, ribbed glass",
+      "brand": "American Atelier",
+      "retailer": "Walmart",
+      "url": "https://www.walmart.com/ip/3704509662",
+      "amazonCandidateUrl": null,
+      "affiliateUrl": "",
+      "affiliateReady": false,
+      "category": "tabletop",
+      "matchedArticles": [
+        "small-apartment-hotel-style-decor"
+      ],
+      "matchedLooks": [
+        "bedside-water-set"
+      ],
+      "role": "hero",
+      "styleMatch": "close",
+      "swatch": "#7FB79A",
+      "priceBand": "under-25",
+      "lastChecked": "2026-12-11",
+      "verificationSource": "Meta shopping catalog search, 11 Dec 2026 (live retailer listing with current price)",
+      "catalogTitle": "American Atelier 28 Oz Bedside Water Carafe With Tumbler – 9\" Ribbed Glass Pitcher With Cup Lid For Nightstand, Guest Room, Office, Bathroom, Stylish",
+      "imageStatus": "none (text card; no retailer or Amazon photos used)",
+      "amazonCandidateAsin": null,
+      "amazonCandidateNote": "No Amazon.com listing of this exact product was returned by web search on 11 Dec 2026.",
+      "amazonAsin": null
+    },
+    {
+      "id": "serene-spaces-marble-tray",
+      "kind": "decor",
+      "name": "Natural Marble Tray, 11 x 6 in",
+      "brand": "Serene Spaces Living",
+      "retailer": "Walmart",
+      "url": "https://www.walmart.com/ip/1892029637",
+      "amazonCandidateUrl": null,
+      "affiliateUrl": "",
+      "affiliateReady": false,
+      "category": "tabletop",
+      "matchedArticles": [
+        "small-apartment-hotel-style-decor"
+      ],
+      "matchedLooks": [
+        "bedside-water-set"
+      ],
+      "role": "supporting",
+      "styleMatch": "close",
+      "swatch": "#EDEAE4",
+      "priceBand": "25-75",
+      "lastChecked": "2026-12-11",
+      "verificationSource": "Meta shopping catalog search, 11 Dec 2026 (live retailer listing with current price)",
+      "catalogTitle": "Serene Spaces Living Natural Marble Tray, Measures 11\" L X 6\" W X 0.75\" H",
+      "imageStatus": "none (text card; no retailer or Amazon photos used)",
+      "amazonCandidateAsin": null,
+      "amazonCandidateNote": "No Amazon.com listing of this exact product was returned by web search on 11 Dec 2026.",
+      "amazonAsin": null
+    },
+    {
+      "id": "mercer41-brass-globe-scallop-lamp",
+      "kind": "decor",
+      "name": "Small Table Lamp with Brass Globe Base and Scalloped Linen Shade",
+      "brand": "Mercer41",
+      "retailer": "Wayfair",
+      "url": "https://www.wayfair.com/lighting/pdp/mercer41-table-lamp-w119671089.html",
+      "amazonCandidateUrl": null,
+      "affiliateUrl": "",
+      "affiliateReady": false,
+      "category": "lighting",
+      "matchedArticles": [
+        "small-apartment-hotel-style-decor"
+      ],
+      "matchedLooks": [
+        "bedside-water-set"
+      ],
+      "role": "supporting",
+      "styleMatch": "close",
+      "swatch": "#B08442",
+      "priceBand": "25-75",
+      "lastChecked": "2026-12-11",
+      "verificationSource": "Meta shopping catalog search, 11 Dec 2026 (live retailer listing with current price)",
+      "catalogTitle": "Small Table Lamp with Brass Gold Globe Base and Scalloped Linen Shade",
+      "imageStatus": "none (text card; no retailer or Amazon photos used)",
+      "amazonCandidateAsin": null,
+      "amazonCandidateNote": "No Amazon.com listing of this exact product was returned by web search on 11 Dec 2026.",
+      "amazonAsin": null
+    },
+    {
+      "id": "plum-silk-key-tassel",
+      "kind": "decor",
+      "name": "Silk Tassel, orchid / grape (handmade)",
+      "brand": "Etsy seller",
+      "retailer": "Etsy",
+      "url": "https://www.etsy.com/listing/604953948/orchid-silk-tassel-rose-tassel-grape",
+      "amazonCandidateUrl": null,
+      "affiliateUrl": "",
+      "affiliateReady": false,
+      "category": "accents",
+      "matchedArticles": [
+        "small-apartment-hotel-style-decor"
+      ],
+      "matchedLooks": [
+        "door-tassel"
+      ],
+      "role": "hero",
+      "styleMatch": "close",
+      "swatch": "#5B2A5E",
+      "priceBand": "under-25",
+      "lastChecked": "2026-12-11",
+      "verificationSource": "Meta shopping catalog search, 11 Dec 2026 (live retailer listing with current price)",
+      "catalogTitle": "Orchid silk tassel, rose tassel, grape, extra large tassel, silk tassel, plum, decorative, jewelry t",
+      "imageStatus": "none (text card; no retailer or Amazon photos used)",
+      "amazonCandidateAsin": null,
+      "amazonCandidateNote": "No Amazon.com listing of this exact product was returned by web search on 11 Dec 2026.",
+      "amazonAsin": null
+    },
+    {
+      "id": "blue-nile-mills-waffle-robe",
+      "kind": "decor",
+      "name": "Waffle Weave Cotton Oversized Unisex Bathrobe",
+      "brand": "Blue Nile Mills",
+      "retailer": "Blue Nile Mills",
+      "url": "https://bluenilemills.com/products/waffle-weave-cotton-oversized-unisex-adult-bathrobe?variant=29471492014103",
+      "amazonCandidateUrl": null,
+      "affiliateUrl": "",
+      "affiliateReady": false,
+      "category": "bath",
+      "matchedArticles": [
+        "small-apartment-hotel-style-decor"
+      ],
+      "matchedLooks": [
+        "robe-slippers"
+      ],
+      "role": "hero",
+      "styleMatch": "close",
+      "swatch": "#F4F1EA",
+      "priceBand": "25-75",
+      "lastChecked": "2026-12-11",
+      "verificationSource": "Meta shopping catalog search, 11 Dec 2026 (live retailer listing with current price)",
+      "catalogTitle": "Waffle Weave Cotton Soft Lightweight Oversized Unisex Adult Bath Robe",
+      "imageStatus": "none (text card; no retailer or Amazon photos used)",
+      "amazonCandidateAsin": null,
+      "amazonCandidateNote": "No Amazon.com listing of this exact product was returned by web search on 11 Dec 2026.",
+      "amazonAsin": null
+    },
+    {
+      "id": "boca-terry-spa-slippers",
+      "kind": "decor",
+      "name": "Boca Terry Spa Slippers, white",
+      "brand": "Boca Terry",
+      "retailer": "Universal Companies",
+      "url": "https://www.universalcompanies.com/products/boca-terry-terry-slippers-white?variant=41214765137977",
+      "amazonCandidateUrl": null,
+      "affiliateUrl": "",
+      "affiliateReady": false,
+      "category": "bath",
+      "matchedArticles": [
+        "small-apartment-hotel-style-decor"
+      ],
+      "matchedLooks": [
+        "robe-slippers"
+      ],
+      "role": "supporting",
+      "styleMatch": "close",
+      "swatch": "#FFFFFF",
+      "priceBand": "under-25",
+      "lastChecked": "2026-12-11",
+      "verificationSource": "Meta shopping catalog search, 11 Dec 2026 (live retailer listing with current price)",
+      "catalogTitle": "Boca Terry Terry Slippers, White",
+      "imageStatus": "none (text card; no retailer or Amazon photos used)",
+      "amazonCandidateAsin": null,
+      "amazonCandidateNote": "No Amazon.com listing of this exact product was returned by web search on 11 Dec 2026.",
+      "amazonAsin": null
+    },
+    {
+      "id": "house-of-hampton-brass-over-door-hook",
+      "kind": "decor",
+      "name": "Gilby Brass Over-the-Door 3-Hook Rack",
+      "brand": "House of Hampton",
+      "retailer": "Wayfair",
+      "url": "https://www.wayfair.com/House-of-Hampton%C2%AE--Gilby-Brass-3-Hook-Over-the-Door-Wall-Hook-X211161279-L66-K~W100050168.html?PiID%5B%5D=457046758",
+      "amazonCandidateUrl": null,
+      "affiliateUrl": "",
+      "affiliateReady": false,
+      "category": "hardware",
+      "matchedArticles": [
+        "small-apartment-hotel-style-decor"
+      ],
+      "matchedLooks": [
+        "robe-slippers"
+      ],
+      "role": "supporting",
+      "styleMatch": "close",
+      "swatch": "#C9A86A",
+      "priceBand": "25-75",
+      "lastChecked": "2026-12-11",
+      "verificationSource": "Meta shopping catalog search, 11 Dec 2026 (live retailer listing with current price)",
+      "catalogTitle": "Brass Over-the-Door Wall Hook",
+      "imageStatus": "none (text card; no retailer or Amazon photos used)",
+      "amazonCandidateAsin": null,
+      "amazonCandidateNote": "No Amazon.com listing of this exact product was returned by web search on 11 Dec 2026.",
+      "amazonAsin": null
+    },
+    {
+      "id": "gleamira-arched-floor-mirror",
+      "kind": "decor",
+      "name": "Arched Full-Length Floor Mirror, 24 x 65 in",
+      "brand": "Gleamira",
+      "retailer": "Walmart",
+      "url": "https://www.walmart.com/ip/20243866754",
+      "amazonCandidateUrl": null,
+      "affiliateUrl": "",
+      "affiliateReady": false,
+      "category": "mirrors",
+      "matchedArticles": [
+        "small-apartment-hotel-style-decor"
+      ],
+      "matchedLooks": [
+        "robe-slippers"
+      ],
+      "role": "supporting",
+      "styleMatch": "close",
+      "swatch": "#1E1E1E",
+      "priceBand": "25-75",
+      "lastChecked": "2026-12-11",
+      "verificationSource": "Meta shopping catalog search, 11 Dec 2026 (live retailer listing with current price)",
+      "catalogTitle": "Gleamira 24\"x65\" Arched Full Length Floor Mirror Unique Top Wall-mounted Leaning Mirror With Metal Frame, Black",
+      "imageStatus": "none (text card; no retailer or Amazon photos used)",
+      "amazonCandidateAsin": null,
+      "amazonCandidateNote": "No Amazon.com listing of this exact product was returned by web search on 11 Dec 2026.",
+      "amazonAsin": null
+    },
+    {
+      "id": "drew-barrymore-dobby-towel-set",
+      "kind": "decor",
+      "name": "6-Piece Dobby Bath Towel Set, sage",
+      "brand": "Beautiful by Drew Barrymore",
+      "retailer": "Walmart",
+      "url": "https://www.walmart.com/ip/5455815320",
+      "amazonCandidateUrl": null,
+      "affiliateUrl": "",
+      "affiliateReady": false,
+      "category": "bath",
+      "matchedArticles": [
+        "small-apartment-hotel-style-decor"
+      ],
+      "matchedLooks": [
+        "spa-towels"
+      ],
+      "role": "hero",
+      "styleMatch": "close",
+      "swatch": "#B9CDA4",
+      "priceBand": "under-25",
+      "lastChecked": "2026-12-11",
+      "verificationSource": "Meta shopping catalog search, 11 Dec 2026 (live retailer listing with current price)",
+      "catalogTitle": "Beautiful By Drew Barrymore 6-piece Dobby Bath Towel Set, 100% Cotton, Sage Green",
+      "imageStatus": "none (text card; no retailer or Amazon photos used)",
+      "amazonCandidateAsin": null,
+      "amazonCandidateNote": "No Amazon.com listing of this exact product was returned by web search on 11 Dec 2026.",
+      "amazonAsin": null
+    },
+    {
+      "id": "bamboohomie-bamboo-blanket-ladder",
+      "kind": "decor",
+      "name": "6-Tier Bamboo Blanket and Towel Ladder",
+      "brand": "Bamboohomie",
+      "retailer": "Walmart",
+      "url": "https://www.walmart.com/ip/17822051582",
+      "amazonCandidateUrl": null,
+      "affiliateUrl": "",
+      "affiliateReady": false,
+      "category": "bath",
+      "matchedArticles": [
+        "small-apartment-hotel-style-decor"
+      ],
+      "matchedLooks": [
+        "spa-towels"
+      ],
+      "role": "supporting",
+      "styleMatch": "close",
+      "swatch": "#C9A26B",
+      "priceBand": "25-75",
+      "lastChecked": "2026-12-11",
+      "verificationSource": "Meta shopping catalog search, 11 Dec 2026 (live retailer listing with current price)",
+      "catalogTitle": "Bamboohomie Blanket Ladder, 6-tier Bamboo Towel Rack For Bathroom, Decorative Quilt Ladder For Living Room, Natural",
+      "imageStatus": "none (text card; no retailer or Amazon photos used)",
+      "amazonCandidateAsin": null,
+      "amazonCandidateNote": "No Amazon.com listing of this exact product was returned by web search on 11 Dec 2026.",
+      "amazonAsin": null
+    },
+    {
+      "id": "ikea-fladis-sedge-basket",
+      "kind": "decor",
+      "name": "FLÅDIS Basket, sedge, 9 7/8 in",
+      "brand": "IKEA",
+      "retailer": "IKEA",
+      "url": "https://www.ikea.com/us/en/p/fladis-basket-sedge-60322173/",
+      "amazonCandidateUrl": null,
+      "affiliateUrl": "",
+      "affiliateReady": false,
+      "category": "storage",
+      "matchedArticles": [
+        "small-apartment-hotel-style-decor"
+      ],
+      "matchedLooks": [
+        "spa-towels"
+      ],
+      "role": "supporting",
+      "styleMatch": "close",
+      "swatch": "#B9975E",
+      "priceBand": "under-25",
+      "lastChecked": "2026-12-11",
+      "verificationSource": "Meta shopping catalog search, 11 Dec 2026 (live retailer listing with current price)",
+      "catalogTitle": "FLÅDIS basket, sedge, 9 7/8 \"",
+      "imageStatus": "none (text card; no retailer or Amazon photos used)",
+      "amazonCandidateAsin": null,
+      "amazonCandidateNote": "No Amazon.com listing of this exact product was returned by web search on 11 Dec 2026.",
+      "amazonAsin": null
+    },
+    {
+      "id": "naramax-amber-soap-pump",
+      "kind": "decor",
+      "name": "8 oz Amber Glass Soap Dispenser",
+      "brand": "NaRaMax",
+      "retailer": "Perfume Studio",
+      "url": "https://perfumestudio.com/products/naramax-8-oz-amber-glass-lotion-soap-dispenser-with-black-pump?variant=31130533265450",
+      "amazonCandidateUrl": null,
+      "affiliateUrl": "",
+      "affiliateReady": false,
+      "category": "bath",
+      "matchedArticles": [
+        "small-apartment-hotel-style-decor"
+      ],
+      "matchedLooks": [
+        "spa-towels"
+      ],
+      "role": "supporting",
+      "styleMatch": "close",
+      "swatch": "#8A4B16",
+      "priceBand": "under-25",
+      "lastChecked": "2026-12-11",
+      "verificationSource": "Meta shopping catalog search, 11 Dec 2026 (live retailer listing with current price)",
+      "catalogTitle": "NaRaMax 8 oz Amber Glass Lotion / Soap Dispenser with Black Pump",
+      "imageStatus": "none (text card; no retailer or Amazon photos used)",
+      "amazonCandidateAsin": null,
+      "amazonCandidateNote": "No Amazon.com listing of this exact product was returned by web search on 11 Dec 2026.",
+      "amazonAsin": null
+    },
+    {
+      "id": "bunpeony-natural-console",
+      "kind": "decor",
+      "name": "40 in Console Table with Storage, natural",
+      "brand": "Bunpeony",
+      "retailer": "The Home Depot",
+      "url": "https://www.homedepot.com/p/Bunpeony-40-Inch-Console-Table-Behind-Sofa-Couch-with-Storage-Natural-HD114QUHY354/700166802",
+      "amazonCandidateUrl": null,
+      "affiliateUrl": "",
+      "affiliateReady": false,
+      "category": "furniture",
+      "matchedArticles": [
+        "small-apartment-hotel-style-decor"
+      ],
+      "matchedLooks": [
+        "welcome-bowl"
+      ],
+      "role": "hero",
+      "styleMatch": "similar",
+      "swatch": "#C9A26B",
+      "priceBand": "25-75",
+      "lastChecked": "2026-12-11",
+      "verificationSource": "Meta shopping catalog search, 11 Dec 2026 (live retailer listing with current price)",
+      "catalogTitle": "40 Inch Console Table Behind Sofa Couch with Storage-Natural",
+      "imageStatus": "none (text card; no retailer or Amazon photos used)",
+      "amazonCandidateAsin": null,
+      "amazonCandidateNote": "No Amazon.com listing of this exact product was returned by web search on 11 Dec 2026.",
+      "amazonAsin": null
+    },
+    {
+      "id": "badgley-mischka-round-mirror",
+      "kind": "decor",
+      "name": "30 in Round Wall Mirror, slim gold frame",
+      "brand": "Studio Badgley Mischka",
+      "retailer": "Walmart",
+      "url": "https://www.walmart.com/ip/20302467583",
+      "amazonCandidateUrl": null,
+      "affiliateUrl": "",
+      "affiliateReady": false,
+      "category": "mirrors",
+      "matchedArticles": [
+        "small-apartment-hotel-style-decor"
+      ],
+      "matchedLooks": [
+        "welcome-bowl"
+      ],
+      "role": "supporting",
+      "styleMatch": "close",
+      "swatch": "#B08442",
+      "priceBand": "75-plus",
+      "lastChecked": "2026-12-11",
+      "verificationSource": "Meta shopping catalog search, 11 Dec 2026 (live retailer listing with current price)",
+      "catalogTitle": "Studio Badgley Mischka 30-inch Round Wall Mirror, Slim Frame, Hd Glass, Gold/brass",
+      "imageStatus": "none (text card; no retailer or Amazon photos used)",
+      "amazonCandidateAsin": null,
+      "amazonCandidateNote": "No Amazon.com listing of this exact product was returned by web search on 11 Dec 2026.",
+      "amazonAsin": null
+    },
+    {
+      "id": "unique-bargains-red-scalloped-bowl",
+      "kind": "decor",
+      "name": "Wavy Ceramic Scalloped Trinket Bowl, red",
+      "brand": "Unique Bargains",
+      "retailer": "Walmart",
+      "url": "https://www.walmart.com/ip/20206167674",
+      "amazonCandidateUrl": null,
+      "affiliateUrl": "",
+      "affiliateReady": false,
+      "category": "accents",
+      "matchedArticles": [
+        "small-apartment-hotel-style-decor"
+      ],
+      "matchedLooks": [
+        "welcome-bowl"
+      ],
+      "role": "supporting",
+      "styleMatch": "close",
+      "swatch": "#B3202A",
+      "priceBand": "under-25",
+      "lastChecked": "2026-12-11",
+      "verificationSource": "Meta shopping catalog search, 11 Dec 2026 (live retailer listing with current price)",
+      "catalogTitle": "Unique Bargains Modern Wavy Ceramic Scalloped Trinket Tray Bowl Red 6.3\" X 6.3\" X 2\"",
+      "imageStatus": "none (text card; no retailer or Amazon photos used)",
+      "amazonCandidateAsin": null,
+      "amazonCandidateNote": "No Amazon.com listing of this exact product was returned by web search on 11 Dec 2026.",
+      "amazonAsin": null
+    },
+    {
+      "id": "safavieh-gaelle-bar-cart",
+      "kind": "decor",
+      "name": "Gaelle 2-Tier Bar Cart with Handle",
+      "brand": "Safavieh",
+      "retailer": "Walmart",
+      "url": "https://www.walmart.com/ip/5195244393",
+      "amazonCandidateUrl": null,
+      "affiliateUrl": "",
+      "affiliateReady": false,
+      "category": "furniture",
+      "matchedArticles": [
+        "small-apartment-hotel-style-decor"
+      ],
+      "matchedLooks": [
+        "minibar-cart"
+      ],
+      "role": "hero",
+      "styleMatch": "similar",
+      "swatch": "#B08442",
+      "priceBand": "75-plus",
+      "lastChecked": "2026-12-21",
+      "verificationSource": "Meta shopping catalog search, 21 Dec 2026 (live Walmart listing, $175.07, same Safavieh Gaelle cart; replaced dead HSN 404 link); URL curl-checked 21 Dec 2026 (Walmart bot-block redirect, not dead)",
+      "catalogTitle": "Safavieh Gaelle 2 Tier Bar Cart With Handles, Gold/black (34.5 In. W X 15.8 In. D X 31.3 In. H)",
+      "imageStatus": "none (text card; no retailer or Amazon photos used)",
+      "amazonCandidateAsin": null,
+      "amazonCandidateNote": "No Amazon.com listing of this exact product was returned by web search on 11 Dec 2026.",
+      "amazonAsin": null
+    },
+    {
+      "id": "kate-aspen-amber-hobnail-glasses",
+      "kind": "decor",
+      "name": "Amber Hobnail Drinkware, 10 oz, set of 6",
+      "brand": "Kate Aspen",
+      "retailer": "Target",
+      "url": "https://www.target.com/p/kate-aspen-amber-10-oz-hobnail-beaded-floral-vintage-drinkware-set-of-6-27212am/-/A-90182872",
+      "amazonCandidateUrl": null,
+      "affiliateUrl": "",
+      "affiliateReady": false,
+      "category": "tabletop",
+      "matchedArticles": [
+        "small-apartment-hotel-style-decor"
+      ],
+      "matchedLooks": [
+        "minibar-cart"
+      ],
+      "role": "supporting",
+      "styleMatch": "close",
+      "swatch": "#B5651D",
+      "priceBand": "under-25",
+      "lastChecked": "2026-12-11",
+      "verificationSource": "Meta shopping catalog search, 11 Dec 2026 (live retailer listing with current price)",
+      "catalogTitle": "Kate Aspen Amber 10 oz Hobnail Beaded Floral Vintage Drinkware (Set of 6) | 27212AM",
+      "imageStatus": "none (text card; no retailer or Amazon photos used)",
+      "amazonCandidateAsin": null,
+      "amazonCandidateNote": "No Amazon.com listing of this exact product was returned by web search on 11 Dec 2026.",
+      "amazonAsin": null
+    },
+    {
+      "id": "drinique-blue-coupes",
+      "kind": "decor",
+      "name": "Coupe Glasses, blue, set of 4",
+      "brand": "Drinique",
+      "retailer": "Bloomingdale's",
+      "url": "https://www.bloomingdales.com/shop/product/drinique-coupe-glass-blue-set-of-4?ID=6023273&pla_country=US",
+      "amazonCandidateUrl": null,
+      "affiliateUrl": "",
+      "affiliateReady": false,
+      "category": "tabletop",
+      "matchedArticles": [
+        "small-apartment-hotel-style-decor"
+      ],
+      "matchedLooks": [
+        "minibar-cart"
+      ],
+      "role": "supporting",
+      "styleMatch": "close",
+      "swatch": "#2F6FB5",
+      "priceBand": "25-75",
+      "lastChecked": "2026-12-11",
+      "verificationSource": "Meta shopping catalog search, 11 Dec 2026 (live retailer listing with current price)",
+      "catalogTitle": "Drinique Coupe Glass Blue, Set of 4 - Blue",
+      "imageStatus": "none (text card; no retailer or Amazon photos used)",
+      "amazonCandidateAsin": null,
+      "amazonCandidateNote": "No Amazon.com listing of this exact product was returned by web search on 11 Dec 2026.",
+      "amazonAsin": null
+    },
+    {
+      "id": "umbra-anywhere-curtain-rod",
+      "kind": "decor",
+      "name": "Anywhere Curtain Rod and Room Divider",
+      "brand": "Umbra",
+      "retailer": "Umbra",
+      "url": "https://www.umbra.com/products/anywhere-curtain-rod?variant=41691351416968",
+      "amazonCandidateUrl": "https://www.amazon.com/dp/B07W9G4HZS/ref=cm_sw_r_cp_ud_dp_G5B79SBSBY4X6YJEA0GR",
+      "affiliateUrl": "",
+      "affiliateReady": false,
+      "category": "window",
+      "matchedArticles": [
+        "small-apartment-hotel-style-decor"
+      ],
+      "matchedLooks": [
+        "sleep-alcove-curtain"
+      ],
+      "role": "hero",
+      "styleMatch": "close",
+      "swatch": "#1E1E1E",
+      "priceBand": "25-75",
+      "lastChecked": "2026-12-11",
+      "verificationSource": "Meta shopping catalog search, 11 Dec 2026 (live retailer listing with current price)",
+      "catalogTitle": "Anywhere Curtain Rod & Room Divider",
+      "imageStatus": "none (text card; no retailer or Amazon photos used)",
+      "amazonCandidateAsin": "B07W9G4HZS",
+      "amazonCandidateNote": "Search result only (crawl ~325 days old; Nickel finish). Not checked live.",
+      "amazonAsin": null
+    },
+    {
+      "id": "caprisa-steel-blue-linen-curtain",
+      "kind": "decor",
+      "name": "Caprisa Linen Curtain, Steel Blue, 96 in",
+      "brand": "Ebern Designs",
+      "retailer": "Wayfair",
+      "url": "https://www.wayfair.com/Ebern-Designs--Caprisa-Linen-Curtain-Steel-Blue-96-X224929578-L6260-K~W113818467.html",
+      "amazonCandidateUrl": null,
+      "affiliateUrl": "",
+      "affiliateReady": false,
+      "category": "window",
+      "matchedArticles": [
+        "small-apartment-hotel-style-decor"
+      ],
+      "matchedLooks": [
+        "sleep-alcove-curtain"
+      ],
+      "role": "supporting",
+      "styleMatch": "close",
+      "swatch": "#5E7E9B",
+      "priceBand": "75-plus",
+      "lastChecked": "2026-12-11",
+      "verificationSource": "Meta shopping catalog search, 11 Dec 2026 (live retailer listing with current price)",
+      "catalogTitle": "Caprisa Linen Curtain, Steel Blue, 96\"",
+      "imageStatus": "none (text card; no retailer or Amazon photos used)",
+      "amazonCandidateAsin": null,
+      "amazonCandidateNote": "No Amazon.com listing of this exact product was returned by web search on 11 Dec 2026.",
+      "amazonAsin": null
+    },
+    {
+      "id": "continental-sleep-trifold-mattress",
+      "kind": "decor",
+      "name": "3-Inch Tri-Folding Gel Memory Foam Floor Mattress",
+      "brand": "Continental Sleep",
+      "retailer": "Target",
+      "url": "https://www.target.com/p/continental-sleep-3-inch-portable-tri-folding-gel-memory-foam-mattress-ultra-soft-removable-and-washable-cover-twin-white/-/A-88326607",
+      "amazonCandidateUrl": null,
+      "affiliateUrl": "",
+      "affiliateReady": false,
+      "category": "bedding",
+      "matchedArticles": [
+        "small-apartment-hotel-style-decor"
+      ],
+      "matchedLooks": [
+        "slumber-squad"
+      ],
+      "role": "hero",
+      "styleMatch": "similar",
+      "swatch": "#F2F0EC",
+      "priceBand": "75-plus",
+      "lastChecked": "2026-12-11",
+      "verificationSource": "Meta shopping catalog search, 11 Dec 2026 (live retailer listing with current price)",
+      "catalogTitle": "Continental Sleep 3-Inch Portable Tri Folding Gel Memory Foam Mattress | Breathable Mesh Sides with",
+      "imageStatus": "none (text card; no retailer or Amazon photos used)",
+      "amazonCandidateAsin": null,
+      "amazonCandidateNote": "No Amazon.com listing of this exact product was returned by web search on 11 Dec 2026.",
+      "amazonAsin": null
+    },
+    {
+      "id": "stonebriar-led-pillar-candles",
+      "kind": "decor",
+      "name": "Real Wax LED Pillar Candles with Remote and Timer, ivory, 3-pack",
+      "brand": "Stonebriar Collection",
+      "retailer": "Walmart",
+      "url": "https://www.walmart.com/ip/15599955085",
+      "amazonCandidateUrl": null,
+      "affiliateUrl": "",
+      "affiliateReady": false,
+      "category": "accents",
+      "matchedArticles": [
+        "small-apartment-hotel-style-decor"
+      ],
+      "matchedLooks": [
+        "slumber-squad"
+      ],
+      "role": "supporting",
+      "styleMatch": "close",
+      "swatch": "#F3E9D2",
+      "priceBand": "under-25",
+      "lastChecked": "2026-12-11",
+      "verificationSource": "Meta shopping catalog search, 11 Dec 2026 (live retailer listing with current price)",
+      "catalogTitle": "Stonebriar Led Pillar Candles — Remote & Timer, Real Wax Flameless, Ivory, 3\" X 8\", 3 Pack",
+      "imageStatus": "none (text card; no retailer or Amazon photos used)",
+      "amazonCandidateAsin": null,
+      "amazonCandidateNote": "No Amazon.com listing of this exact product was returned by web search on 11 Dec 2026.",
+      "amazonAsin": null
+    },
+    {
+      "id": "acacia-serving-tray-handles",
+      "kind": "decor",
+      "name": "Acacia Wood Serving Tray with Handles",
+      "brand": "Unbranded (Walmart marketplace)",
+      "retailer": "Walmart",
+      "url": "https://www.walmart.com/ip/20084616283",
+      "amazonCandidateUrl": null,
+      "affiliateUrl": "",
+      "affiliateReady": false,
+      "category": "tabletop",
+      "matchedArticles": [
+        "small-apartment-hotel-style-decor"
+      ],
+      "matchedLooks": [
+        "slumber-squad"
+      ],
+      "role": "supporting",
+      "styleMatch": "close",
+      "swatch": "#9A6A3E",
+      "priceBand": "25-75",
+      "lastChecked": "2026-12-11",
+      "verificationSource": "Meta shopping catalog search, 11 Dec 2026 (live retailer listing with current price)",
+      "catalogTitle": "Acacia Wood Serving Tray With Handles, Rectangular Natural Wood Decor Tray, 17inch Farmhouse Table & Kitchen Display",
+      "imageStatus": "none (text card; no retailer or Amazon photos used)",
+      "amazonCandidateAsin": null,
+      "amazonCandidateNote": "No Amazon.com listing of this exact product was returned by web search on 11 Dec 2026.",
+      "amazonAsin": null
+    },
+    {
+      "id": "george-oliver-boucle-reading-chair",
+      "kind": "decor",
+      "name": "Boucle Comfy Reading Chair, Cream",
+      "brand": "George Oliver",
+      "retailer": "Wayfair",
+      "url": "https://www.wayfair.com/George-Oliver--Modern-Accent-Chair-for-Living-Room-Boucle-Comfy-Reading-Chair-Cream--X235755311-L54-K~W124644200.html",
+      "amazonCandidateUrl": null,
+      "affiliateUrl": "",
+      "affiliateReady": false,
+      "category": "furniture",
+      "matchedArticles": [
+        "small-apartment-hotel-style-decor"
+      ],
+      "matchedLooks": [
+        "reading-corner"
+      ],
+      "role": "hero",
+      "styleMatch": "similar",
+      "swatch": "#EDE4D3",
+      "priceBand": "75-plus",
+      "lastChecked": "2026-12-21",
+      "verificationSource": "Meta shopping catalog search, 21 Dec 2026 (live retailer listing with current price); URL curl-checked 21 Dec 2026",
+      "catalogTitle": "Modern Accent Chair for Living Room, Boucle Comfy Reading Chair (Cream)",
+      "imageStatus": "none (text card; no retailer or Amazon photos used)",
+      "amazonCandidateAsin": null,
+      "amazonCandidateNote": "No Amazon.com listing verified on 21 Dec 2026 (Amazon blocks agents).",
+      "amazonAsin": null
+    },
+    {
+      "id": "regalwoven-checkerboard-throw",
+      "kind": "decor",
+      "name": "Soft Knit Checkerboard Throw Blanket, Black",
+      "brand": "REGALWOVEN",
+      "retailer": "Target",
+      "url": "https://www.target.com/p/regalwoven-soft-knit-checkerboard-texture-ribbed-border-throw-blanket-51-x-63-inch-1-pc-black/-/A-1014847208",
+      "amazonCandidateUrl": null,
+      "affiliateUrl": "",
+      "affiliateReady": false,
+      "category": "bedding",
+      "matchedArticles": [
+        "small-apartment-hotel-style-decor"
+      ],
+      "matchedLooks": [
+        "reading-corner"
+      ],
+      "role": "supporting",
+      "styleMatch": "similar",
+      "swatch": "#2B2622",
+      "priceBand": "25-75",
+      "lastChecked": "2026-12-21",
+      "verificationSource": "Meta shopping catalog search, 21 Dec 2026 (live retailer listing with current price); URL curl-checked 21 Dec 2026",
+      "catalogTitle": "REGALWOVEN Soft Knit Checkerboard Texture Ribbed Border Throw Blanket 51 x 63 Inch 1 Pc Black",
+      "imageStatus": "none (text card; no retailer or Amazon photos used)",
+      "amazonCandidateAsin": null,
+      "amazonCandidateNote": "No Amazon.com listing verified on 21 Dec 2026 (Amazon blocks agents).",
+      "amazonAsin": null
+    },
+    {
+      "id": "wrought-studio-gold-mushroom-lamp",
+      "kind": "decor",
+      "name": "Cordless Mushroom Table Lamp, Gold",
+      "brand": "Wrought Studio",
+      "retailer": "Wayfair",
+      "url": "https://www.wayfair.com/Wrought-Studio%E2%84%A2--Mushroom-shape-table-lamp-3-color-temperature-LED-dimmable-cordless-USB-rechargeable-modern-bedside-nightstand-for-bedroom-living-room-gold-X236727859-L6449-K~W125616748.html",
+      "amazonCandidateUrl": null,
+      "affiliateUrl": "",
+      "affiliateReady": false,
+      "category": "lighting",
+      "matchedArticles": [
+        "small-apartment-hotel-style-decor"
+      ],
+      "matchedLooks": [
+        "reading-corner"
+      ],
+      "role": "supporting",
+      "styleMatch": "similar",
+      "swatch": "#C9A227",
+      "priceBand": "25-75",
+      "lastChecked": "2026-12-21",
+      "verificationSource": "Meta shopping catalog search, 21 Dec 2026 (live retailer listing with current price); URL curl-checked 21 Dec 2026",
+      "catalogTitle": "Mushroom table lamp with stepless dimming, three color temperatures, and 1800mAh battery, gold",
+      "imageStatus": "none (text card; no retailer or Amazon photos used)",
+      "amazonCandidateAsin": null,
+      "amazonCandidateNote": "No Amazon.com listing verified on 21 Dec 2026 (Amazon blocks agents).",
+      "amazonAsin": null
+    },
+    {
+      "id": "threshold-trailing-pothos",
+      "kind": "decor",
+      "name": "Trailing Pothos Plant in Ceramic Pot",
+      "brand": "Threshold",
+      "retailer": "Target",
+      "url": "https://www.target.com/p/trailing-pothos-plant-threshold-8482/-/A-94685946",
+      "amazonCandidateUrl": null,
+      "affiliateUrl": "",
+      "affiliateReady": false,
+      "category": "accents",
+      "matchedArticles": [
+        "small-apartment-hotel-style-decor"
+      ],
+      "matchedLooks": [
+        "reading-corner"
+      ],
+      "role": "supporting",
+      "styleMatch": "close",
+      "swatch": "#4A6741",
+      "priceBand": "under-25",
+      "lastChecked": "2026-12-21",
+      "verificationSource": "Meta shopping catalog search, 21 Dec 2026 (live retailer listing with current price); URL curl-checked 21 Dec 2026",
+      "catalogTitle": "Trailing Pothos Plant - Threshold",
+      "imageStatus": "none (text card; no retailer or Amazon photos used)",
+      "amazonCandidateAsin": null,
+      "amazonCandidateNote": "No Amazon.com listing verified on 21 Dec 2026 (Amazon blocks agents).",
+      "amazonAsin": null
+    },
+    {
+      "id": "kate-laurel-levie-picture-ledge",
+      "kind": "decor",
+      "name": "Levie Wooden Picture Ledge Shelf, White, 42in",
+      "brand": "Kate & Laurel",
+      "retailer": "Target",
+      "url": "https://www.target.com/p/3-34-x-42-34-levie-wooden-picture-ledge-wall-shelf-white-kate-and-laurel/-/A-53641940",
+      "amazonCandidateUrl": null,
+      "affiliateUrl": "",
+      "affiliateReady": false,
+      "category": "storage",
+      "matchedArticles": [
+        "small-apartment-hotel-style-decor"
+      ],
+      "matchedLooks": [
+        "fairy-light-ledge"
+      ],
+      "role": "hero",
+      "styleMatch": "similar",
+      "swatch": "#FFFFFF",
+      "priceBand": "25-75",
+      "lastChecked": "2026-12-21",
+      "verificationSource": "Meta shopping catalog search, 21 Dec 2026 (live retailer listing with current price); URL curl-checked 21 Dec 2026",
+      "catalogTitle": "Kate & Laurel All Things Decor 3\" x 42\" Levie Wooden Picture Ledge Wall Shelf White",
+      "imageStatus": "none (text card; no retailer or Amazon photos used)",
+      "amazonCandidateAsin": null,
+      "amazonCandidateNote": "No Amazon.com listing verified on 21 Dec 2026 (Amazon blocks agents).",
+      "amazonAsin": null
+    },
+    {
+      "id": "trinx-warm-fairy-lights",
+      "kind": "decor",
+      "name": "200 LED Copper Wire Fairy Lights, Warm White",
+      "brand": "Trinx",
+      "retailer": "Wayfair",
+      "url": "https://www.wayfair.com/Trinx--200-LED-Copper-Wire-String-Lights-Battery-and-USB-Operated-Warm-White-X234510114-L1004-K~W123409003.html",
+      "amazonCandidateUrl": null,
+      "affiliateUrl": "",
+      "affiliateReady": false,
+      "category": "lighting",
+      "matchedArticles": [
+        "small-apartment-hotel-style-decor"
+      ],
+      "matchedLooks": [
+        "fairy-light-ledge"
+      ],
+      "role": "supporting",
+      "styleMatch": "close",
+      "swatch": "#FFD9A0",
+      "priceBand": "under-25",
+      "lastChecked": "2026-12-21",
+      "verificationSource": "Meta shopping catalog search, 21 Dec 2026 (live retailer listing with current price); URL curl-checked 21 Dec 2026",
+      "catalogTitle": "200 LED Copper Wire String Lights, Battery & USB Operated, Warm White",
+      "imageStatus": "none (text card; no retailer or Amazon photos used)",
+      "amazonCandidateAsin": null,
+      "amazonCandidateNote": "No Amazon.com listing verified on 21 Dec 2026 (Amazon blocks agents).",
+      "amazonAsin": null
+    },
+    {
+      "id": "interwarm-picture-hanging-strips",
+      "kind": "decor",
+      "name": "Picture Hanging Strips, 24 Pairs, 2 Sizes",
+      "brand": "INTERWARM",
+      "retailer": "Walmart",
+      "url": "https://www.walmart.com/ip/18159571438",
+      "amazonCandidateUrl": null,
+      "affiliateUrl": "",
+      "affiliateReady": false,
+      "category": "hardware",
+      "matchedArticles": [
+        "small-apartment-hotel-style-decor"
+      ],
+      "matchedLooks": [
+        "fairy-light-ledge"
+      ],
+      "role": "supporting",
+      "styleMatch": "exact-type",
+      "swatch": "#F4F1EA",
+      "priceBand": "under-25",
+      "lastChecked": "2026-12-21",
+      "verificationSource": "Meta shopping catalog search, 21 Dec 2026 (live retailer listing with current price); URL curl-checked 21 Dec 2026",
+      "catalogTitle": "24 Pairs 2 Sizes Picture Hanging Strips Damage Free Adhesive Hanging Picture Hangers Hook Loop Fastener Strips",
+      "imageStatus": "none (text card; no retailer or Amazon photos used)",
+      "amazonCandidateAsin": null,
+      "amazonCandidateNote": "No Amazon.com listing verified on 21 Dec 2026 (Amazon blocks agents).",
+      "amazonAsin": null
+    },
+    {
+      "id": "dakota-fields-faux-hanging-vine",
+      "kind": "decor",
+      "name": "Faux Hanging Pothos Vine, 2-Pack",
+      "brand": "Dakota Fields",
+      "retailer": "Wayfair",
+      "url": "https://www.wayfair.com/Dakota-Fields--2PCS-7.2-FT-Faux-Hanging-Vine-with-Variegated-Leaves-EBVA1081-L1014-K~W126945743.html",
+      "amazonCandidateUrl": null,
+      "affiliateUrl": "",
+      "affiliateReady": false,
+      "category": "accents",
+      "matchedArticles": [
+        "small-apartment-hotel-style-decor"
+      ],
+      "matchedLooks": [
+        "fairy-light-ledge"
+      ],
+      "role": "supporting",
+      "styleMatch": "close",
+      "swatch": "#5B7A4E",
+      "priceBand": "under-25",
+      "lastChecked": "2026-12-21",
+      "verificationSource": "Meta shopping catalog search, 21 Dec 2026 (live retailer listing with current price); URL curl-checked 21 Dec 2026",
+      "catalogTitle": "2PCS 7.2 FT Faux Hanging Vine with Variegated Leaves",
+      "imageStatus": "none (text card; no retailer or Amazon photos used)",
+      "amazonCandidateAsin": null,
+      "amazonCandidateNote": "No Amazon.com listing verified on 21 Dec 2026 (Amazon blocks agents).",
+      "amazonAsin": null
+    },
+    {
+      "id": "inkincprints-vintage-botanical-set",
+      "kind": "decor",
+      "name": "Vintage Botanical Print Set, 9 Unframed 5x7 Prints",
+      "brand": "InkIncPrintsBySam",
+      "retailer": "Etsy",
+      "url": "https://www.etsy.com/listing/4530579602/botanical-print-set-vintage-style-wall",
+      "amazonCandidateUrl": null,
+      "affiliateUrl": "",
+      "affiliateReady": false,
+      "category": "walls",
+      "matchedArticles": [
+        "small-apartment-hotel-style-decor"
+      ],
+      "matchedLooks": [
+        "gallery-wall-no-nails"
+      ],
+      "role": "hero",
+      "styleMatch": "close",
+      "swatch": "#7A8464",
+      "priceBand": "under-25",
+      "lastChecked": "2026-12-21",
+      "verificationSource": "Meta shopping catalog search, 21 Dec 2026 (live Etsy listing, $21); physical format verified 21 Dec via shop InkIncPrintsBySam (Ink Inc.) other listings: printed on archival paper, ships flat in protective mailers, free shipping; vintage-style public-domain illustrations. Exact listing page returns 403 to agents.",
+      "catalogTitle": "Botanical Print Set: Vintage Style Wall Art (9 Unframed 5x7 Prints)",
+      "imageStatus": "none (text card; no retailer or Amazon photos used)",
+      "amazonCandidateAsin": null,
+      "amazonCandidateNote": "No Amazon.com listing verified on 21 Dec 2026 (Amazon blocks agents).",
+      "amazonAsin": null
+    },
+    {
+      "id": "americanflat-5x7-frame-set-6",
+      "kind": "decor",
+      "name": "5x7 Picture Frames, 6-Pack, Black",
+      "brand": "Americanflat",
+      "retailer": "Target",
+      "url": "https://www.target.com/p/americanflat-front-loading-5x7-picture-frames-6-pack-in-black-displays-4x6-with-mat-and-5x7-without-mat/-/A-1007496655",
+      "amazonCandidateUrl": null,
+      "affiliateUrl": "",
+      "affiliateReady": false,
+      "category": "walls",
+      "matchedArticles": [
+        "small-apartment-hotel-style-decor"
+      ],
+      "matchedLooks": [
+        "gallery-wall-no-nails"
+      ],
+      "role": "supporting",
+      "styleMatch": "close",
+      "swatch": "#1F1F1F",
+      "priceBand": "25-75",
+      "lastChecked": "2026-12-21",
+      "verificationSource": "Meta shopping catalog search, 21 Dec 2026 (live retailer listing with current price); URL curl-checked 21 Dec 2026",
+      "catalogTitle": "Americanflat Front Loading 5x7 Picture Frames 6 Pack in Black - Displays 4x6 With Mat and 5x7 Without Mat",
+      "imageStatus": "none (text card; no retailer or Amazon photos used)",
+      "amazonCandidateAsin": null,
+      "amazonCandidateNote": "No Amazon.com listing verified on 21 Dec 2026 (Amazon blocks agents).",
+      "amazonAsin": null
+    },
+    {
+      "id": "command-medium-hanging-strips-target",
+      "kind": "decor",
+      "name": "Command Medium Picture Hanging Strips, 4 Sets",
+      "brand": "Command",
+      "retailer": "Target",
+      "url": "https://www.target.com/p/command-4-sets-medium-sized-picture-hanging-strips-white/-/A-13713744",
+      "amazonCandidateUrl": null,
+      "affiliateUrl": "",
+      "affiliateReady": false,
+      "category": "hardware",
+      "matchedArticles": [
+        "small-apartment-hotel-style-decor"
+      ],
+      "matchedLooks": [
+        "gallery-wall-no-nails"
+      ],
+      "role": "supporting",
+      "styleMatch": "exact-type",
+      "swatch": "#FFFFFF",
+      "priceBand": "under-25",
+      "lastChecked": "2026-12-21",
+      "verificationSource": "Meta shopping catalog search, 21 Dec 2026 (live retailer listing with current price); URL curl-checked 21 Dec 2026",
+      "catalogTitle": "Command 4ct Damage-Free Medium Picture Hanging Strips 10lb Capacity - White",
+      "imageStatus": "none (text card; no retailer or Amazon photos used)",
+      "amazonCandidateAsin": null,
+      "amazonCandidateNote": "No Amazon.com listing verified on 21 Dec 2026 (Amazon blocks agents).",
+      "amazonAsin": null
+    },
+    {
+      "id": "yufa-magnetic-poster-hanger",
+      "kind": "decor",
+      "name": "Magnetic Wooden Poster Hanger, 12.2in",
+      "brand": "YUFA",
+      "retailer": "Walmart",
+      "url": "https://www.walmart.com/ip/9599515407",
+      "amazonCandidateUrl": null,
+      "affiliateUrl": "",
+      "affiliateReady": false,
+      "category": "hardware",
+      "matchedArticles": [
+        "small-apartment-hotel-style-decor"
+      ],
+      "matchedLooks": [
+        "gallery-wall-no-nails"
+      ],
+      "role": "supporting",
+      "styleMatch": "close",
+      "swatch": "#C8A87C",
+      "priceBand": "under-25",
+      "lastChecked": "2026-12-21",
+      "verificationSource": "Meta shopping catalog search, 21 Dec 2026 (live retailer listing with current price); URL curl-checked 21 Dec 2026",
+      "catalogTitle": "12.2inch Magnetic Poster Hanger Frame, Light Wood Wooden Magnet Canvas Artwork Print Dowel Poster Hangers Frames Hanging Kit",
+      "imageStatus": "none (text card; no retailer or Amazon photos used)",
+      "amazonCandidateAsin": null,
+      "amazonCandidateNote": "No Amazon.com listing verified on 21 Dec 2026 (Amazon blocks agents).",
+      "amazonAsin": null
     }
   ]
 }

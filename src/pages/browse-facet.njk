@@ -6,8 +6,8 @@ pagination:
   alias: bp
 permalink: "/browse/{{ bp.facet }}/{{ bp.slug }}/"
 eleventyComputed:
-  title: "{{ bp.label }} Nail Ideas & Designs"
-  description: "{{ bp.intro }} Browse {{ bp.label | lower }} nail designs with the shape, finish and three ways to get each look."
+  title: "{{ ((bp.titleLabel or bp.label) + ' Nail Ideas & Designs') | safe }}"
+  description: "{{ (bp.intro + ' Browse ' + (bp.label | lower) + ' nail designs with the shape, finish and three ways to get each look.') | safe }}"
 ---
 {%- set looks = collections.looks | withFacet(bp.facet, bp.slug) -%}
 {%- set arts = collections.articles | withFacet(bp.facet, bp.slug) -%}

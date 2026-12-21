@@ -1063,3 +1063,25 @@ button.chip[aria-pressed="true"] .chip__count { color: var(--nude); }
 .quiz__why li { margin-bottom: 6px; }
 .quiz__runner { background: var(--linen); border-radius: 10px; padding: 14px 16px; font-size: 15px; margin-bottom: 22px; }
 .quiz__looks { margin-top: 26px; }
+
+/* Home & Decor card legend (11 Dec 2026) */
+.decor-legend { font-size: 14px; color: var(--taupe); border-top: 1px solid var(--blush); border-bottom: 1px solid var(--blush); padding: 12px 0; }
+.decor-legend span { display: block; margin-top: 4px; }
+
+/* Home & Decor product text cards (11 Dec 2026): no retailer photos, swatch + name + band + button */
+.decor-disclosure { font-size: 14px; color: var(--taupe); background: var(--blush); border-radius: 8px; padding: 10px 14px; margin: 0 0 18px; }
+.decor-products { margin-top: 22px; border-top: 1px solid var(--blush); padding-top: 16px; }
+.decor-products__title { font: 600 13px/1.2 var(--font-sans, inherit); letter-spacing: .08em; text-transform: uppercase; color: var(--berry); margin: 0 0 10px; }
+.decor-products__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+@media (min-width: 720px) { .decor-products__list { grid-template-columns: 1fr 1fr; } }
+.decor-product { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; align-items: start; background: #fff; border: 1px solid var(--blush); border-radius: 10px; padding: 12px 14px; }
+.decor-product--hero { border-color: var(--nude); }
+.decor-product__swatch { width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(42,33,36,.15); margin-top: 2px; }
+.decor-product__body { min-width: 0; }
+.decor-product__role { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--taupe); margin: 0; }
+.decor-product__name { font-weight: 600; color: var(--ink); margin: 2px 0 4px; line-height: 1.3; }
+.decor-product__meta { font-size: 13px; color: var(--taupe); margin: 0; display: flex; flex-wrap: wrap; gap: 2px 10px; }
+.decor-product__meta span + span::before { content: "·"; margin-right: 10px; }
+.decor-product__btn { grid-column: 1 / -1; justify-self: start; display: inline-block; background: var(--berry); color: #fff; text-decoration: none; font-weight: 600; font-size: 14px; border-radius: 999px; padding: 8px 16px; margin-top: 4px; }
+.decor-product__btn:hover, .decor-product__btn:focus-visible { background: var(--berry-dark); color: #fff; }
+.decor-products__note { font-size: 13px; color: var(--taupe); margin: 10px 0 0; }

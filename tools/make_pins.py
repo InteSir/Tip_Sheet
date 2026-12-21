@@ -209,9 +209,11 @@ def t_photo(p):
     scratch = ImageDraw.Draw(Image.new("RGB", (W, H)))
     block = header(scratch, p, 0, hsize=72)          # measured height of kicker + headline + accent
     top = H - 140 - block
-    shade(im, top - 170)
+    shade(im, top - 170, p.get("shade", 0.82))
     d = ImageDraw.Draw(im)
-    header(d, p, top, colour=IVORY, accent=NUDE, kcol=GOLD, hsize=72)
+    # v11 (11 Dec 2026): optional kickerColour per Pin; the decor Pins use a light gold (#F2D9A6)
+    # because brand Gold #B08442 read faint over mid-tone room photos.
+    header(d, p, top, colour=IVORY, accent=NUDE, kcol=p.get("kickerColour", GOLD), hsize=72)
     wordmark(d, 70, H - 104, .62, colour=IVORY, accent=NUDE)
     ai_tag(d, W - 300, 28)
     return im
@@ -256,8 +258,23 @@ def t_duo(p):
     ai_tag(d, W - 300, top + 16)
     return im
 
+def t_bold(p):
+    """v12 (21 Dec 2026, decor rework): full-bleed glow shot + 4-8 HUGE bold sans words
+    (research: either no text on a glowing room, or very big short text with a number)."""
+    im = cover(load(p["images"][0]), W, H, p.get("cy", .5))
+    shade(im, 760, .78)
+    d = ImageDraw.Draw(im)
+    text = (p.get("headline") or "").upper()
+    size = fit_size(d, text, SANSB, 118, W - 120, 4, floor=64)
+    y = text_block(d, 60, 920, text, SANSB, size, IVORY, W - 120, 1.04, 4)
+    if p.get("accent"):
+        text_block(d, 60, y + 14, p["accent"], SANSB, 40, "#F2D9A6", W - 120, 1.1, 2)
+    wordmark(d, 60, H - 104, .62, colour=IVORY, accent=NUDE)
+    ai_tag(d, 28, 28)
+    return im
+
 TEMPLATES = {"photo": t_photo, "duo": t_duo, "photo_only": t_photo_only, "mosaic4": t_mosaic4, "main": t_main, "grid4": t_grid4, "grid9": t_grid9, "single": t_single, "stack": t_stack,
-             "split": t_split, "checklist": t_checklist, "diagnosis": t_diagnosis}
+             "split": t_split, "checklist": t_checklist, "diagnosis": t_diagnosis, "bold": t_bold}
 
 # ---------------- share (OG) images ----------------
 def front_matter(path):

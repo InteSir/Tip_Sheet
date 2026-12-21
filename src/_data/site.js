@@ -144,7 +144,7 @@ export default {
     ],
     vibe: [
       { title: "Red nails, red ribbon", url: "/nail-ideas/red-christmas-nail-ideas/", image: "hero-red-christmas.jpg", text: "Cherry French tips with tiny bows." },
-      { title: "A window in the same red", url: "/home-decor/small-apartment-christmas-decor/#ribbon-garland", image: "decor-ribbon-garland.jpg", text: "A velvet ribbon garland for a small space." },
+      { title: "A bed in the same burgundy", url: "/home-decor/small-apartment-hotel-style-decor/#turn-down-bed", image: "rs-01-turndown-coverlet.jpg", text: "A hotel-style turn-down bed for a small rental bedroom." },
       { title: "Plum and gold for midnight", url: "/nail-ideas/new-years-eve-nails/#nye-plum-fireworks", image: "nye-02-plum-fireworks-on-knit-landscape.jpg", text: "Deep plum nails with fine gold fireworks." },
     ],
   },

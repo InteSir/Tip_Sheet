@@ -115,13 +115,14 @@
       "pinPackage": "how-to-make-press-on-nails-last"
     },
     {
-      "slug": "small-apartment-christmas-decor",
-      "title": "Small Apartment Christmas Decor: Cozy Ideas for Tiny Spaces",
-      "url": "/home-decor/small-apartment-christmas-decor/",
+      "slug": "small-apartment-hotel-style-decor",
+      "title": "Hotel-Style Bedroom Ideas for Renters: 14 Room Service Touches for a Small Apartment",
+      "url": "/home-decor/small-apartment-hotel-style-decor/",
       "type": "decor",
-      "publishDate": "2026-11-19",
-      "status": "published-on-site-pending-deploy",
-      "pinPackage": "small-apartment-christmas-decor"
+      "publishDate": "2026-12-11",
+      "status": "built-locally-awaiting-approval",
+      "pinPackage": "small-apartment-hotel-style-decor",
+      "replaces": "/home-decor/small-apartment-christmas-decor/ (deleted, 301 to this page)"
     }
   ],
   "pinterest": {
@@ -267,7 +268,7 @@
           "christmas window decor"
         ],
         "feeds": [
-          "/home-decor/small-apartment-christmas-decor/ (#ribbon-garland, #tabletop-tree, #pencil-tree)",
+          "/home-decor/small-apartment-hotel-style-decor/ (14 ideas; replaced the old Christmas decor page 11 Dec 2026)",
           "future Home & Decor articles (winter, Valentine's, small-space)"
         ],
         "examples": [
