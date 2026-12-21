@@ -230,7 +230,16 @@ export default function (eleventyConfig) {
     const pinUrl = `${site.url}${pageUrl}#${anchor}`;
     const plain = String(l.text || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
     const pinDesc = `${l.title}: ${plain.slice(0, 300)} | ${site.name}`;
-    const tax = [
+    // Decor ideas (Home & Decor, 11 Dec 2026): zone / cost / effort / renter replace shape / length / finish,
+    // and "How to recreate it" uses how / renter / yours rows. No products, no prices.
+    const decor = !!(l.zone || l.cost || l.renter);
+    const COST = { low: "Low", mid: "Mid", higher: "Higher" };
+    const decorTax = decor ? [
+      l.cost && `<span>Cost: ${esc(COST[l.cost] || l.cost)}</span>`,
+      l.effort && `<span>Effort: ${esc(l.effort)}</span>`,
+      l.renter && `<span>Renter: ${esc(l.renter)}</span>`,
+    ].filter(Boolean).map((c) => `<li>${c}</li>`).join("") : "";
+    const tax = decor ? decorTax : [
       l.shape && `<a href="/browse/shape/${l.shape}/">${esc(label(l.shape, "shape"))}</a>`,
       l.length && `<a href="/browse/length/${l.length}/">${esc(label(l.length, "length"))}</a>`,
       ...asArray(l.finish).map((f) => taxonomy.finish.some((t) => t.slug === f) ? `<a href="/browse/finish/${f}/">${esc(label(f, "finish"))}</a>` : `<span>${esc(f)}</span>`),
@@ -239,9 +248,28 @@ export default function (eleventyConfig) {
       ? `<span class="swatches" role="img" aria-label="Approximate shades">${asArray(l.swatches).map((h) => `<span class="swatch" style="background:${esc(h)}"></span>`).join("")}</span>` : "";
     const best = l.bestFor ? `<p class="look-card__best"><strong>Best for:</strong> ${esc(l.bestFor)}</p>` : "";
     const w = l.ways || {};
-    const wayRows = [["Press-on", w.pressOn], ["DIY", w.diy], ["Salon", w.salon]].filter(([, t]) => t)
+    const wayRows = (decor ? [["How to do it", w.how], ["Renter-safe", w.renter], ["Make it yours", w.yours]] : [["Press-on", w.pressOn], ["DIY", w.diy], ["Salon", w.salon]]).filter(([, t]) => t)
       .map(([k, t]) => `<div class="how__row"><dt>${k}</dt><dd>${esc(t)}</dd></div>`).join("");
-    const how = wayRows ? `<div class="look-card__how how"><h4 class="how__title">How to recreate this look</h4><dl class="how__list">${wayRows}</dl></div>` : "";
+    const how = wayRows ? `<div class="look-card__how how"><h4 class="how__title">${decor ? "How to recreate it" : "How to recreate this look"}</h4><dl class="how__list">${wayRows}</dl></div>` : "";
+    // Product-led decor (11 Dec 2026): look.products lists decor record ids from products.json.
+    // Text cards only (no retailer photos), price band not price, link = affiliateUrl if affiliateReady else url.
+    const BAND = { "under-25": "Under $25", "25-75": "$25–75", "75-plus": "$75+" };
+    const MATCH = { close: "Close match to the photo", similar: "Similar idea, different look", "exact-type": "The type shown" };
+    const fmtDate = (iso) => new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+    const dprods = decor ? asArray(l.products).map((id) => products[id]).filter((p) => p && p.kind === "decor") : [];
+    const checked = dprods.map((p) => p.lastChecked).sort().pop();
+    const shop = dprods.length ? `<div class="decor-products" data-pagefind-ignore>
+      <h4 class="decor-products__title">Get the look</h4>
+      <ul class="decor-products__list">${dprods.map((p) => {
+        const aff = p.affiliateReady && p.affiliateUrl;
+        const btn = p.retailer === "Amazon" ? "View on Amazon" : `View at ${p.retailer}`;
+        return `<li class="decor-product${p.role === "hero" ? " decor-product--hero" : ""}">
+        ${p.swatch ? `<span class="decor-product__swatch" style="background:${esc(p.swatch)}" aria-hidden="true"></span>` : ""}
+        <div class="decor-product__body"><p class="decor-product__role">${p.role === "hero" ? "Key piece" : "Pairs with"}</p><p class="decor-product__name">${esc(p.name)}</p><p class="decor-product__meta"><span>${esc(p.brand)}</span><span>${esc(BAND[p.priceBand] || "")}</span><span>${esc(MATCH[p.styleMatch] || "")}</span></p></div>
+        <a class="decor-product__btn" href="${esc(aff ? p.affiliateUrl : p.url)}" target="_blank" rel="${aff ? "sponsored nofollow noopener" : "nofollow noopener"}">${esc(btn)}<span class="visually-hidden"> (opens in a new tab)</span></a></li>`;
+      }).join("")}</ul>
+      <p class="decor-products__note">Price bands as seen on ${esc(fmtDate(checked))}. Prices and stock change; check the retailer. The photo is AI-generated, so the products in it are representative.</p>
+    </div><!-- /decor-products -->` : "";
     const fin = asArray(l.finish)[0];
     const finLink = fin && taxonomy.finish.some((t) => t.slug === fin) ? `<a class="link-arrow" href="/browse/finish/${fin}/">All ${esc(label(fin, "finish").toLowerCase())} looks</a>` : "";
     const panelId = `${anchor}-more`;
@@ -251,7 +279,7 @@ export default function (eleventyConfig) {
       ${finLink}
     </div>` : "";
     const num = String(n).padStart(2, "0");
-    const eyebrow = [num, l.difficulty && (DIFFICULTY[l.difficulty] || l.difficulty)].filter(Boolean).map(esc).join(" · ");
+    const eyebrow = [num, decor ? l.zone : (l.difficulty && (DIFFICULTY[l.difficulty] || l.difficulty))].filter(Boolean).map(esc).join(" · ");
     const savePayload = esc(JSON.stringify({ id: `${pageUrl}#${anchor}`, t: l.title, u: `${pageUrl}#${anchor}`, i: await imgSrc(l.image, 600), a: articleTitle }));
     const I = {
       heart: `<svg class="act__icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>`,
@@ -260,7 +288,7 @@ export default function (eleventyConfig) {
     };
     return `<article class="look-card" id="${esc(anchor)}" aria-labelledby="${esc(anchor)}-title">
   <header class="look-card__head">
-    <p class="look-card__eyebrow"><span class="visually-hidden">Look </span>${eyebrow}</p>
+    <p class="look-card__eyebrow"><span class="visually-hidden">${decor ? "Idea" : "Look"} </span>${eyebrow}</p>
     <h3 class="look-card__title" id="${esc(anchor)}-title">${esc(l.title)}</h3>
   </header>
   <figure class="look-card__fig${tall && !grid ? " look-card__fig--tall" : ""}${land && !grid ? " look-card__fig--land" : ""}${grid ? " look-card__fig--grid" : ""}">
@@ -270,9 +298,10 @@ export default function (eleventyConfig) {
   </figure>
   <div class="look-card__body">
     <div class="look-card__text">${l.text || ""}</div>
-    ${tax || sw ? `<div class="look-card__tax"><ul class="recipe" aria-label="Shape, length and finish">${tax}</ul>${sw}</div>` : ""}
+    ${tax || sw ? `<div class="look-card__tax"><ul class="recipe" aria-label="${decor ? "Cost, effort and renter notes" : "Shape, length and finish"}">${tax}</ul>${sw}</div>` : ""}
     ${best}
     ${how}
+    ${shop}
   </div>
   <div class="look-actions" data-pagefind-ignore>
     <button class="act act--save" type="button" data-save="${savePayload}" aria-pressed="false">${I.heart}<span data-save-label>Save</span><span class="visually-hidden"> ${esc(l.title)}</span></button>
@@ -476,8 +505,15 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("urlencode", (s) => encodeURIComponent(s));
   eleventyConfig.addFilter("xmlEscape", (s) => esc(s).replace(/'/g, "&#39;"));
   eleventyConfig.addFilter("stripTags", (s) => String(s || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim());
-  eleventyConfig.addFilter("readingTime", (content) => {
-    const words = String(content || "").replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
+  // v12 (21 Dec 2026): also count Look Card / idea text, which lives in front matter,
+  // not `content` — decor/listicle pages read "2 min" when they are far longer.
+  eleventyConfig.addFilter("readingTime", (content, looks) => {
+    let text = String(content || "");
+    for (const l of looks || []) {
+      text += " " + (l.title || "") + " " + (l.text || "");
+      for (const v of Object.values(l.ways || {})) text += " " + v;
+    }
+    const words = text.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
     return Math.max(2, Math.round(words / 220));
   });
   // Absolute links inside feed content

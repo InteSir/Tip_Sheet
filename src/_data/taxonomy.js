@@ -34,7 +34,7 @@ export default {
     { slug: "pink", label: "Pink", swatch: "#E8B4B8", intro: "Sheer blush, jelly pink and soft coquette shades." },
     { slug: "nude", label: "Nude & Milky", swatch: "#E6C3B9", intro: "Milky, sheer and skin-tone shades that go with everything." },
     { slug: "white", label: "White & Pearl", swatch: "#F4F1EC", intro: "Crisp whites, milky bases and pearl chrome." },
-    { slug: "gold", label: "Gold & Champagne", swatch: "#C9A46A", intro: "Champagne, foil and metallic gold accents." },
+    { slug: "gold", label: "Gold & Champagne", titleLabel: "Champagne Gold", swatch: "#C9A46A", intro: "Champagne, foil and metallic gold accents." },
     { slug: "silver", label: "Silver", swatch: "#BFC3C7", intro: "Mirror chrome, disco mosaics and frosted silver." },
     { slug: "black", label: "Black", swatch: "#1E1A1C", intro: "Glossy black, goth cat-eye and black-and-gold." },
     { slug: "blue", label: "Blue & Navy", swatch: "#1F2A44", intro: "Midnight navy, icy blue chrome and winter blues." },

@@ -275,14 +275,14 @@ faq:
   - q: How long before Christmas should I get my nails done?
     a: If you are wearing press-ons, apply them one to two days before your main event so they have settled. See our guide on making press-on nails last for prep tips.
 completeTheVibe:
-  - title: A ribbon garland on the window
-    url: /home-decor/small-apartment-christmas-decor/#ribbon-garland
-    image: decor-ribbon-garland.jpg
-    text: Pick up the same ruby as your velvet nails in velvet ribbon.
-  - title: A tabletop tree with red bows
-    url: /home-decor/small-apartment-christmas-decor/#tabletop-tree
-    image: decor-tabletop-tree.jpg
-    text: Small-space glow that matches a bow manicure.
+  - title: A turn-down bed in burgundy
+    url: /home-decor/small-apartment-hotel-style-decor/#turn-down-bed
+    image: rs-01-turndown-coverlet.jpg
+    text: Hotel-style bedding in the deep red of a classic Christmas manicure.
+  - title: A red lacquer welcome bowl
+    url: /home-decor/small-apartment-hotel-style-decor/#welcome-bowl
+    image: rs-10-welcome-bowl.jpg
+    text: Glossy cherry red by the front door, the same red as velvet nails.
 pinPackage: inspiration
 ---
 Red is still the color of December, but this year it has more range than cherry gloss. Here are nine red Christmas looks, from the dark red cat-eye named in Pinterest's 2026 beauty trend report to black cherry, matte cable-knit, a gold-outlined "halo" red and a mismatched set that still reads as one. Each card gives you the shape, length and finish, plus what to look for in a press-on set, how to do it at home and what to ask for at the salon.

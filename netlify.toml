@@ -30,6 +30,19 @@
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
 
 # ---------- Final Christmas article (6 Dec 2026) ----------
+# Old 3-idea Christmas decor page replaced by the hotel-style bedroom article (11 Dec 2026).
+[[redirects]]
+  from = "/home-decor/small-apartment-christmas-decor/"
+  to = "/home-decor/small-apartment-hotel-style-decor/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/home-decor/small-apartment-christmas-decor"
+  to = "/home-decor/small-apartment-hotel-style-decor/"
+  status = 301
+  force = true
+
 # The old 4-look coquette page became the 19-look Christmas article; its coquette looks live at #coquette.
 [[redirects]]
   from = "/nail-ideas/christmas-coquette-nails/"

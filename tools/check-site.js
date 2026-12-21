@@ -71,7 +71,22 @@ const warnings = [];
 const pdata = JSON.parse(fs.readFileSync("src/_data/products.json", "utf8"));
 const REQ = ["id", "name", "brand", "category", "asin", "amazonUrl", "affiliateUrl", "affiliateReady", "matchedArticles", "matchedLooks", "matchType", "matchReason", "lastChecked", "imageSource", "imageUsageStatus", "verificationStatus"];
 const seen = new Set();
-for (const p of pdata.products) {
+// Decor records (kind "decor", 11 Dec 2026): real retailer listings shown as text cards on /home-decor/ pages.
+const DREQ = ["id", "kind", "name", "brand", "retailer", "url", "amazonAsin", "affiliateUrl", "affiliateReady", "category", "matchedArticles", "matchedLooks", "priceBand", "lastChecked", "verificationSource", "imageStatus", "styleMatch"];
+for (const p of pdata.products.filter((p) => p.kind === "decor")) {
+  const w = `products.json ${p.id}`;
+  for (const k of DREQ) if (!(k in p)) problems.push(`${w}: missing field ${k}`);
+  if (seen.has(p.id)) problems.push(`${w}: duplicate id`); seen.add(p.id);
+  if (!/^https:\/\/[^\s]+$/.test(p.url || "")) problems.push(`${w}: url must be https`);
+  if (/[?&](fbclid|utm_[a-z]+)=/.test(p.url || "")) problems.push(`${w}: tracking parameters left in url`);
+  if (!["under-25", "25-75", "75-plus"].includes(p.priceBand)) problems.push(`${w}: bad priceBand`);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(p.lastChecked || "")) problems.push(`${w}: lastChecked must be YYYY-MM-DD`);
+  if (!["close", "similar", "exact-type"].includes(p.styleMatch)) problems.push(`${w}: bad styleMatch`);
+  if (p.amazonAsin && !/^[A-Z0-9]{10}$/.test(p.amazonAsin)) problems.push(`${w}: malformed ASIN`);
+  if (p.affiliateReady && !p.affiliateUrl) problems.push(`${w}: affiliateReady without affiliateUrl`);
+  if (p.image) problems.push(`${w}: decor cards are text only (no retailer photos)`);
+}
+for (const p of pdata.products.filter((p) => p.kind !== "decor")) {
   const w = `products.json ${p.id}`;
   for (const k of REQ) if (!(k in p)) problems.push(`${w}: missing field ${k}`);
   if (seen.has(p.id)) problems.push(`${w}: duplicate id`); seen.add(p.id);
@@ -113,10 +128,25 @@ for (const f of fs.readdirSync("src/articles").filter((f) => f.endsWith(".md")))
 const site = (await import(path.resolve("src/_data/site.js"))).default;
 if (!site.shopping) {
   const BANNED = [/class="product-card/, /class="quick-picks/, /class="shop-the-look/, /Checking listings/i, /Sample product/i, /Sample slot/i, /class="match\b/, /\bto match\b/i, /Preview note/i, /amazon\.com\//i, /\[[A-Z][^\]]{2,}\]/];
+  // 11 Dec 2026: Home & Decor articles are product-led (retailer text cards). They are exempt from the
+  // shopping rules, but only for decor product cards; nail pages, hubs and everything else stay shopping-free.
+  // The [Bracketed placeholder] check runs on every page.
+  const BRACKET = /\[[A-Z][^\]]{2,}\]/;
+  const decorProductPage = (rel) => /^\/home-decor\/[^/]+\/index\.html$/.test(rel);
   for (const file of files) {
     const rel = "/" + path.relative(SITE, file);
     const html = fs.readFileSync(file, "utf8").replace(/<script[\s\S]*?<\/script>/g, "");
+    if (BRACKET.test(html)) problems.push(`${rel}: [bracketed] placeholder text`);
+    if (decorProductPage(rel)) {
+      // decor pages may link retailers, but only from decor product cards, and must carry the disclosure
+      const outside = html.replace(/<div class="decor-products"[\s\S]*?<\/div><!-- \/decor-products -->/g, "");
+      if (/amazon\.com\//i.test(outside)) problems.push(`${rel}: Amazon link outside a decor product card`);
+      if (/class="decor-products"/.test(html) && !/class="decor-disclosure"/.test(html)) problems.push(`${rel}: product links without the disclosure line`);
+      for (const [a] of html.matchAll(/<a class="decor-product__btn"[^>]*>/g)) if (!/target="_blank"/.test(a) || !/rel="(sponsored )?nofollow noopener"/.test(a)) problems.push(`${rel}: retailer button needs target=_blank and rel nofollow noopener`);
+      continue;
+    }
     for (const re of BANNED) if (re.test(html)) problems.push(`${rel}: soft-launch page still shows ${re}`);
+    if (/class="decor-product/.test(html)) problems.push(`${rel}: decor product card outside a Home & Decor article`);
   }
 }
 
