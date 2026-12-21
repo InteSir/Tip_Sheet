@@ -6,9 +6,7 @@ headingAccent: "disclosure"
 kicker: "Legal"
 description: "The Tip Sheet currently has no affiliate links and doesn't earn commission from any link on the site, including the retailer links in our Home & Decor articles. Here's what will change if that does."
 permalink: /affiliate-disclosure/
-lastUpdated: "December 11, 2026"
-# While site.monetag.enabled is true, the date shown is site.monetag.policyDate and the advertising section appears.
-adsPolicyPage: true
+lastUpdated: "December 21, 2026"
 ---
 **The Tip Sheet currently has no affiliate links.** We haven't joined any affiliate program, and no link on this site earns us a commission.
 
@@ -25,13 +23,11 @@ We may join affiliate programs in the future. If we do:
 - Affiliate links will be marked as sponsored links in the page code, as search engines ask.
 - A commission will never change the price you pay, and it won't decide which looks or advice we publish. Our [editorial standards](/editorial-standards/) explain how we work.
 
-{% if site.monetag.enabled %}
-
 ## Advertising
 
-Some pages show ads from Monetag, a third-party ad network, and we earn money when those ads are shown or clicked. We don't choose the individual ads you see, and ads never decide which looks or advice we publish. Ads are not affiliate links or recommendations from us. See our [privacy policy](/privacy-policy/#advertising) for how Monetag uses cookies.
+The Tip Sheet does not currently show ads. If we add advertising in the future, we will name the network here and in our [privacy policy](/privacy-policy/) before it goes live, and advertisers will never decide which looks or advice we publish.
 
-{% endif %}## Sponsored content
+## Sponsored content
 
 We don't publish sponsored content. If we ever do, or if we receive a free product, we'll say so clearly at the top of that article.
 

@@ -177,34 +177,19 @@ for (const file of files) {
   }
 }
 
-// ---------- Monetag ads (Dec 2026) ----------
-// Excluded pages (Problem Solver, printables, legal, contact, saved, 404) must never carry
-// an ad script; with ads switched off no page may carry one; with ads on, the privacy
-// policy must mention Monetag.
+// ---------- No ads (Monetag removed 21 Dec 2026) ----------
+// Monetag was removed after Pinterest blocked the domain as possible spam.
+// No built page may carry Monetag code, and /sw.js must not be published.
+// Future ads (e.g. AdSense) need fresh privacy/disclosure wording first.
 {
-  const m = site.monetag || {};
-  const excl = m.excludePaths || [];
-  const isExcluded = (u) => excl.some((p) => (p.endsWith("*") ? u.startsWith(p.slice(0, -1)) : u === p));
-  const snippets = [m.vignette, m.inPagePush].map((s) => String(s || "").trim()).filter(Boolean);
-  const hasAd = (html) => /<!-- monetag:/.test(html) || snippets.some((s) => html.includes(s));
-  const urlOf = (file) => "/" + path.relative(SITE, file).replace(/index\.html$/, "");
-  for (const p of ["/press-on-nails/problem-solver/", "/privacy-policy/"]) if (!isExcluded(p)) problems.push(`monetag: ${p} must stay in site.monetag.excludePaths`);
-  let adPages = 0;
+  if (site.monetag) problems.push("ads: site.monetag config must stay removed");
+  const banned = /monetag|n6wxm\.com|nap5k\.com|12392343|12392349/i;
+  let hits = 0;
   for (const file of files) {
-    const u = urlOf(file);
-    const html = fs.readFileSync(file, "utf8");
-    const ad = hasAd(html);
-    if (ad) adPages++;
-    if (ad && isExcluded(u)) problems.push(`${u}: ad-free page contains a Monetag ad script`);
-    if (ad && !m.enabled) problems.push(`${u}: Monetag ad script present while site.monetag.enabled is false`);
+    if (banned.test(fs.readFileSync(file, "utf8"))) { hits++; problems.push(`${file}: contains removed Monetag code`); }
   }
-  if (m.enabled && snippets.length) {
-    if (!adPages) problems.push("monetag: ads are enabled but no page shows them");
-    const pp = path.join(SITE, "privacy-policy/index.html");
-    if (!fs.existsSync(pp) || !/Monetag/.test(fs.readFileSync(pp, "utf8"))) problems.push("monetag: ads are on but the privacy policy doesn't mention Monetag");
-  }
-  for (const s of snippets) if (/popunder|onclick/i.test(s)) problems.push("monetag: a pasted zone code looks like a popunder/OnClick zone (not allowed)");
-  console.log(`Monetag: ${m.enabled ? "on" : "off"}, ${snippets.length} zone code(s), ad scripts on ${adPages} page(s), ${excl.length} excluded path(s).`);
+  if (fs.existsSync(path.join(SITE, "sw.js"))) problems.push("ads: _site/sw.js must not exist (Monetag verification file)");
+  console.log(`Ads: none (Monetag removed), ${hits} page(s) with banned ad code.`);
 }
 
 // ---------- Pin packages ----------
