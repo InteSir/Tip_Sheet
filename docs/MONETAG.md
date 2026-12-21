@@ -1,3 +1,5 @@
+> **REMOVED 21 Dec 2026.** All Monetag scripts, config, verification and policy wording were removed after Pinterest blocked the-tipsheet.com as possible spam. Future ads via Google AdSense only. This file is kept as history; the wiring described below no longer exists.
+
 # Monetag ads: how they're wired
 
 Formats in use (Intesar, 30 Nov 2026): **Vignette Banner** and **In-Page Push** only.
